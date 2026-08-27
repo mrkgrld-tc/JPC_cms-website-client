@@ -1,2 +1,41 @@
 @import "tailwindcss";
 @import "@nuxt/ui";
+
+@font-face {
+  font-family: "Open Sans", sans-serif;
+  src: url("/fonts/OpenSans-Regular.ttf") format("truetype");
+  font-weight: normal;
+  font-style: normal;
+}
+
+html{
+    font-family: Open Sans, sans-serif;
+    font-style:italic;
+}
+
+:root {
+    --primary: #00ff37;   
+    --success:  #02C43B;
+    --danger: #DC3545;
+    --warning: #E0C125;
+    --info: #94A3B8;
+    --background: #ffffff;    
+    --text: #1f2937;        
+}
+
+[data-theme="dark"] {
+    --primary: #00ff37;   
+    --success:  #6CFF97;
+    --danger: #FF4E5F;
+    --warning: #FFDF40;
+    --info: #94A3B8;
+    --background: #ffffff;    
+    --text: #1f2937;        
+}
+ 
+
+@theme {
+  --color-primary: var(--primary);
+  --color-background: var(--background);
+  --color-text: var(--text);
+}
