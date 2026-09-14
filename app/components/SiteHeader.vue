@@ -8,7 +8,7 @@
           :alt="schoolName"
           class="h-10 w-auto"
         />
-        <p class="text-white text-sm uppercase">{{ schoolName }}</p>
+        <p class="text-white text-sm uppercase font-semibold">{{ schoolName }}</p>
       </NuxtLink>
     </template>
 
@@ -17,7 +17,9 @@
       :items="items"
       class="ms-auto"
       :ui="{
-        link: 'text-white/70 hover:text-white data-[active]:text-white'
+        list: 'gap-6',
+        link: 'text-white/70 hover:text-white data-[active]:text-white',
+        linkLabel: 'font-normal text-sm'
       }"
     />
 
