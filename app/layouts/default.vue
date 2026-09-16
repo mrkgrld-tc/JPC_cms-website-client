@@ -1,6 +1,9 @@
 <template>
-  <div>
+  <div class="min-h-screen flex flex-col">
     <SiteHeader/>
-    <slot />
+    <main class="flex-1">
+      <slot />
+    </main>
+    <SiteFooter/>
   </div>
 </template>
