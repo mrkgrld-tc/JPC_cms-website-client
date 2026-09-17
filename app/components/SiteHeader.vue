@@ -1,5 +1,5 @@
 <template>
-  <UHeader :ui="{ root: 'bg-primary-800' }">
+  <UHeader :ui="{ root: 'bg-primary-900' }">
     <template #left>
       <NuxtLink to="/" class="flex items-center gap-2">
         <img
