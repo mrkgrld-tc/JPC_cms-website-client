@@ -78,9 +78,9 @@
                     <!-- Right: office hours -->
                     <div class="shrink-0">
                         <p class="text-sm font-semibold text-primary-200 mb-2">Office Hours</p>
-                        <p class="text-sm text-gray-400 whitespace-pre-line">{{ officeHours }}</p>
+                        <p class="text-xs text-gray-400 whitespace-pre-line">{{ officeHours }}</p>
 
-                        <div>
+                        <div class="mt-4">
                             <p class="text-sm font-semibold text-primary-200 mb-2">Newsletter</p>
                             <div class="flex flex-col w-60">
                                 <p class="text-xs text-white/80">Stay up to date with our latest news, receive exclusive deals, and more.</p>
