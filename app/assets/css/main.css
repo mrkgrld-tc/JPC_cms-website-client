@@ -2,7 +2,7 @@
 @import "@nuxt/ui";
 
 @theme {
-  --font-sans: 'Open Sans', sans-serif;
+  --font-sans: 'Poppins', sans-serif;
 }
 
 @theme static {

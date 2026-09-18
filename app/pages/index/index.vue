@@ -1,4 +1,4 @@
 <template>
     <SiteHero/>
-  
+    <SitePhilosophy/>
 </template> 
