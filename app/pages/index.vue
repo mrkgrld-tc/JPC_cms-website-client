@@ -9,4 +9,4 @@
         </div>
         <h1>you're in index mate</h1> 
     </UContainer>
-</template>
+</template> 
