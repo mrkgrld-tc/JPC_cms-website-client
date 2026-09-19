@@ -1,7 +1,7 @@
 <template>
       <UContainer class="mt-10" >
             <div class="grid grid-cols-1 md:grid-cols-2  items-center">
-                <div class="relative overflow-hidden aspect-3/4 md:aspect-auto md:h-155 md:w-100 ">
+                <div class="relative overflow-hidden   md:aspect-auto md:h-155 me-0 md:me-5 lg:me-15">
                     <NuxtImg
                         src="images/johnpaul.jpg"
                         class="w-full h-full object-cover"
@@ -16,7 +16,6 @@
                         </p>
                     </div>
                 </div>
-            
                 <div class="mt-10 md:mt-0">
                     <p class="text-sm font-semibold text-gray-500 tracking-wide uppercase mb-2">
                         Our Inspiration
@@ -45,7 +44,7 @@
                             <span class="font-semibold text-gray-900">by loving knowledge, striving for virtue, and caring for others.</span>
                             </p>
                         </div>
-                    </div>
+                </div>
             </div> 
     </UContainer>
 </template>
