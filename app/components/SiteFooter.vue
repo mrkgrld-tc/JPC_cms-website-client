@@ -40,7 +40,7 @@
                             </div>
                         </NuxtLink>
                         <p class="text-sm text-gray-400">
-                            Home of Champions, The School of Dream Makers.
+                            {{schoolAdress}}
                         </p>
                     </div>
 
@@ -78,15 +78,19 @@
                     <!-- Right: office hours -->
                     <div class="shrink-0">
                         <p class="text-sm font-semibold text-primary-200 mb-2">Office Hours</p>
-                        <p class="text-xs text-gray-400 whitespace-pre-line">{{ officeHours }}</p>
-
+                        <div
+                            class="text-xs text-gray-400 [&_strong]:text-white [&_strong]:font-semibold whitespace-pre-line"
+                            v-html="officeHoursHtml"
+                        />
                         <div class="mt-4">
                             <p class="text-sm font-semibold text-primary-200 mb-2">Newsletter</p>
                             <div class="flex flex-col w-60">
                                 <p class="text-xs text-white/80">Stay up to date with our latest news, receive exclusive deals, and more.</p>
                                 <UInput class="my-2 shrink" color="neutral" variant="outline" placeholder="Enter your Email Address" />
                             </div>
-                            <UButton class="shrink" icon="i-lucide-move-right" size="xs" color="neutral" variant="subtle">Submit</UButton>
+                            <div>
+                                <UButton class="shrink" icon="i-lucide-move-right" size="xs" color="neutral" variant="subtle">Submit</UButton>
+                            </div>
                         </div>
                     </div>
                 </div>
@@ -102,6 +106,8 @@
 </template>
 
 <script setup lang="ts">
+import { marked } from 'marked'
+
 interface FooterLink {
     id: number
     text: string
@@ -136,6 +142,7 @@ interface SchoolLogo {
 interface SiteSettingsData {
   id: number
   school_name: string
+  school_address: string
   school_logo: SchoolLogo
 }
 
@@ -155,6 +162,8 @@ const backgroundUrl = computed(() => {
 })
 
 const officeHours = computed(() => footer.value?.office_hours ?? '')
+const officeHoursHtml = computed(() => marked.parse(officeHours.value, { async: false }) as string)
+
 const copyRightText = computed(
     () => footer.value?.copy_right_text ?? `© ${new Date().getFullYear()} John Paul College. All rights reserved.`
 )
@@ -167,6 +176,7 @@ const { data: siteSettings } = await useFetch<{ data: SiteSettingsData }>(
 )
 
 const schoolName = computed(() => siteSettings.value?.data?.school_name ?? '')
+const schoolAdress = computed(() => siteSettings.value?.data?.school_address ?? '')
 const logoUrl = computed(() => {
   const path = siteSettings.value?.data?.school_logo?.url
   if (!path) return null
