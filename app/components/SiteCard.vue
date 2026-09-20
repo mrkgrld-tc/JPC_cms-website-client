@@ -1,21 +1,26 @@
 <template>
     <div class="flex flex-col">
-        <NuxtImg
-            :src="img"
-            class="w-full h-full object-cover"
-            :alt="title"
-        />
+        <div class="w-full aspect-square overflow-hidden">
+            <NuxtImg
+                :src="img"
+                width="600"
+                height="600"
+                fit="cover"
+                class="w-full h-full object-cover"
+                :alt="title"
+            />
+        </div>
         <div class="flex flex-col gap-1 p-2">
             <div>
                 <p class="text-xl font-semibold">{{ title }}</p>
-                <p class="text-xs text-neutral-500 opacity-50">{{ subtitle }}</p>
+                <p class="text-sm text-neutral-500 opacity-70 mt-2">{{ subtitle }}</p>
             </div>
 
             <div>
                 <p
                     ref="detailRef"
                     class="transition-all duration-300"
-                    :class="expanded ? '' : 'line-clamp-4'"
+                    :class="expanded ? '' : 'line-clamp-3'"
                 >
                     {{ detail }}
                 </p>
