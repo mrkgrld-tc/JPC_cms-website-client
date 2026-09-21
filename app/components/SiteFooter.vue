@@ -86,10 +86,11 @@
                             <p class="text-sm font-semibold text-primary-200 mb-2">Newsletter</p>
                             <div class="flex flex-col w-60">
                                 <p class="text-xs text-white/80">Stay up to date with our latest news, receive exclusive deals, and more.</p>
-                                <UInput class="my-2 shrink" color="neutral" variant="outline" placeholder="Enter your Email Address" />
-                            </div>
-                            <div>
-                                <UButton class="shrink" icon="i-lucide-move-right" size="xs" color="neutral" variant="subtle">Submit</UButton>
+                                <UInput class="my-2 shrink" color="neutral" variant="outline" placeholder="Enter your Email Address">
+                                    <template #trailing>
+                                        <UIcon name="i-lucide-arrow-right" class="size-5 cursor-pointer mr-1" />
+                                    </template>
+                                </UInput>
                             </div>
                         </div>
                     </div>
