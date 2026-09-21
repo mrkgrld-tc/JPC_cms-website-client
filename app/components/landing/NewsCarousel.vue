@@ -3,15 +3,15 @@
         <div>
             <h1 class="text-3xl font-semibold text-center uppercase">News and Updates</h1>
         </div>
-        <SiteCarousel :items="items" v-slot="{ item }">
-            <SiteCard
+        <Carousel :items="items" v-slot="{ item }">
+            <Card
                 :img="item.img"
                 :title="item.title"
                 :subtitle="item.subtitle"
                 :detail="item.description"
                 :url="item.url"
             />
-        </SiteCarousel>
+        </Carousel>
     </UContainer>
 </template>
 

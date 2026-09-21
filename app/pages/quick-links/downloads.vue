@@ -3,5 +3,5 @@
 </script>
 
 <template>
-    <SiteMaintenance/>
+    <Maintenance/>
 </template>
