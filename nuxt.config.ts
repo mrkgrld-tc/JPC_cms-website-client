@@ -31,5 +31,9 @@ export default defineNuxtConfig({
             pathPrefix: true,
             ignore: ['**/layout/**', '**/shared/**']
         }
-    ]
+    ],
+
+    image: {
+        strapi: {}
+    }
 })
