@@ -34,6 +34,7 @@ export default defineNuxtConfig({
     ],
 
     image: {
+        domains: ['res.cloudinary.com'],
         strapi: {}
     }
 })
