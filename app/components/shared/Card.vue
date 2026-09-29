@@ -8,8 +8,6 @@
                 fit="cover"
                 class="w-full h-full object-cover"
                 :alt="title"
-                provider="strapi"
-                :modifiers="{ breakpoint: 'small' }"
             />
         </div>
         <div class="flex flex-col gap-1 p-2">
