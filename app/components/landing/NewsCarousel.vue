@@ -28,11 +28,12 @@ interface NewsItem {
     category: string
     body: string
     author: string
-    image: NewsMedia[] | null
+    image: NewsMedia
     published_date: string
 }
 
 const config = useRuntimeConfig()
+const { mediaUrl } = useStrapiMedia()
 
 const { data } = await useFetch<{ data: NewsItem[] }>(
     `${config.public.apiBase}/api/news-and-updates`,
@@ -41,16 +42,11 @@ const { data } = await useFetch<{ data: NewsItem[] }>(
 
 const FALLBACK_IMG_BASE = 'https://picsum.photos/468/468'
 
-function getImageUrl(path?: string | null) {
-    if (!path) return null
-    return `${new URL(config.public.apiBase).origin}${path}`
-}
-
 const items = computed(() => {
     const entries = data.value?.data ?? []
 
     return entries.map((entry, index) => {
-        const resolvedUrl = getImageUrl(entry.image?.[0]?.url)
+        const resolvedUrl = mediaUrl(entry.image?.url)
         const img = resolvedUrl ?? `${FALLBACK_IMG_BASE}?random=${entry.id ?? index}`
 
         return {

@@ -17,7 +17,7 @@
         <!-- Background image -->
         <div
             v-if="backgroundUrl"
-            class="absolute inset-0 bg-cover bg-center z-9 opacity-25"
+            class="absolute inset-0 bg-cover bg-top-left z-9 opacity-25"
             :style="{ backgroundImage: `url('${backgroundUrl}')` }"
         />
         <!-- Dark overlay -->
