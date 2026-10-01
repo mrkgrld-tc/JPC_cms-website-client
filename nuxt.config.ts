@@ -35,6 +35,9 @@ export default defineNuxtConfig({
 
     image: {
         domains: ['res.cloudinary.com'],
-        strapi: {}
+        strapi: {},
+        cloudinary: {
+            baseURL: 'https://res.cloudinary.com/dyogrrj0/image/upload/',
+        },
     }
 })
