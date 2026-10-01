@@ -1,29 +1,23 @@
 <template>
-      <UContainer class="mt-10" >
+      <UContainer class="mt-40" >
+            <p class="text-md font-bold text-blue-700 tracking-wide  mb-2 ">
+                        Our Inspiration
+            </p>
+            <h2 class="text-4xl font-bold  text-gray-900 leading-tight mb-6">
+               TEACHINGS AND PHILOSOPHY OF ST. JOHN PAUL II
+            </h2>
             <div class="grid grid-cols-1 md:grid-cols-2  items-center">
-                <div class="relative overflow-hidden   md:aspect-auto md:h-155 me-0 md:me-5 lg:me-15">
+                
+                <div class="relative overflow-hidden   md:aspect-auto   me-0 md:me-5 lg:me-15">
                     <NuxtImg
-                        src="images/johnpaul.jpg"
-                        class="w-full h-full object-cover"
+                        src="images/stjohnpaul.png"
+                        class="w-full h-full  "
                         alt="St. John Paul II"
-                    />
-                    <div class="absolute inset-0 bg-linear-to-t from-black/80 via-black/10 to-transparent"></div>
-
-                    <div class="absolute bottom-0 left-0 right-0 p-6">
-                        <span class="text-3xl text-sky-400 leading-none">&ldquo;</span>
-                        <p class="text-white text-xl md:text-2xl font-semibold leading-snug -mt-2">
-                        The Future Starts Today,<br class="hidden md:block" /> Not Tomorrow
-                        </p>
-                    </div>
+                    /> 
                 </div>
                 <div class="mt-10 md:mt-0">
-                    <p class="text-sm font-semibold text-gray-500 tracking-wide uppercase mb-2">
-                        Our Inspiration
-                    </p>
-                    <h2 class="text-2xl md:text-3xl font-bold text-gray-900 leading-tight mb-6">
-                        By the Teachings and Philosophy of St. John Paul II
-                    </h2>
-                        <div class="space-y-10 text-gray-600 text-[15px] leading-relaxed">
+                    
+                        <div class="space-y-20 text-gray-600 text-[15px] leading-relaxed">
                             <p>
                             <span class="font-semibold text-gray-900">&ldquo;The future starts today, not tomorrow.&rdquo;</span>
                                 Thus, exhorting students to put their goals into action today without any excuses.
