@@ -6,16 +6,18 @@
                 Formed in Character, Focused on Innovation
             </p>
         </div>
-
-        <Carousel v-if="items.length" :items="items" v-slot="{ item }">
-            <ProgramCard
-                :img="item.img"
-                :title="item.title"
-                :subtitle="item.subtitle"
-                :detail="item.description"
-                :url="item.url"
-            />
-        </Carousel>
+        
+        <div class="w-full min-w-0">
+            <Carousel v-if="items.length" :items="items" v-slot="{ item }">
+                <ProgramCard
+                    :img="item.img"
+                    :title="item.title"
+                    :subtitle="item.subtitle"
+                    :detail="item.description"
+                    :url="item.url"
+                />
+            </Carousel>
+        </div>
     </UContainer>
 </template>
 

@@ -9,7 +9,6 @@
         v-if="mainpageData"
         :featured_news="mainpageData.data.featured_news"
     />
-    <pre>{{ mainpageData }}</pre>
 </template>
 
 <script setup lang="ts">
