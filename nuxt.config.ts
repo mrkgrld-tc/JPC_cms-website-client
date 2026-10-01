@@ -21,5 +21,23 @@ export default defineNuxtConfig({
         theme: {
             colors: ['primary', 'secondary', 'success', 'info', 'warning', 'error']
         }
+    },
+
+    components: [
+        { path: '~/components/layout', pathPrefix: false },
+        { path: '~/components/shared', pathPrefix: false },
+        {
+            path: '~/components',
+            pathPrefix: true,
+            ignore: ['**/layout/**', '**/shared/**']
+        }
+    ],
+
+    image: {
+        domains: ['res.cloudinary.com'],
+        strapi: {},
+        cloudinary: {
+            baseURL: 'https://res.cloudinary.com/dyogrrj0/image/upload/',
+        },
     }
 })
