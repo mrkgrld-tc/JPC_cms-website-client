@@ -1,61 +1,54 @@
 <template>
-  <section class="relative isolate overflow-hidden bg-[url('https://johnpaulcollege.edu.ph/wp-content/uploads/2023/01/banner-jpc-bldg.jpg')] bg-cover bg-center bg-no-repeat" > 
-    <div class="absolute inset-0 -z-10 bg-white/40"></div>
-    <div class="absolute inset-0 -z-10 bg-black/30"></div>
-    <div class="mx-auto max-w-7xl px-3 py-24 lg:px-8 lg:py-40 text-start">
-    <span class="bg-info-900 text-white text-sm font-medium px-5 py-0.5 rounded-md">Roxas, Oriental Mindoro</span>
-      <h1 class="mt-4 text-2xl tracking-tight text-white sm:text-3xl">
-        A JPCian’s that lives with
+<section class="campus relative isolate overflow-hidden min-h-[560px] lg:min-h-[620px]  bg-[url('https://johnpaulcollege.edu.ph/wp-content/uploads/2023/01/banner-jpc-bldg.jpg')] bg-cover bg-center bg-no-repeat">
+ 
+  <div class="absolute inset-0 -z-10 bg-linear-to-r from-blue-700/60 to-transparent"></div>
+  <div class="absolute inset-0 -z-10 bg-black/30"></div>
+
+  <div class="mx-auto grid max-w-6xl items-center gap-8 px-6 py-16 lg:grid-cols-2 lg:py-24">
+
+    <!-- Text -->
+    <div class="relative z-10">
+      <span class="inline-block rounded-full bg-black/25 px-4 py-1.5 text-sm text-white/90 backdrop-blur">
+        Serving Southern Mindoro since 1998.
+      </span>
+
+      <h1 class="mt-5 max-w-lg text-4xl font-semibold leading-tight text-white sm:text-5xl lg:text-[3.4rem]">
+        A person-centered education, rooted in faith.
       </h1>
-      <h1 class="mt-3 text-3xl font-bold leading-8 text-white/80  mx-auto">
-        <Transition name="word" mode="out-in">
-          <span :key="currentWord" class="inline-block text-primary-500 ">
-              {{ currentWord }}
-          </span>
-        </Transition>
-      </h1>
-      <div class="mt-10 flex items-start justify-start gap-x-6 sm:max-w-90">
-        <a href="#" class="rounded-sm bg-primary-500 px-4 py-2.5 text-sm font-semibold text-white shadow hover:bg-secondary-500 w-100 text-center">
-          Explore Program
+
+      <div class="mt-9 flex flex-wrap items-center gap-4">
+        <a href="#programs"
+           class="rounded-full bg-blue-700 px-6 py-2.5 text-sm font-medium text-white shadow-lg shadow-blue-900/30 transition hover:bg-blue-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white">
+          Explore Programs
         </a>
-        <a href="#" class="rounded-sm text-sm font-semibold px-4 py-2.5 border text-white hover:bg-white hover:text-black/80 w-100 text-center">
+        <a href="#academics"
+           class="inline-flex items-center gap-3 rounded-full border border-white/70 px-6 py-2.5 text-sm text-white transition hover:bg-white/15 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white">
           Academics
+          <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/></svg>
         </a>
       </div>
     </div>
-  </section>
+
+    <!-- Students -->
+    <div class="relative h-[580px] sm:h-[640px] lg:h-[590px]">
+    <div class="absolute -bottom-70 left-1/2 h-72 w-[130%] -translate-x-1/2 rounded-[50%] bg-blue-700"></div>
+ 
+      <div class="absolute -bottom-50 -left-20 sm:left-50 lg:-left-0 right-0 h-[120%] ">
+        <NuxtImg
+          src="images/jpc-students3.png"
+          class="h-full w-auto max-w-none object-contain object-bottom"
+          alt="St. John Paul II"
+        />
+      </div>
+       
+    </div>
+  </div>
+</section>
 </template>
 
 
 <script setup lang="ts"> 
-import { ref, onMounted, onUnmounted } from 'vue'
 
-const words = ['Academic Excellence', 'Perseverance', 'Compassion', 'Integrity', 'Nurturing Faith']
-const index = ref(0)
-const currentWord = ref(words[0])
-let timer = 0
 
-onMounted(() => {
-  timer = setInterval(() => {
-    index.value = (index.value + 1) % words.length
-    currentWord.value = words[index.value]
-  }, 2000)
-})
-
-onUnmounted(() => clearInterval(timer))
 </script>
-
-<style scoped>
-.word-enter-active,
-.word-leave-active {
-  transition: all 0.4s ease;
-}
-.word-enter-from {
-  opacity: 0;
-  transform: translateY(20px);
-}
-.word-leave-to {
-  opacity: 0;
-  transform: translateY(-20px);
-}
-</style>    
+ 

@@ -8,7 +8,7 @@
       :ui="{ 
           item: 'basis-1/1 md:basis-1/3',
           dots: 'md:hidden' }"
-      class="mt-5"
+      class="mt-5  w-full"
       @select="onSelect"
   >      
       <slot :item="item" />
