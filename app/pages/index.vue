@@ -15,16 +15,7 @@
 </template>
 
 <script setup lang="ts">
-interface FeaturedNews {
-    id: number
-    title: string
-    subtitle: string
-    category: string
-    body: string
-    author: string
-    published_date: string
-    image?: { id: number; url: string } | null
-}
+import type { NewsItem } from '~/types/news'
 
 interface Program {
     id: number
@@ -47,7 +38,7 @@ interface Hero {
 }
 interface MainpageData {
     id: number
-    featured_news: FeaturedNews | null
+    featured_news: NewsItem | null
     programs: Program[] 
     hero_section: Hero
 }
