@@ -1,12 +1,9 @@
 <template>
     <UContainer class="flex flex-col py-5 md:py-10 min-h-dvh">
-        <UBreadcrumb :items="paths">
-            <template #separator>
-                <span class="mx-1 text-muted">/</span>
-            </template>
-        </UBreadcrumb>
-
-        <h1 class="text-2xl font-semibold uppercase mt-4">Programs</h1>
+        <BreadcrumbHeader
+            :items="paths"
+            title="Programs"
+        />
 
         <ProgramsSearch class="my-5" />
 
