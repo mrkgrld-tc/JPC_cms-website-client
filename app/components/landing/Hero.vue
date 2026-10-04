@@ -35,9 +35,9 @@
  
       <div class="absolute -bottom-50 -left-20 sm:left-50 lg:-left-0 right-0 h-[120%] ">
         <NuxtImg
-          src="images/jpc-students3.png"
+          :src="hero_section.cutout.url"
           class="h-full w-auto max-w-none object-contain object-bottom"
-          alt="St. John Paul II"
+          :alt="hero_section.cutout.alternativeText ?? 'picture'"
         />
       </div>
        
@@ -48,22 +48,14 @@
 
 
 <script setup lang="ts"> 
-
-interface Hero {
-    id: number
-    documentId: string
-    title: string
-    subtitle: string    
-    background_media: [{ id: number; url: string, alternativeText: string }]
-    cta_buttons: [{ id: number; text: string, href: string, is_external: boolean }, { id: number; text: string, href: string, is_external: boolean }]
-}
+import type { Hero, LinkButton } from '../../types/hero';
 
 const props = defineProps<{
     hero_section: Hero
 }>()
-
-const heroBgClass = computed(() => `bg-[url('${props.hero_section.background_media[0].url}')]`);
-const exploreProgramBtn = props.hero_section.cta_buttons[0]
+ 
+const heroBgClass = computed(() => `bg-[url('${props.hero_section.background.url}')]`);
+const exploreProgramBtn: LinkButton | undefined = props.hero_section?.cta_buttons[0]?.[0];
 const academicsBtn = props.hero_section.cta_buttons[1] 
 </script>
  
