@@ -1,5 +1,7 @@
 <template>
-    <LandingHero/>
+    <LandingHero
+    v-if="mainpageData"
+    :hero_section="mainpageData.data.hero_section"/>
     <LandingPhilosophy/>
     <LandingProgramSection
         v-if="mainpageData"
@@ -9,19 +11,11 @@
         v-if="mainpageData"
         :featured_news="mainpageData.data.featured_news"
     />
+    <LandingSustainableDevelopmentGoals/>
 </template>
 
 <script setup lang="ts">
-interface FeaturedNews {
-    id: number
-    title: string
-    subtitle: string
-    category: string
-    body: string
-    author: string
-    published_date: string
-    image?: { id: number; url: string } | null
-}
+import type { NewsItem } from '~/types/news'
 
 interface Program {
     id: number
@@ -34,11 +28,19 @@ interface Program {
     description: string
     cover_image?: { id: number; url: string } | null
 }
-
+interface Hero {
+    id: number
+    documentId: string
+    title: string
+    subtitle: string    
+    background_media: [{ id: number; url: string, alternativeText: string }]
+    cta_buttons: [{ id: number; text: string, href: string, is_external: boolean }, { id: number; text: string, href: string, is_external: boolean }]
+}
 interface MainpageData {
     id: number
-    featured_news: FeaturedNews | null
-    programs: Program[]
+    featured_news: NewsItem | null
+    programs: Program[] 
+    hero_section: Hero
 }
 
 const { findSingle } = useStrapiApi()
