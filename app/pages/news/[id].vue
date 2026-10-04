@@ -6,8 +6,8 @@
             :current="news.title"
         />
 
-        <article class="mt-6 max-w-3xl">
-            <NuxtImg
+        <article class="mt-6">
+            <!-- <NuxtImg
                 v-if="imageUrl"
                 :src="imageUrl"
                 width="1200"
@@ -15,7 +15,7 @@
                 fit="cover"
                 class="w-full h-60 md:h-96 object-cover rounded-xl"
                 :alt="news.title"
-            />
+            /> -->
 
             <h1 class="text-2xl md:text-3xl font-semibold mt-6">{{ news.title }}</h1>
 
