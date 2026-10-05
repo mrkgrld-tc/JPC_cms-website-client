@@ -1,5 +1,5 @@
 <template>
-    <UContainer id="news" class="flex flex-col items-center py-10 md:py-20 ">
+    <UContainer id="news" class="flex flex-col items-center mt-40">
         <div class="flex flex-col items-center text-center mt-10 md:mt-16">
             <h1 class="text-4xl font-bold uppercase">News</h1>
             <p class="text-sm mt-4 max-w-md">
