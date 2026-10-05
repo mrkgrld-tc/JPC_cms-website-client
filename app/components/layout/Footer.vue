@@ -143,6 +143,7 @@ interface SiteSettingsData {
     school_address: string
     school_logo: SchoolLogo
 }
+
 // ── Composables ────────────────────────────
 const { findSingle }  = useStrapiApi()
 const { mediaUrl }    = useStrapiMedia()

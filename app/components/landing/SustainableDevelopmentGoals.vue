@@ -1,5 +1,5 @@
 <template>
-    <div class="flex flex-col items-center text-center mt-10 md:mt-16">
+    <div class="flex flex-col items-center text-center mt-40">
             <h1 class="text-4xl font-bold uppercase">SUSTAINABLE DEVELOPMENT GOALS</h1>
             <p class="text-sm mt-4 max-w-md">
                 We integrate the UN Sustainable Development Goals into our campus and curriculum, teaching students to think globally and act locally
