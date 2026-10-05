@@ -18,5 +18,5 @@ export interface Hero {
     subtitle: string   
     cutout:  MediaAsset
     background: MediaAsset
-    cta_buttons: [LinkButton][];
+    cta_buttons: LinkButton[];
 }
