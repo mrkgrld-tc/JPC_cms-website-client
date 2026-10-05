@@ -20,21 +20,10 @@
 
 <script setup lang="ts">
 import type { NewsItem } from '~/types/news'
-import type { Hero } from '../types/hero';
+import type { Program } from '~/types/program'
+import type { Hero } from '../types/hero'
 import type { Philosophy } from '../types/philosophy'
 
-interface Program {
-    id: number
-    documentId: string
-    name: string
-    code: string | null
-    duration: string | null
-    degree_type: string | null
-    category: string | null
-    description: string
-    cover_image?: { id: number; url: string } | null
-}
- 
 interface MainpageData {
     id: number
     featured_news: NewsItem | null

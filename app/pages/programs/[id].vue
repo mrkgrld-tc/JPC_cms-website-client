@@ -29,7 +29,7 @@
             </UBadge>
         </div>
 
-        <p class="mt-4 whitespace-pre-line">{{ program.description }}</p>
+        <BlocksRenderer :blocks="program.description" class="mt-4" />
 
         <UButton
             to="/#programs"
@@ -44,18 +44,7 @@
 
 <script lang="ts" setup>
 import type { BreadcrumbItem } from '@nuxt/ui'
-
-interface Program {
-    id: number
-    documentId: string
-    name: string
-    code: string | null
-    duration: string | null
-    degree_type: string | null
-    category: string | null
-    description: string
-    cover_image?: { id: number; url: string } | null
-}
+import type { Program } from '~/types/program'
 
 const route = useRoute()
 const { findOne } = useStrapiApi()
@@ -100,7 +89,7 @@ const paths = computed<BreadcrumbItem[]>(() => [
 
 useSeoMeta({
     title: () => program.value.name,
-    description: () => program.value.description.slice(0, 160),
+    description: () => blocksToText(program.value.description).slice(0, 160),
 })
 
 definePageMeta({
