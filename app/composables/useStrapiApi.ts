@@ -21,5 +21,9 @@ export function useStrapiApi() {
         return await useFetch<T>(buildUrl(resource, params))
     }
 
-    return { find, findOne, findSingle }
+    async function fetchList<T>(resource: string, params?: Record<string, unknown>) {
+        return await $fetch<T>(buildUrl(resource, params))
+    }
+
+    return { find, findOne, findSingle, fetchList }
 }
