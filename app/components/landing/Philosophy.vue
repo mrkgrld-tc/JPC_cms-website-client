@@ -1,9 +1,9 @@
 <template>
       <UContainer class="mt-40" >
-            <p class="text-md font-bold text-blue-700 tracking-wide  mb-2 ">
+            <p class="text-h6 font-bold text-primary-500 tracking-wide  mb-2 ">
                 {{ philosophy_section[0].subtitle }}
             </p>
-            <h2 class="text-4xl font-bold  text-gray-900 leading-tight mb-6">
+            <h2 class="text-h3 font-bold  text-typography-700 leading-tight mb-6">
                {{ philosophy_section[0].headings }}
             </h2>
             <div class="grid grid-cols-1 md:grid-cols-2  items-center">

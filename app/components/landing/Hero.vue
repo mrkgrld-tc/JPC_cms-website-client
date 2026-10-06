@@ -8,21 +8,23 @@
 
     <!-- Text -->
     <div class="relative z-10">
-      <span class="inline-block rounded-full bg-black/25 px-4 py-1.5 text-sm text-white/90 backdrop-blur">
+      <span class="inline-block rounded-full bg-black/25 px-4 py-1.5 text-p1 text-white/90 backdrop-blur">
         {{ hero_section.subtitle }}
       </span>
 
-      <h1 class="mt-5 max-w-lg text-4xl font-semibold leading-tight text-white sm:text-5xl lg:text-[3.4rem]">
+      <h1 class="mt-5 max-w-lg   font-semibold leading-tight text-white  text-h2">
         {{ hero_section.title }}
       </h1>
 
+      <p class="  leading-tight text-white">Quality programs, caring teachers, and a community that helps every student grow in knowledge, character, and purpose.</p>
+
       <div class="mt-9 flex flex-wrap items-center gap-4">
         <a :href="exploreProgramBtn.href ?? ''"
-           class="rounded-full bg-blue-700 px-6 py-2.5 text-sm font-medium text-white shadow-lg shadow-blue-900/30 transition hover:bg-blue-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white">
+           class="rounded-full bg-blue-700 px-6 py-2.5 text-p1 font-medium text-white shadow-lg shadow-blue-900/30 transition hover:bg-blue-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white">
            {{ exploreProgramBtn.text }}
         </a>
         <a :href="academicsBtn.href"
-           class="inline-flex items-center gap-3 rounded-full border border-white/70 px-6 py-2.5 text-sm text-white transition hover:bg-white/15 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white">
+           class="inline-flex items-center gap-3 rounded-full border border-white/70 px-6 py-2.5 text-p1 text-white transition hover:bg-white/15 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white">
           {{ academicsBtn.text }}
           <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/></svg>
         </a>
