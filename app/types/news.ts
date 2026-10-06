@@ -11,3 +11,16 @@ export interface NewsItem {
     content: BlockNode[] | null
     image?: { id: number; url: string } | null
 }
+
+export interface StrapiList<T> {
+    data: T[]
+    meta: {
+        pagination: {
+            start?: number
+            limit?: number
+            page?: number
+            pageSize?: number
+            total: number
+        }
+    }
+}
