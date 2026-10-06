@@ -7,13 +7,14 @@
         </div>
     <UContainer  class="  grid grid-cols-1 sm:grid-cols-3 gap-2 items-center  py-10 md:py-20 sm:space-x-20 sm:space-y-0  space-x-0 " >
         
-        <div class="col-span-1  items-center  content-start h-full"> 
+    <div class="col-span-1 flex items-start justify-center h-full">
+        <div class="w-full aspect-square mt-10 overflow-hidden">
             <NuxtImg
-              src="images/sustainable-wheel.png" 
-              class="animate-[spin_10s_linear_infinite] w-full mt-10"
-              alt="Sustainable Development Goals Wheel"
-          
+            src="images/sustainable-wheel.png"
+            class="w-full h-full object-contain animate-[spin_10s_linear_infinite]"
+            alt="Sustainable Development Goals Wheel"
             />
+        </div>
         </div>
         <div class="col-span-2 ">
             <NuxtImg 
