@@ -15,11 +15,11 @@
         </div>
 
         <div class="flex flex-col gap-1 p-3 flex-1">
-            <p v-if="showCategory && news.category" class="text-xs font-semibold text-primary">
+            <p v-if="showCategory && news.category" class="text-small font-semibold text-primary">
                 {{ news.category }}
             </p>
             <p class="font-semibold line-clamp-2 group-hover:text-primary">{{ news.title }}</p>
-            <time v-if="formattedDate" class="text-xs text-muted mt-auto">{{ formattedDate }}</time>
+            <time v-if="formattedDate" class="text-small text-muted mt-auto">{{ formattedDate }}</time>
         </div>
     </NuxtLink>
 </template>
