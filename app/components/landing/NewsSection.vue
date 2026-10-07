@@ -1,68 +1,62 @@
 <template>
-    <UContainer id="news" class="flex flex-col items-center mt-40">
+    <UContainer v-if="featured" id="news" class="flex flex-col items-center mt-40">
         <div class="flex flex-col items-center text-center mt-10 md:mt-16">
-            <h1 class="text-4xl font-bold uppercase">News</h1>
-            <p class="text-sm mt-4 max-w-md">
-                Reports on official school programs, administrative policies, and general announcements.
+            <h1 class="text-h3 font-bold uppercase">News and features</h1>
+            <p class="text-link mt-4 max-w-md">
+                Reports on school programs, policies, and announcements
             </p>
         </div>
 
-        <article
-            v-if="featured_news"
-            class="flex flex-col md:flex-row md:items-center gap-6 md:gap-8 w-full max-w-5xl mt-10 md:mt-16"
-        >
-            <NuxtImg
-                :src="imageSrc"
-                width="600"
-                height="600"
-                fit="cover"
-                class="w-full md:w-2/5 aspect-square object-cover rounded-xl border border-gray-300"
-                :alt="featured_news.title"
-            />
-            <div class="flex flex-col gap-3 md:w-3/5">
-                <h2 class="text-xl md:text-2xl font-medium">{{ featured_news.title }}</h2>
-                <p class="text-xs font-semibold">{{ formattedDate }}</p>
-                <p class="text-base md:mt-4 line-clamp-6 md:line-clamp-4">
-                    {{ featured_news.subtitle }}
-                </p>
+        <div class="flex flex-col gap-6 w-full max-w-5xl mt-10 md:mt-16">
+            <NewsFeatured :news="featured" badge="Featured" />
 
-                <UButton
-                    :to="`/news/${featured_news.documentId}`"
-                    variant="outline"
-                    color="neutral"
-                    size="xl"
-                    class="mt-4 w-full md:w-72 justify-center border-2 border-black rounded-none"
-                >
-                    Read More News
-                </UButton>
+            <div v-if="cards.length" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                <NewsCard v-for="item in cards" :key="item.documentId" :news="item" variant="detailed" />
             </div>
-        </article>
+        </div>
+
+        <UButton
+            to="/news"
+            variant="outline"
+            color="neutral"
+            size="xl"
+            trailing-icon="i-lucide-arrow-right"
+            class="mt-8 border-2 border-black rounded-none"
+        >
+            View all news
+        </UButton>
     </UContainer>
 </template>
 
 <script lang="ts" setup>
-import type { NewsItem } from '~/types/news'
+import type { NewsItem, StrapiList } from '~/types/news'
+
+const CARD_COUNT = 3
 
 const props = defineProps<{
     featured_news: NewsItem | null
 }>()
 
-const { mediaUrl } = useStrapiMedia()
+const { fetchList } = useStrapiApi()
 
-const FALLBACK_IMG_BASE = 'https://picsum.photos/468/468'
-
-const imageSrc = computed(() => {
-    const resolved = mediaUrl(props.featured_news?.image?.url)
-    return resolved ?? `${FALLBACK_IMG_BASE}?random=${props.featured_news?.id ?? 0}`
-})
-
-const formattedDate = computed(() => {
-    const date = props.featured_news?.published_date
-    if (!date) return ''
-    return new Date(date).toLocaleDateString('en-PH', {
-        year: 'numeric',
-        month: 'long',
-        day: 'numeric',
+// Latest stories, excluding the CMS-picked featured one. Without a pick, the newest becomes featured.
+const { data: latest } = await useAsyncData('home-latest-news', () =>
+    fetchList<StrapiList<NewsItem>>('news-and-updates', {
+        sort: ['published_date:desc', 'createdAt:desc'],
+        fields: ['title', 'subtitle', 'category', 'published_date'],
+        populate: ['image'],
+        ...(props.featured_news
+            ? { filters: { documentId: { $ne: props.featured_news.documentId } } }
+            : {}),
+        pagination: { start: 0, limit: props.featured_news ? CARD_COUNT : CARD_COUNT + 1 },
     })
-})
+)
+
+const featured = computed(() => props.featured_news ?? latest.value?.data[0] ?? null)
+
+const cards = computed(() =>
+    (latest.value?.data ?? [])
+        .filter(n => n.documentId !== featured.value?.documentId)
+        .slice(0, CARD_COUNT)
+)
 </script>

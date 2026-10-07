@@ -15,10 +15,10 @@
             <UBadge v-if="news.category" color="neutral" variant="subtle" class="self-start">
                 {{ news.category }}
             </UBadge>
-            <h2 class="text-xl md:text-2xl font-semibold">
+            <h2 class="text-h6 md:text-h5 font-semibold">
                 <NuxtLink :to="url" class="hover:text-primary">{{ news.title }}</NuxtLink>
             </h2>
-            <time v-if="formattedDate" class="text-xs font-semibold text-muted">{{ formattedDate }}</time>
+            <time v-if="formattedDate" class="text-small font-semibold text-muted">{{ formattedDate }}</time>
             <p v-if="news.subtitle" class="line-clamp-3">{{ news.subtitle }}</p>
 
             <UButton

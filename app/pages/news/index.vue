@@ -4,7 +4,7 @@
             :items="paths"
             title="News"
         />
-        <p class="text-sm text-muted mt-1">All stories from across the college</p>
+        <p class="text-link text-muted mt-1">All stories from across the college</p>
 
         <div class="flex flex-col-reverse md:flex-row md:items-center md:justify-between gap-3 mt-6">
             <div class="flex flex-wrap gap-2">
@@ -53,7 +53,7 @@
                 >
                     Load more news
                 </UButton>
-                <p class="text-sm text-muted">Showing {{ items.length }} of {{ total }} stories</p>
+                <p class="text-link text-muted">Showing {{ items.length }} of {{ total }} stories</p>
             </div>
         </div>
 
