@@ -1,21 +1,28 @@
 <template>
-    <LandingHero
-        v-if="mainpageData"
-        :hero_section="mainpageData.data.hero_section"
-    />
-    <LandingPhilosophy
-        v-if="mainpageData"
-        :philosophy_section="mainpageData.data.philosophy_section"
-    />
-    <LandingProgramSection
-        v-if="mainpageData"
-        :programs="mainpageData.data.programs"
-    />
-    <LandingNewsSection
-        v-if="mainpageData"
-        :featured_news="mainpageData.data.featured_news"
-    />
-    <LandingSustainableDevelopmentGoals/>
+    <div class="space-y-40">
+        <LandingHero
+            v-if="mainpageData"
+            :hero_section="mainpageData.data.hero_section"
+        />
+        <LandingPhilosophy
+            v-if="mainpageData"
+            :philosophy_section="mainpageData.data.philosophy_section"
+        />
+        <div class="bg-gray-200 py-20">
+            <LandingProgramSection
+                v-if="mainpageData"
+                :programs="mainpageData.data.programs"
+            />
+        </div>
+        <LandingNewsSection
+            v-if="mainpageData"
+            :featured_news="mainpageData.data.featured_news"
+        />
+        <div class="bg-gray-200 py-20">
+            <LandingSustainableDevelopmentGoals/>
+        </div> 
+            <LandingWhereToFindUs /> 
+    </div>
 </template>
 
 <script setup lang="ts">

@@ -1,5 +1,5 @@
 <template>
-      <UContainer class="mt-40" >
+      <UContainer  >
             <p class="text-h6 font-bold text-primary-500 tracking-wide  mb-2 ">
                 {{ philosophy_section[0].subtitle }}
             </p>
