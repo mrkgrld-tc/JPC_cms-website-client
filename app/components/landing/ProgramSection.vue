@@ -1,5 +1,5 @@
 <template>
-    <UContainer id="programs" class="flex flex-col items-center py-10 md:py-20 min-h-dvh">
+    <UContainer id="programs" class="flex flex-col items-center ">
         <div class="flex flex-col items-center text-center mt-10 md:mt-16">
             <h1 class="text-4xl font-bold uppercase">Programs</h1>
             <p class="text-sm mt-4 max-w-md">
@@ -22,14 +22,7 @@
 </template>
 
 <script lang="ts" setup>
-interface Program {
-    id: number
-    documentId: string
-    name: string
-    degree_type: string | null
-    description: string
-    cover_image?: { id: number; url: string } | null
-}
+import type { Program } from '~/types/program'
 
 const props = defineProps<{
     programs: Program[]
@@ -44,7 +37,7 @@ const items = computed(() =>
         img: mediaUrl(program.cover_image?.url) ?? `${FALLBACK_IMG_BASE}?random=${program.id ?? index}`,
         title: program.name,
         subtitle: program.degree_type ?? '',
-        description: program.description,
+        description: blocksToText(program.description),
         url: `/programs/${program.documentId}`,
     }))
 )
