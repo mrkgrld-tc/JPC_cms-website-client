@@ -1,6 +1,6 @@
 <template>
     <div class="flex items-center gap-3">
-        <span class="text-sm font-semibold">Share this story</span>
+        <span class="text-link font-semibold">Share this story</span>
 
         <UButton
             :to="facebookUrl"

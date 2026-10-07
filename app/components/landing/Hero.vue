@@ -12,7 +12,7 @@
         {{ hero_section.subtitle }}
       </span>
 
-      <h1 class="mt-5 max-w-lg   font-semibold leading-tight text-white  text-h2">
+      <h1 class="mt-5 max-w-lg   font-semibold leading-tight text-white  text-h2 ">
         {{ hero_section.title }}
       </h1>
 
