@@ -12,14 +12,17 @@
         </div>
 
         <div class="flex flex-col gap-1 p-3 flex-1">
-            <p class="text-p1 font-semibold line-clamp-1 group-hover:text-primary">{{ title }}</p>
-            <p class="text-link text-muted line-clamp-3">{{ detail }}</p>
+            <p class="text-h6 font-semibold line-clamp-2 group-hover:text-primary">{{ title }}</p>
+            <p class="text-p1 text-muted line-clamp-3">{{ detail }}</p>
 
-            <div class="my-4 mt-auto">
-                <UButton size="xl" :to="url" variant="ghost">
-                    Read more
-                </UButton>
-            </div>
+            <UButton
+                :to="url"
+                variant="link"
+                trailing-icon="i-lucide-arrow-right"
+                class="self-start px-0"
+            >
+                Read more
+            </UButton>
         </div>
     </div>
 </template>
