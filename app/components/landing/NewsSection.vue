@@ -29,7 +29,8 @@
 </template>
 
 <script lang="ts" setup>
-import type { NewsItem, StrapiList } from '~/types/news'
+import type { NewsItem } from '~/types/news'
+import type { StrapiList } from '~/types/strapi'
 
 const CARD_COUNT = 3
 

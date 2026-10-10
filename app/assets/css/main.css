@@ -73,6 +73,8 @@
   --ui-text-muted: var(--color-custom-typography-400);
   --ui-text-highlighted: var(--color-custom-typography-900);
   --ui-text-inverted: var(--color-custom-typography-50);
+
+  --ui-header-height: --spacing(24);
 }
  
  
