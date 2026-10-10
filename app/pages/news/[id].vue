@@ -1,11 +1,10 @@
 <template>
     <UContainer class="flex flex-col py-5 md:py-10 min-h-dvh">
+        <BreadcrumbHeader
+            :items="paths"
+            title="News"
+        />
         <div class="w-full max-w-3xl mx-auto">
-            <BreadcrumbHeader
-                :items="paths"
-                title="News"
-            />
-
             <article class="mt-6">
                 <UBadge v-if="news.category" color="primary" variant="subtle">
                     {{ news.category }}
@@ -42,7 +41,8 @@
 
 <script lang="ts" setup>
 import type { BreadcrumbItem } from '@nuxt/ui'
-import type { NewsItem, StrapiList } from '~/types/news'
+import type { NewsItem } from '~/types/news'
+import type { StrapiList } from '~/types/strapi'
 
 const RELATED_COUNT = 3
 

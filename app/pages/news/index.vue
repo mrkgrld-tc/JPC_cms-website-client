@@ -69,7 +69,8 @@
 
 <script lang="ts" setup>
 import type { BreadcrumbItem } from '@nuxt/ui'
-import type { NewsItem, StrapiList } from '~/types/news'
+import type { NewsItem } from '~/types/news'
+import type { StrapiList } from '~/types/strapi'
 
 const ALL = 'All'
 const FIRST_BATCH = 10 // 1 featured + 9 cards
