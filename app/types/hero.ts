@@ -15,8 +15,10 @@ export interface Hero {
     id: number
     documentId: string
     title: string
+    badge:string
     subtitle: string   
     cutout:  MediaAsset
     background: MediaAsset
-    cta_buttons: LinkButton[];
+    primary_cta: LinkButton;
+    secondary_cta: LinkButton;
 }
