@@ -9,7 +9,7 @@
         
         <div class="w-full min-w-0">
             <Carousel v-if="items.length" :items="items" v-slot="{ item }">
-                <ProgramCard
+                <ProgramsCard
                     :img="item.img"
                     :title="item.title"
                     :subtitle="item.subtitle"
@@ -28,17 +28,6 @@ const props = defineProps<{
     programs: Program[]
 }>()
 
-const { mediaUrl } = useStrapiMedia()
-
-const FALLBACK_IMG_BASE = 'https://picsum.photos/468/468'
-
-const items = computed(() =>
-    (props.programs ?? []).map((program, index) => ({
-        img: mediaUrl(program.cover_image?.url) ?? `${FALLBACK_IMG_BASE}?random=${program.id ?? index}`,
-        title: program.name,
-        subtitle: program.degree_type ?? '',
-        description: blocksToText(program.description),
-        url: `/programs/${program.documentId}`,
-    }))
-)
+const { toCard } = useProgramCard()
+const items = computed(() => (props.programs ?? []).map(toCard))
 </script>

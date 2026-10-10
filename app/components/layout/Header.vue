@@ -6,9 +6,9 @@
           v-if="logoUrl"
           :src="logoUrl"
           :alt="schoolName"
-          class="h-10 w-auto"
+          class="h-15 w-auto"
         />
-        <p class="text-white text-sm uppercase font-semibold">{{ schoolName }}</p>
+        <p class="text-white text-h6 uppercase font-semibold">{{ schoolName }}</p>
       </NuxtLink>
     </template>
 

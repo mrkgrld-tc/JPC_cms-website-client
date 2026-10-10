@@ -32,7 +32,7 @@
         <BlocksRenderer :blocks="program.description" class="mt-4" />
 
         <UButton
-            to="/#programs"
+            to="/programs"
             variant="outline"
             color="neutral"
             class="mt-8 self-start rounded-none border-2 border-black"
@@ -83,7 +83,7 @@ const details = computed(() =>
 
 const paths = computed<BreadcrumbItem[]>(() => [
     { label: 'Home', to: '/' },
-    { label: 'Programs', to: '/#programs' },
+    { label: 'Programs', to: '/programs' },
     { label: program.value.name },
 ])
 
