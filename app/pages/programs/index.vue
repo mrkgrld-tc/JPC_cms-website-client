@@ -10,7 +10,7 @@
                     :key="cat"
                     size="sm"
                     class="rounded-full px-4"
-                    :color="cat === category ? 'primary' : 'neutral'"
+                    color="neutral"
                     :variant="cat === category ? 'solid' : 'outline'"
                     @click="category = cat"
                 >
