@@ -1,15 +1,28 @@
 <template>
     <article class="flex flex-col md:flex-row rounded-xl border border-gray-300 overflow-hidden">
-        <NuxtLink :to="url" class="md:w-1/2 shrink-0">
+        <div class="relative w-full aspect-3/2 overflow-hidden">
+            <!-- blurred backdrop: same image, tiny and stretched -->
             <NuxtImg
                 :src="imageSrc"
-                width="1200"
-                height="675"
+                width="60"
+                height="40"
                 fit="cover"
-                class="w-full h-full aspect-video object-cover"
+                alt=""
+                aria-hidden="true"
+                loading="lazy"
+                class="absolute inset-0 w-full h-full object-cover scale-125 blur-2xl saturate-150"
+            />
+
+            <!-- foreground: fully visible, never cropped -->
+            <NuxtImg
+                :src="imageSrc"
+                width="600"
+                height="338"
+                fit="inside"
+                class="relative w-full h-full object-contain transition-transform group-hover:scale-105"
                 :alt="news.title"
             />
-        </NuxtLink>
+        </div>
 
         <div class="flex flex-col gap-3 p-5 md:p-8 md:justify-center">
             <UBadge v-if="news.category" color="neutral" variant="subtle" class="self-start">
