@@ -3,7 +3,7 @@ const address =
   'M G Andaya Compound, Odiong, Roxas, Oriental Mindoro, Roxas, Philippines'
 
 // Opens Google Maps directions to the address
-const directionsUrl = `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(
+const directionsUrl = `https://www.google.com/maps/dir/destination=${encodeURIComponent(
   'John Paul College, ' + address,
 )}`
 </script>
@@ -36,14 +36,16 @@ const directionsUrl = `https://www.google.com/maps/dir/?api=1&destination=${enco
           <p class="mt-8 text-sm leading-relaxed text-gray-800">
             {{ address }}
           </p>
-          <a
-            :href="directionsUrl"
+         <UButton
+            :to="directionsUrl"
             target="_blank"
             rel="noopener"
-            class="mt-6 inline-block border-2 border-gray-900 px-6 py-2 text-sm font-medium text-gray-900 transition hover:bg-gray-900 hover:text-white"
+            variant="outline"
+            color="neutral"
+            class="mt-6 border-2 border-gray-900 rounded-none px-6 py-2 text-sm font-medium"
           >
             Get Directions
-          </a>
+        </UButton>
         </div>
 
         <!-- Decorative map pin -->
