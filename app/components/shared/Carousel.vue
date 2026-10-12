@@ -4,6 +4,9 @@
         v-slot="{ item }"
         loop  
         dots
+        arrows 
+        :prev="{ size: 'md', class: 'hidden md:inline-flex' }"
+        :next="{ size: 'md', class: 'hidden md:inline-flex' }"
         :items="detailedProps.items"
         :ui="{ 
             item: 'basis-1/1 md:basis-1/3',
@@ -14,7 +17,7 @@
         <slot :item="item" />
     </UCarousel>
 
-    <div class="hidden md:flex items-center justify-center gap-1 mt-15">
+    <!-- <div class="hidden md:flex items-center justify-center gap-1 mt-15">
         <button
             type="button"
             class="size-7 w-15 bg-transparent text-xs font-medium flex items-center justify-center transition hover:bg-info-300 cursor-pointer"
@@ -43,7 +46,7 @@
         >
             <UIcon name="i-lucide-chevron-right" class="size-5" />
         </button>
-    </div>
+    </div> -->
 </template>
 
 <script setup lang="ts">

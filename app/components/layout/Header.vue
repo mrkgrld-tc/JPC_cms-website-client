@@ -1,5 +1,10 @@
 <template>
-  <UHeader :ui="{ root: 'bg-blue-700' }">
+  <UHeader 
+    :ui="{ 
+      root: 'bg-blue-700' 
+    }"
+    v-model:open="menuOpen"
+  >
     <template #left>
       <NuxtLink to="/" class="flex items-center gap-2">
         <img
@@ -8,20 +13,27 @@
           :alt="schoolName"
           class="h-15 w-auto"
         />
-        <p class="text-white text-h6 uppercase font-semibold">{{ schoolName }}</p>
+        <p
+          class="text-h6 uppercase font-semibold"
+          :class="menuOpen ? 'text-gray-900 dark:text-white' : 'text-white'"
+        >
+          {{ schoolName }}
+        </p>
       </NuxtLink>
     </template>
 
-    <UNavigationMenu
-      variant="link"
-      :items="items"
-      class="ms-auto"
-      :ui="{
-        list: 'gap-6',
-        link: 'text-white/70 hover:text-white data-[active]:text-white',
-        linkLabel: 'font-normal text-sm'
-      }"
-    />
+    <template #right>
+      <UNavigationMenu
+        variant="link"
+        :items="items"
+        class="hidden lg:flex"
+        :ui="{
+          list: 'gap-6',
+          link: 'text-white/70 hover:text-white data-[active]:text-white',
+          linkLabel: 'font-normal text-sm'
+        }"
+      />
+    </template>
 
     <template #body>
       <UNavigationMenu
@@ -35,6 +47,8 @@
 
 <script setup lang="ts">
 import type { NavigationMenuItem } from '@nuxt/ui'
+
+const menuOpen = ref(false)
 
 interface NavItem {
   id: number
@@ -89,5 +103,9 @@ const logoUrl = computed(() => {
   const path = siteSettings.value?.data?.school_logo?.url
   if (!path) return null
   return `${new URL(config.public.apiBase).origin}${path}`
+})
+
+watch(() => route.fullPath, () => {
+  menuOpen.value = false
 })
 </script>

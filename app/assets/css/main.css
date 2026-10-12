@@ -1,7 +1,7 @@
 @import "tailwindcss";
 @import "@nuxt/ui";
 
-@theme {
+/* @theme {
   --font-sans: 'Poppins', sans-serif;
   --text-h2: 3.0625rem;
   --text-h3: 2.4375rem;
@@ -13,7 +13,39 @@
   
   --text-link: 0.8125rem;
   --text-small: 0.625rem;
+} */
+
+@theme {
+  --font-sans: 'Poppins', sans-serif;
+
+  --text-h1: clamp(2.25rem, 1.639rem + 2.717vw, 3.8125rem);       /* 36px → 61px */
+  --text-h1--line-height: 1.15;
+
+  --text-h2: clamp(1.875rem, 1.41rem + 2.065vw, 3.0625rem);       /* 30px → 49px */
+  --text-h2--line-height: 1.2;
+
+  --text-h3: clamp(1.625rem, 1.307rem + 1.413vw, 2.4375rem);      /* 26px → 39px */
+  --text-h3--line-height: 1.25;
+
+  --text-h4: clamp(1.375rem, 1.155rem + 0.978vw, 1.938rem);       /* 22px → 31px */
+  --text-h4--line-height: 1.3;
+
+  --text-h5: clamp(1.25rem, 1.128rem + 0.543vw, 1.5625rem);       /* 20px → 25px */
+  --text-h5--line-height: 1.35;
+
+  --text-h6: clamp(1.125rem, 1.076rem + 0.217vw, 1.25rem);        /* 18px → 20px */
+  --text-h6--line-height: 1.4;
+
+  --text-p1: clamp(0.9375rem, 0.913rem + 0.109vw, 1rem);          /* 15px → 16px */
+  --text-p1--line-height: 1.6;
+
+  --text-link: clamp(0.75rem, 0.726rem + 0.109vw, 0.8125rem);     /* 12px → 13px */
+  --text-link--line-height: 1.5;
+
+  --text-small: clamp(0.5625rem, 0.538rem + 0.109vw, 0.625rem);   /* 9px → 10px */
+  --text-small--line-height: 1.4;
 }
+
 @theme static {
   /* Dominant */
   --color-custom-primary-100: oklch(93% 0 0);
