@@ -18,6 +18,16 @@
                 />
             </Carousel>
         </div>
+        <UButton
+            to="/programs"
+            variant="outline"
+            color="neutral"
+            size="xl"
+            trailing-icon="i-lucide-arrow-right"
+            class="mt-8 border-2 border-black rounded-none"
+        >
+            View all programs
+        </UButton>
     </UContainer>
 </template>
 

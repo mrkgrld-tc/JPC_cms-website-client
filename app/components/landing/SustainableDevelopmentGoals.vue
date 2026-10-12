@@ -7,13 +7,14 @@
                     <div class="w-full aspect-square mt-10 overflow-hidden">
                         <NuxtImg
                         src="images/sustainable-wheel.png"
-                        class="w-full h-full object-contain animate-[spin_30s_linear_infinite]"
+                        class="w-full h-full object-contain "
+                        :class="sdg_section.media.is_rotating ? 'animate-[spin_30s_linear_infinite]' : ''"
                         alt="Sustainable Development Goals Wheel"
                         />
                     </div>
                     </div>
                     <div class="col-span-2 "> 
-                        <p class="my-10">John Paul College is wholeheartedly committed to contributing to the fulfillment of the diverse United Nations Sustainable Development Goals (SDGs). Through a multifaceted approach, the school aligns its educational and research initiatives with the SDGs, aiming to address pressing global challenges.<br><br>Through various outreach programs, community engagement, and partnerships with local organizations, John Paul College actively seeks solutions to reduce poverty, promote quality education, and enhance environmental conservation. Moreover, the school strives to cultivate innovation and entrepreneurship, spurring economic growth and inclusive development in the region. With a steadfast dedication to these SDGs, John Paul College stands as a beacon of hope, inspiring …</p>
+                        <p class="my-10 whitespace-pre-line" v-html="sdg_section.body"> </p>
                     <UButton
                         to="/sustainable-development-goals"
                         variant="outline"
@@ -21,6 +22,7 @@
                         size="xl"
                         class="mt-4 w-full md:w-72 justify-center border-2 border-black rounded-none"
                         trailing-icon="i-lucide-arrow-right"
+                        disabled
                     >
                         Explore the 17 Goals
                     </UButton>
@@ -30,6 +32,7 @@
                         color="neutral"
                         size="xl"
                         class="mt-4 w-full md:w-72 justify-center border-2 border-black rounded-none md:ms-5"
+                        disabled
                     >
                         Contribution of JPC
                     </UButton>
@@ -40,6 +43,10 @@
 </template>
 
 <script lang="ts" setup>
-
+import type { SdgCommitment } from '~/types/sdg';
+const props = defineProps<{
+    sdg_section: SdgCommitment
+}>()
+ 
 
 </script>

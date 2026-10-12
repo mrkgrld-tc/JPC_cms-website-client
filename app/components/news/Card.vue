@@ -3,13 +3,26 @@
         :to="`/news/${news.documentId}`"
         class="group flex flex-col h-full rounded-xl border border-gray-300 overflow-hidden transition hover:shadow-md hover:border-gray-400"
     >
-        <div class="w-full aspect-video overflow-hidden">
+        <div class="relative w-full aspect-3/2 overflow-hidden">
+            <!-- blurred backdrop: same image, tiny and stretched -->
+            <NuxtImg
+                :src="imageSrc"
+                width="60"
+                height="40"
+                fit="cover"
+                alt=""
+                aria-hidden="true"
+                loading="lazy"
+                class="absolute inset-0 w-full h-full object-cover scale-125 blur-2xl saturate-150"
+            />
+
+            <!-- foreground: fully visible, never cropped -->
             <NuxtImg
                 :src="imageSrc"
                 width="600"
                 height="338"
-                fit="cover"
-                class="w-full h-full object-cover transition-transform group-hover:scale-105"
+                fit="inside"
+                class="relative w-full h-full object-contain transition-transform group-hover:scale-105"
                 :alt="news.title"
             />
         </div>

@@ -1,5 +1,7 @@
 <template>
+
     <div class="space-y-40">
+        
         <LandingHero
             v-if="mainpageData"
             :hero_section="mainpageData.data.hero_section"
@@ -17,10 +19,13 @@
         <LandingNewsSection
             v-if="mainpageData"
             :featured_news="mainpageData.data.featured_news"
-        />
-        <div class="bg-gray-200 py-20">
-            <LandingSustainableDevelopmentGoals/>
-        </div> 
+        />  
+        <!-- <div class="bg-gray-200 py-20">
+            <LandingSustainableDevelopmentGoals
+                v-if="mainpageData"
+                :sdg_section="mainpageData.data.sdg_section"
+            />
+        </div>     -->
             <LandingWhereToFindUs /> 
     </div>
 </template>
@@ -30,6 +35,7 @@ import type { NewsItem } from '~/types/news'
 import type { Program } from '~/types/program'
 import type { Hero } from '../types/hero'
 import type { Philosophy } from '../types/philosophy'
+import type { SdgCommitment } from '~/types/sdg'
 
 interface MainpageData {
     id: number
@@ -37,6 +43,7 @@ interface MainpageData {
     programs: Program[] 
     hero_section: Hero,
     philosophy_section: Philosophy,
+    sdg_section: SdgCommitment
 }
 
 const { findSingle } = useStrapiApi()
@@ -45,12 +52,19 @@ const { data: mainpageData } = await findSingle<{ data: MainpageData }>(
     'main-page',
     {
         populate: {
-            hero_section: { populate: '*' },
+            hero_section: {
+            populate: {
+                cutout: { populate: '*' },
+                background: { populate: '*' },
+                primary_cta: { populate: '*' },
+                secondary_cta: { populate: '*' },
+            },
+            },
             philosophy_section: { populate: '*' },
-            sdg_section: { populate: '*' },
             featured_news: { populate: ['image'] },
             programs: { populate: '*' },
+           
         },
     }
-)
+) 
 </script>
