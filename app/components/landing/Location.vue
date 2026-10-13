@@ -3,9 +3,7 @@ const address =
   'M G Andaya Compound, Odiong, Roxas, Oriental Mindoro, Roxas, Philippines'
 
 // Opens Google Maps directions to the address
-const directionsUrl = `https://www.google.com/maps/dir/destination=${encodeURIComponent(
-  'John Paul College, ' + address,
-)}`
+const directionsUrl = `https://www.google.com/maps/place/John+Paul+College/@12.5961005,121.4965206,17z/data=!3m1!4b1!4m6!3m5!1s0x33bb49b783371d1d:0xe57ac5e5b0449b94!8m2!3d12.5961005!4d121.4990955!16s%2Fg%2F12ml2vn4n?entry=ttu&g_ep=EgoyMDI2MTAwNy4wIKXMDSoASAFQAw%3D%3D`
 </script>
 
 <template>
