@@ -2,6 +2,10 @@ export interface MediaAsset {
   id: number;
   url: string;
   alternativeText: string;
+  mime: string;
+}
+export interface graphic {
+  graphic: MediaAsset
 }
 
 export interface LinkButton {
@@ -16,7 +20,9 @@ export interface Hero {
     documentId: string
     title: string
     subtitle: string   
-    cutout:  MediaAsset
+    badge: string   
+    cutout:  graphic
     background: MediaAsset
-    cta_buttons: LinkButton[];
+    primary_cta: LinkButton;
+    secondary_cta: LinkButton;
 }
