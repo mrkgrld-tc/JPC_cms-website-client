@@ -20,12 +20,12 @@
             v-if="mainpageData"
             :featured_news="mainpageData.data.featured_news"
         />  
-        <!-- <div class="bg-gray-200 py-20">
+        <div class="bg-gray-200 py-20">
             <LandingSustainableDevelopmentGoals
                 v-if="mainpageData"
                 :sdg_section="mainpageData.data.sdg_section"
             />
-        </div>     -->
+        </div>    
             <LandingWhereToFindUs /> 
     </div>
 </template>
@@ -63,8 +63,20 @@ const { data: mainpageData } = await findSingle<{ data: MainpageData }>(
             philosophy_section: { populate: '*' },
             featured_news: { populate: ['image'] },
             programs: { populate: '*' },
-           
+          sdg_section: {
+            populate: {
+                media: {
+                populate: {
+                    image: true,
+                },
+                },
+                primary_cta: true,
+                secondary_cta: true,
+            },
+            },
         },
     }
 ) 
+
+console.log(mainpageData, 'testing')
 </script>
