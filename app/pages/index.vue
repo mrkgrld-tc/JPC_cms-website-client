@@ -63,16 +63,16 @@ const { data: mainpageData } = await findSingle<{ data: MainpageData }>(
             philosophy_section: { populate: '*' },
             featured_news: { populate: ['image'] },
             programs: { populate: '*' },
-          sdg_section: {
-            populate: {
-                media: {
+            sdg_section: {
                 populate: {
-                    image: true,
+                    media: {
+                    populate: {
+                        image: true,
+                    },
+                    },
+                    primary_cta: true,
+                    secondary_cta: true,
                 },
-                },
-                primary_cta: true,
-                secondary_cta: true,
-            },
             },
         },
     }
