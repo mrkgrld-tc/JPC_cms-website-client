@@ -1,12 +1,12 @@
 <template>
 
         <UContainer  class="py-10" >
-            <h1 class="text-h3 font-bold uppercase text-balance">Our Commitment to the Sustainable Development Goals</h1> 
+            <h1 class="text-h3 font-bold uppercase text-balance">{{sdg_section?.title}}</h1> 
             <section class=" grid grid-cols-1 sm:grid-cols-3 gap-2 items-center md:py-20 sm:space-x-20 sm:space-y-0  space-x-0 ">
                 <div class="col-span-1 flex items-start justify-center h-full">
                     <div class="w-full aspect-square mt-10 overflow-hidden">
                         <NuxtImg
-                        src="images/sustainable-wheel.png"
+                        :src="sdg_section?.media?.image?.url"
                         class="w-full h-full object-contain "
                         :class="sdg_section.media.is_rotating ? 'animate-[spin_30s_linear_infinite]' : ''"
                         alt="Sustainable Development Goals Wheel"
@@ -14,7 +14,7 @@
                     </div>
                     </div>
                     <div class="col-span-2 "> 
-                        <p class="my-10 whitespace-pre-line" v-html="sdg_section.body"> </p>
+                       <BlocksRenderer :blocks="sdg_section?.body" class="mt-6" /> 
                     <UButton
                         to="/sustainable-development-goals"
                         variant="outline"

@@ -17,9 +17,7 @@
                 </div>
                 <div class="mt-10 md:mt-0"> 
                         <div class="space-y-20 text-gray-600 text-[15px] leading-relaxed" >
-    console
                             <BlocksRenderer :blocks="philosophy_section?.quote" class="mt-6" />
-                          
                         </div>
                 </div>
             </div> 
