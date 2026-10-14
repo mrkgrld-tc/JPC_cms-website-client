@@ -10,23 +10,23 @@
                     {{ news.category }}
                 </UBadge>
 
-                <h1 class="text-2xl md:text-3xl font-semibold mt-3">{{ news.title }}</h1>
+                <h1 class="text-h4 font-semibold mt-3">{{ news.title }}</h1>
 
-                <p v-if="details" class="mt-3 text-sm text-muted">{{ details }}</p>
+                <p v-if="details" class="mt-3 text-link text-muted">{{ details }}</p>
 
-                <p v-if="news.subtitle" class="mt-4 text-lg text-muted">
+                <p v-if="news.subtitle" class="mt-4 text-h6 text-muted">
                     {{ news.subtitle }}
                 </p>
 
                 <BlocksRenderer :blocks="news.content" class="mt-6" />
             </article>
 
-            <NewsShare :url="shareUrl" :title="news.title" class="mt-10 pt-6 border-t border-default" />
+            <NewsShare :url="shareUrl" :title="news.title" label="Share this news" class="mt-10 pt-6 border-t border-default" />
         </div>
 
         <section v-if="related?.length" class="mt-16 pt-10 border-t border-default">
             <div class="flex items-center justify-between gap-4">
-                <h2 class="text-xl md:text-2xl font-semibold">Read more</h2>
+                <h2 class="text-h5 font-semibold">Read more</h2>
                 <UButton to="/news" variant="link" trailing-icon="i-lucide-arrow-right" class="px-0">
                     View all news
                 </UButton>

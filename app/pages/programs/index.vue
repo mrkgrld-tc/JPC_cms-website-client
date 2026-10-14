@@ -1,9 +1,8 @@
 <template>
     <UContainer class="flex flex-col py-5 md:py-10 min-h-dvh">
         <BreadcrumbHeader :items="paths" title="Programs" />
-        <p class="text-link text-muted mt-1">Formed in Character, Focused on Innovation</p>
 
-        <div class="flex flex-col-reverse md:flex-row md:items-center md:justify-between gap-3 mt-6">
+        <div class="flex flex-col-reverse md:flex-row md:items-center md:justify-between gap-3">
             <div v-if="categories.length > 2" class="flex flex-wrap gap-2">
                 <UButton
                     v-for="cat in categories"

@@ -4,9 +4,8 @@
             :items="paths"
             title="News"
         />
-        <p class="text-link text-muted mt-1">All stories from across the college</p>
 
-        <div class="flex flex-col-reverse md:flex-row md:items-center md:justify-between gap-3 mt-6">
+        <div class="flex flex-col-reverse md:flex-row md:items-center md:justify-between gap-3">
             <div class="flex flex-wrap gap-2">
                 <UButton
                     v-for="cat in categories"
