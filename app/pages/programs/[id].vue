@@ -5,16 +5,31 @@
             title="Programs"
         />
 
-        <ProgramsSearch class="my-5" />
+        <!-- <ProgramsSearch class="my-5" /> -->
+        <div class="relative w-full h-150 shrink-0 overflow-hidden bg-gray-100 rounded-xl">
+            <!-- blurred backdrop: same image, tiny and stretched -->
+            <NuxtImg
+                :src="imageSrc"
+                width="60"
+                height="60"
+                fit="cover"
+                alt=""
+                aria-hidden="true"
+                loading="lazy"
+                class="absolute inset-0 w-full h-full object-cover scale-125 blur-2xl saturate-150"
+            />
 
-        <NuxtImg
-            :src="imageSrc"
-            width="1200"
-            height="600"
-            fit="cover"
-            class="w-full h-72 md:h-150 object-cover object-top mt-5 md:mt-10 rounded-xl"
-            :alt="program.name"
-        />
+            <!-- foreground: fully visible, never cropped -->
+            <NuxtImg
+                :src="imageSrc"
+                width="1200"
+                height="600"
+                fit="inside"
+                loading="lazy"
+                class="relative w-full h-full object-contain transition-transform group-hover:scale-105"
+                :alt="program.name"
+            />
+        </div>
 
         <h2 class="text-3xl uppercase mt-4">{{ program.name }}</h2>
 

@@ -8,7 +8,7 @@
             </UBreadcrumb>
         </nav>
 
-        <h1 class="text-h4 font-bold uppercase mt-2">{{ title }}</h1>
+        <h1 class="text-h5 font-semibold uppercase mt-2">{{ title }}</h1>
     </header>
 </template>
 
