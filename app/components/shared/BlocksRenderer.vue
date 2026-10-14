@@ -101,7 +101,7 @@ export default defineComponent({
 
                 case 'image': {
                     const { url, alternativeText, caption } = block.image
-                    return h('figure', { class: 'my-6' }, [
+                    return h('figure', { class: 'my-6 flex flex-col items-center' }, [
                         h('img', {
                             src: mediaUrl(url) ?? url,
                             alt: alternativeText ?? '',
@@ -109,7 +109,7 @@ export default defineComponent({
                             class: 'max-w-full h-auto rounded-lg',
                         }),
                         caption
-                            ? h('figcaption', { class: 'mt-2 text-link text-muted' }, caption)
+                            ? h('figcaption', { class: 'mt-2 text-link text-muted text-center' }, caption)
                             : null,
                     ])
                 }
