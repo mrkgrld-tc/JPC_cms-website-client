@@ -1,5 +1,5 @@
 <template>
-    <header class="flex flex-col">
+    <header class="flex flex-col mb-6">
         <nav aria-label="Breadcrumb" class="flex flex-col gap-1">
             <UBreadcrumb :items="items">
                 <template #separator>
@@ -8,7 +8,7 @@
             </UBreadcrumb>
         </nav>
 
-        <h1 class="text-h5 font-semibold uppercase mt-4">{{ title }}</h1>
+        <h1 class="text-h5 font-semibold uppercase mt-2">{{ title }}</h1>
     </header>
 </template>
 
