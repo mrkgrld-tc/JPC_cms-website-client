@@ -6,7 +6,7 @@ export function useStrapiApi() {
 
     function buildUrl(path: string, params?: Record<string, unknown>) {
         const query = params ? qs.stringify(params, { encodeValuesOnly: true }) : ''
-         
+         console.log(query ? `${baseUrl}/${path}?${query}` : `${baseUrl}/${path}`)
         return query ? `${baseUrl}/${path}?${query}` : `${baseUrl}/${path}`
     }
 

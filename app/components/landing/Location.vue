@@ -1,49 +1,42 @@
-<script setup lang="ts">
-const address =
-  'M G Andaya Compound, Odiong, Roxas, Oriental Mindoro, Roxas, Philippines'
-
-// Opens Google Maps directions to the address
-const directionsUrl = `https://www.google.com/maps/place/John+Paul+College/@12.5961005,121.4965206,17z/data=!3m1!4b1!4m6!3m5!1s0x33bb49b783371d1d:0xe57ac5e5b0449b94!8m2!3d12.5961005!4d121.4990955!16s%2Fg%2F12ml2vn4n?entry=ttu&g_ep=EgoyMDI2MTAwNy4wIKXMDSoASAFQAw%3D%3D`
-</script>
-
 <template>
-  <section class="relative overflow-hidden   bg-white">
+  <section class="relative overflow-hidden bg-white">
     <div
       class="mx-auto grid max-w-6xl items-center gap-12 px-6 pb-20 md:grid-cols-2"
     >
       <!-- Left: map + overlapping photo -->
       <div class="relative mx-auto h-[340px] w-full max-w-[420px] sm:h-[400px]">
         <img
-          src="http://www.listercarterhomes.com/wp-content/uploads/2013/11/dummy-image-square.jpg"
-          alt="Map showing John Paul College in Roxas"
+          :src="location.map.url"
+          :alt="location.map.alternativeText ?? 'Map showing John Paul College in Roxas'"
           class="h-[320px] w-full bg-sky-200 object-cover shadow-[0_20px_50px_rgba(0,0,0,0.18)] sm:h-[360px] rounded-2xl"
         />
         <img
-          src="http://www.listercarterhomes.com/wp-content/uploads/2013/11/dummy-image-square.jpg"
-          alt="John Paul College entrance"
+          :src="location.school_image.url"
+          :alt="location.school_image.alternativeText ?? 'John Paul College entrance'"
           class="absolute -bottom-2 left-1/3 md:left-2/3 h-36 w-44 bg-gray-200 object-cover shadow-[0_15px_35px_rgba(0,0,0,0.25)] sm:h-44 sm:w-48 rounded-2xl"
         />
       </div>
- 
+
       <div class="relative">
         <div class="relative z-10 max-w-md">
-          <h2 class="text-3xl font-bold uppercase tracking-tight text-gray-700 sm:text-4xl">
-            Where to find us?
+          <h2 class="text-h3 font-bold uppercase tracking-tight text-gray-700">
+            {{ location.title }}
           </h2>
 
-          <p class="mt-8 text-sm leading-relaxed text-gray-800">
-            {{ address }}
+          <p class="mt-8 text-p1 text-gray-800">
+            {{ location.description }}
           </p>
-         <UButton
-            :to="directionsUrl"
-            target="_blank"
-            rel="noopener"
+
+          <UButton
+            :to="cta.href"
+            :target="cta.is_external ? '_blank' : '_self'"
+            :rel="cta.is_external ? 'noopener noreferrer' : undefined"
             variant="outline"
             color="neutral"
-            class="mt-6 border-2 border-gray-900 rounded-none px-6 py-2 text-sm font-medium"
+            class="mt-6 border-2 border-gray-900 rounded-none px-6 py-2 text-link font-medium"
           >
-            Get Directions
-        </UButton>
+            {{ cta.text }}
+          </UButton>
         </div>
 
         <!-- Decorative map pin -->
@@ -66,3 +59,14 @@ const directionsUrl = `https://www.google.com/maps/place/John+Paul+College/@12.5
     </div>
   </section>
 </template>
+
+
+<script setup lang="ts">
+import type { Location } from '~/types/location' // adjust to wherever you saved the interface
+
+const props = defineProps<{
+  location: Location
+}>()
+
+const cta = computed(() => props.location.primary_cta)
+</script>
