@@ -12,9 +12,10 @@ v-if="aboutpageData"
 <AboutMissionVision
 v-if="aboutpageData"
 :statement_section="aboutpageData.data.statement_section"/>
-<AboutCommunityProgram
+
+<!-- <AboutCommunityProgram
 v-if="aboutpageData"
-:community_section="aboutpageData.data.community_section"/>  
+:community_section="aboutpageData.data.community_section"/>   -->
 </template>
 
 <script lang="ts" setup>
@@ -53,12 +54,12 @@ const { data: aboutpageData } = await findSingle<{ data: AboutpageData }>(
                 }  
             },
             statement_section: { populate: '*' },
-            community_section: { 
-                populate: {
-                        list: {populate: '*'}
+            // community_section: { 
+            //     populate: {
+            //             list: {populate: '*'}
 
-                }
-            }
+            //     }
+            // }
         },
     }
 )
