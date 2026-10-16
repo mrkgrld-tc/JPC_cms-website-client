@@ -27,7 +27,7 @@
                 <button
                     v-if="isOverflowing || expanded"
                     type="button"
-                    class="text-sm font-medium text-primary hover:underline mt-1"
+                    class="text-link font-medium text-primary hover:underline mt-1"
                     @click="expanded = !expanded"
                 >
                     {{ expanded ? 'Show less' : 'Read more' }}

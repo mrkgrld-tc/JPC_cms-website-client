@@ -18,7 +18,7 @@ export function useResearch() {
     }
 
     function researchPath(r: Research) {
-        return `/research/${r.documentId}`
+        return `/research/${r.slug}`
     }
 
     return { coverUrl, formatDate, researchPath }

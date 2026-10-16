@@ -33,7 +33,7 @@
             :rel="cta.is_external ? 'noopener noreferrer' : undefined"
             variant="outline"
             color="neutral"
-            class="mt-6 border-2 border-gray-900 rounded-none px-6 py-2 text-link font-medium"
+            class="mt-6 border-2 border-gray-900 px-6 py-2 text-link font-medium"
           >
             {{ cta.text }}
           </UButton>

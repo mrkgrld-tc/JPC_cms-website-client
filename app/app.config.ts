@@ -5,6 +5,9 @@ export default defineAppConfig({
       secondary: 'indigo'
     },
     button: {
+      slots: {
+        base: 'rounded-md'
+      },
       defaultVariants: {
         variant: 'subtle',
         size: 'sm'

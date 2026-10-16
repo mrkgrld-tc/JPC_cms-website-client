@@ -17,6 +17,6 @@ const handleError = () => clearError({ redirect: '/' })
     <!-- View the full server stack trace (only visible in development mode) -->
     <pre v-if="error?.stack" v-html="error.stack"></pre>
     
-    <button @click="handleError">Clear Error & Go Home</button>
+    <UButton color="primary" variant="solid" @click="handleError">Clear Error & Go Home</UButton>
   </div>
 </template>

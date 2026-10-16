@@ -50,7 +50,7 @@
             to="/programs"
             variant="outline"
             color="neutral"
-            class="mt-8 self-start rounded-none border-2 border-black"
+            class="mt-8 self-start border-2 border-black"
         >
             Back to programs
         </UButton>
@@ -60,18 +60,19 @@
 <script lang="ts" setup>
 import type { BreadcrumbItem } from '@nuxt/ui'
 import type { Program } from '~/types/program'
+import type { StrapiList } from '~/types/strapi'
 
 const route = useRoute()
-const { findOne } = useStrapiApi()
+const { findOneBySlug } = useStrapiApi()
 const { mediaUrl } = useStrapiMedia()
 
-const { data: response, error } = await findOne<{ data: Program }>(
+const { data: response, error } = await findOneBySlug<StrapiList<Program>>(
     'programs',
     route.params.id as string,
     { populate: '*' }
 )
 
-if (error.value || !response.value?.data) {
+if (error.value || !response.value?.data?.length) {
     throw createError({
         statusCode: 404,
         statusMessage: 'Program not found',
@@ -79,7 +80,7 @@ if (error.value || !response.value?.data) {
     })
 }
 
-const program = computed(() => response.value!.data)
+const program = computed(() => response.value!.data[0])
 
 const imageSrc = computed(
     () => mediaUrl(program.value.cover_image?.url)
