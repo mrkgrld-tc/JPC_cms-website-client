@@ -11,6 +11,7 @@ export interface Research {
     id: number
     documentId: string
     title: string
+    slug: string
     abstract: string | null
     author: string | null
     published_date: string | null

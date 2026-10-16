@@ -34,15 +34,25 @@
       <p class="  leading-tight text-white"> {{ hero_section?.subtitle }}</p>
 
       <div class="mt-9 flex flex-wrap items-center gap-4">
-        <a :href="exploreProgramBtn.href ?? ''"
-           class="rounded-full bg-blue-700 px-6 py-2.5 text-p1 font-medium text-white shadow-lg shadow-blue-900/30 transition hover:bg-blue-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white">
-           {{ exploreProgramBtn.text }}
-        </a>
-        <a :href="academicsBtn.href"
-           class="inline-flex items-center gap-3 rounded-full border border-white/70 px-6 py-2.5 text-p1 text-white transition hover:bg-white/15 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white " disabled>
+        <UButton
+          :to="exploreProgramBtn.href ?? ''"
+          color="primary"
+          variant="solid"
+          size="lg"
+          class="shadow-lg shadow-blue-900/30"
+        >
+          {{ exploreProgramBtn.text }}
+        </UButton>
+        <UButton
+          :to="academicsBtn.href"
+          variant="outline"
+          color="neutral"
+          size="lg"
+          trailing-icon="i-lucide-arrow-right"
+          class="bg-transparent ring-white/70 text-white hover:bg-white/15"
+        >
           {{ academicsBtn.text }}
-          <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        </a>
+        </UButton>
       </div>
     </div>
 

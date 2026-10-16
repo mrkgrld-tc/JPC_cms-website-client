@@ -20,21 +20,21 @@
 
 <script lang="ts" setup>
 interface ProgramName {
-    documentId: string
     name: string
+    slug: string
 }
 
 const { find } = useStrapiApi()
 
 const { data: response } = await find<{ data: ProgramName[] }>('programs', {
-    fields: ['name'],
+    fields: ['name', 'slug'],
     pagination: { pageSize: 100 },
 })
 
 const items = computed(() =>
     (response.value?.data ?? []).map(p => ({
         label: p.name,
-        value: p.documentId,
+        value: p.slug,
     }))
 )
 

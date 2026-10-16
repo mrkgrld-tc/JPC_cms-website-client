@@ -4,6 +4,7 @@ export interface NewsItem {
     id: number
     documentId: string
     title: string
+    slug: string
     subtitle: string | null
     category: string | null
     author: string | null

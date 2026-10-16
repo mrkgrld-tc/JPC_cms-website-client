@@ -10,27 +10,16 @@
           <BlocksRenderer :blocks="history_section?.Description" />
         </div>
 
-        <NuxtLink
+        <UButton
           :to="history_section?.primary_cta?.href"
-          class="mt-12 inline-flex items-center gap-2 rounded-md border border-neutral-200 bg-neutral-100
-                 px-5 py-3 text-link text-neutral-900 transition hover:bg-neutral-200
-                 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2
-                 focus-visible:outline-blue-700"
+          variant="outline"
+          color="neutral"
+          size="lg"
+          trailing-icon="i-lucide-arrow-right"
+          class="mt-12 border-2 border-black"
         >
           {{ history_section?.primary_cta?.text }}
-          <svg
-            class="h-4 w-4"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="2"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-            aria-hidden="true"
-          >
-            <path d="M5 12h14M13 6l6 6-6 6" />
-          </svg>
-        </NuxtLink>
+        </UButton>
       </div>
 
       <div class="order-1 md:order-2">

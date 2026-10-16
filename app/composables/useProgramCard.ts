@@ -10,7 +10,7 @@ export function useProgramCard() {
             title: program.name,
             subtitle: program.degree_type ?? '',
             description: blocksToText(program.description),
-            url: `/programs/${program.documentId}`,
+            url: `/programs/${program.slug}`,
         }
     }
 
