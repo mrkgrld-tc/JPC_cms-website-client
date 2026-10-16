@@ -32,7 +32,7 @@
                     trailing-icon="i-lucide-external-link"
                     size="md"
                     color="neutral"
-                    class="mt-6 rounded-none"
+                    class="mt-6"
                 >
                     Read paper
                 </UButton>
@@ -72,17 +72,17 @@ const RELATED_COUNT = 3
 
 const route = useRoute()
 const id = route.params.id as string
-const { findOne, fetchList } = useStrapiApi()
+const { findOneBySlug, fetchList } = useStrapiApi()
 const { mediaUrl } = useStrapiMedia()
 const { formatDate } = useResearch()
 
-const { data: response, error } = await findOne<{ data: Research }>(
+const { data: response, error } = await findOneBySlug<StrapiList<Research>>(
     'researchs',
     id,
     { populate: ['cover_image', 'research_categories'] }
 )
 
-if (error.value || !response.value?.data) {
+if (error.value || !response.value?.data?.length) {
     throw createError({
         statusCode: 404,
         statusMessage: 'Research not found',
@@ -90,7 +90,7 @@ if (error.value || !response.value?.data) {
     })
 }
 
-const research = computed(() => response.value!.data)
+const research = computed(() => response.value!.data[0])
 
 // cover_image is multiple media; the first one is used for the social preview
 const imageUrl = computed(() => mediaUrl(research.value.cover_image?.[0]?.url))
@@ -136,10 +136,11 @@ const shareUrl = useRequestURL().href
 const { data: related } = await useAsyncData(`research-related-${id}`, async () => {
     const listParams = {
         sort: ['published_date:desc', 'createdAt:desc'],
-        fields: ['title', 'abstract', 'author', 'published_date'],
+        fields: ['title', 'slug', 'abstract', 'author', 'published_date'],
         populate: ['cover_image', 'research_categories'],
     }
 
+    const selfId = research.value.documentId
     const categoryIds = research.value.research_categories?.map(c => c.documentId) ?? []
     const picked: Research[] = []
 
@@ -147,7 +148,7 @@ const { data: related } = await useAsyncData(`research-related-${id}`, async () 
         const sameCategory = await fetchList<StrapiList<Research>>('researchs', {
             ...listParams,
             filters: {
-                documentId: { $ne: id },
+                documentId: { $ne: selfId },
                 research_categories: { documentId: { $in: categoryIds } },
             },
             pagination: { start: 0, limit: RELATED_COUNT },
@@ -159,7 +160,7 @@ const { data: related } = await useAsyncData(`research-related-${id}`, async () 
         const latest = await fetchList<StrapiList<Research>>('researchs', {
             ...listParams,
             filters: {
-                documentId: { $notIn: [id, ...picked.map(r => r.documentId)] },
+                documentId: { $notIn: [selfId, ...picked.map(r => r.documentId)] },
             },
             pagination: { start: 0, limit: RELATED_COUNT - picked.length },
         })

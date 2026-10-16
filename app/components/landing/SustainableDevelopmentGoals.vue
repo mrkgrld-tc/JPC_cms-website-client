@@ -20,9 +20,8 @@
                         variant="outline"
                         color="neutral"
                         size="xl"
-                        class="mt-4 w-full md:w-72 justify-center border-2 border-black rounded-none"
+                        class="mt-4 w-full md:w-72 justify-center border-2 border-black"
                         trailing-icon="i-lucide-arrow-right"
-                        disabled
                     >
                         Explore the 17 Goals
                     </UButton>
@@ -31,8 +30,7 @@
                         variant="outline"
                         color="neutral"
                         size="xl"
-                        class="mt-4 w-full md:w-72 justify-center border-2 border-black rounded-none md:ms-5"
-                        disabled
+                        class="mt-4 w-full md:w-72 justify-center border-2 border-black md:ms-5"
                     >
                         Contribution of JPC
                     </UButton>

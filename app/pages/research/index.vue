@@ -114,7 +114,7 @@ const { data: featuredData } = await useAsyncData('research-featured', () =>
     fetchList<StrapiList<Research>>('researchs', {
         filters: { is_featured: { $eq: true } },
         sort: ['published_date:desc', 'createdAt:desc'],
-        fields: ['title', 'abstract', 'author', 'published_date'],
+        fields: ['title', 'slug', 'abstract', 'author', 'published_date'],
         populate: ['cover_image', 'research_categories'],
         pagination: { limit: 1 },
     })
@@ -153,7 +153,7 @@ const { data: listData, status } = await useAsyncData(
     () => fetchList<StrapiList<Research>>('researchs', {
         filters: filters.value,
         sort: ['published_date:desc', 'createdAt:desc'],
-        fields: ['title', 'abstract', 'author', 'published_date'],
+        fields: ['title', 'slug', 'abstract', 'author', 'published_date'],
         populate: ['cover_image', 'research_categories'],
         pagination: { page: page.value, pageSize: PAGE_SIZE },
     }),

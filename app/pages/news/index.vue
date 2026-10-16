@@ -46,7 +46,7 @@
                     variant="outline"
                     color="neutral"
                     size="xl"
-                    class="border-2 border-black rounded-none"
+                    class="border-2 border-black"
                     :loading="loadingMore"
                     @click="loadMore"
                 >
@@ -108,7 +108,7 @@ function fetchNews(start: number, limit: number) {
     return fetchList<StrapiList<NewsItem>>('news-and-updates', {
         filters: filters.value,
         sort: ['is_featured:desc', 'published_date:desc', 'createdAt:desc'],
-        fields: ['title', 'subtitle', 'category', 'published_date'],
+        fields: ['title', 'slug', 'subtitle', 'category', 'published_date'],
         populate: ['image'],
         pagination: { start, limit },
     })

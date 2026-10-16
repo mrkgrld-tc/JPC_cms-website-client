@@ -1,6 +1,6 @@
 <template>
     <NuxtLink
-        :to="`/news/${news.documentId}`"
+        :to="newsPath(news)"
         class="group flex flex-col h-full rounded-xl border border-gray-300 overflow-hidden transition hover:shadow-md hover:border-gray-400"
     >
         <div class="relative w-full aspect-3/2 overflow-hidden">
@@ -46,6 +46,7 @@ const props = defineProps<{
 }>()
 
 const { mediaUrl } = useStrapiMedia()
+const { newsPath } = useNews()
 
 const imageSrc = computed(
     () => mediaUrl(props.news.image?.url) ?? `https://picsum.photos/600/338?random=${props.news.id}`

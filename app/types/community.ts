@@ -1,25 +1,16 @@
-export interface Cta {
-  id: number;
-  text: string;
-  is_external: boolean | null;
-  href: string;
-}
+import type { BlockNode } from '~/types/blocks'
 
 export interface Thumbnail {
   url: string;
-  alternativeText: string | null;
+  alternativeText?: string | null;
 }
 
 export interface CommunityProgram {
   id: number;
+  documentId: string;
   title: string;
+  slug: string;
   description: string;
-  primary_cta: Cta;
-  thumbnail: Thumbnail;
-}
-
-export interface Community {
-  title: string;
-  description: string;
-  list: CommunityProgram[];
+  thumbnail: Thumbnail | null;
+  content: BlockNode[] | null;
 }

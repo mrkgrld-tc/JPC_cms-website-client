@@ -29,26 +29,15 @@
           <p class="text-h4 font-bold">{{ message_section?.author }}</p>
           <p class="mt-1 text-p1 font-semibold">{{ message_section?.role }}</p>
           <template v-for="item of message_section?.primary_cta">
-            <NuxtLink
+            <UButton
               :to="item?.href"
-              class="mt-8 inline-flex items-center gap-2 rounded-md bg-neutral-100 px-5 py-2.5 text-link
-                      font-medium text-neutral-900 transition hover:bg-white focus-visible:outline
-                      focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+              variant="solid"
+              size="lg"
+              trailing-icon="i-lucide-arrow-right"
+              class="mt-8 bg-neutral-100 text-neutral-900 hover:bg-white"
             >
               {{ item?.text }}
-              <svg
-                class="h-4 w-4"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="2"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                aria-hidden="true"
-              >
-                <path d="M5 12h14M13 6l6 6-6 6" />
-              </svg>
-            </NuxtLink>
+            </UButton>
           </template>
         </div>
       </div>

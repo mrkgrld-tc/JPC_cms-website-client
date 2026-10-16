@@ -66,7 +66,7 @@ const { toCard } = useProgramCard()
 
 const { data } = await useAsyncData('programs-list', () =>
     fetchList<StrapiList<Program>>('programs', {
-        fields: ['name', 'degree_type', 'category', 'description'],
+        fields: ['name', 'slug', 'degree_type', 'category', 'description'],
         populate: ['cover_image'],
         sort: ['name:asc'],
         pagination: { pageSize: 100 },
