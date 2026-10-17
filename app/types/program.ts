@@ -4,6 +4,7 @@ export interface Program {
     id: number
     documentId: string
     name: string
+    slug: string
     code: string | null
     duration: string | null
     degree_type: string | null

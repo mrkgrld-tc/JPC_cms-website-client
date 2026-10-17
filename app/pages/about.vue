@@ -8,14 +8,11 @@ v-if="aboutpageData"
 <AboutPresidentMessage
 v-if="aboutpageData"
 :message_section="aboutpageData.data.message_section"/>
-
 <AboutMissionVision
 v-if="aboutpageData"
 :statement_section="aboutpageData.data.statement_section"/>
 
-<!-- <AboutCommunityProgram
-v-if="aboutpageData"
-:community_section="aboutpageData.data.community_section"/>   -->
+<AboutCommunityProgram />
 </template>
 
 <script lang="ts" setup>
@@ -23,7 +20,6 @@ import type { History } from '~/types/history';
 import type { Inspiration } from '~/types/inspiration';
 import type { Statement } from '~/types/statement';
 import type { Message } from '~/types/message';
-import type { Community } from '~/types/community';
 
 interface AboutpageData {
     id: number,
@@ -31,7 +27,6 @@ interface AboutpageData {
     inspiration_section: Inspiration
     message_section: Message
     statement_section: Statement
-    community_section: Community
 }
 
 const { findSingle } = useStrapiApi()
@@ -54,12 +49,6 @@ const { data: aboutpageData } = await findSingle<{ data: AboutpageData }>(
                 }  
             },
             statement_section: { populate: '*' },
-            // community_section: { 
-            //     populate: {
-            //             list: {populate: '*'}
-
-            //     }
-            // }
         },
     }
 )

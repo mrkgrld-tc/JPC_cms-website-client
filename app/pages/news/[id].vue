@@ -48,16 +48,16 @@ const RELATED_COUNT = 3
 
 const route = useRoute()
 const id = route.params.id as string
-const { findOne, fetchList } = useStrapiApi()
+const { findOneBySlug, fetchList } = useStrapiApi()
 const { mediaUrl } = useStrapiMedia()
 
-const { data: response, error } = await findOne<{ data: NewsItem }>(
+const { data: response, error } = await findOneBySlug<StrapiList<NewsItem>>(
     'news-and-updates',
     id,
     { populate: ['image'] }
 )
 
-if (error.value || !response.value?.data) {
+if (error.value || !response.value?.data?.length) {
     throw createError({
         statusCode: 404,
         statusMessage: 'Article not found',
@@ -65,7 +65,7 @@ if (error.value || !response.value?.data) {
     })
 }
 
-const news = computed(() => response.value!.data)
+const news = computed(() => response.value!.data[0])
 
 const imageUrl = computed(() => mediaUrl(news.value.image?.url))
 
@@ -103,10 +103,11 @@ const shareUrl = useRequestURL().href
 const { data: related } = await useAsyncData(`news-related-${id}`, async () => {
     const listParams = {
         sort: ['published_date:desc', 'createdAt:desc'],
-        fields: ['title', 'subtitle', 'category', 'published_date'],
+        fields: ['title', 'slug', 'subtitle', 'category', 'published_date'],
         populate: ['image'],
     }
 
+    const selfId = news.value.documentId
     const picked: NewsItem[] = []
 
     if (news.value.category) {
@@ -114,7 +115,7 @@ const { data: related } = await useAsyncData(`news-related-${id}`, async () => {
             ...listParams,
             filters: {
                 category: { $eq: news.value.category },
-                documentId: { $ne: id },
+                documentId: { $ne: selfId },
             },
             pagination: { start: 0, limit: RELATED_COUNT },
         })
@@ -125,7 +126,7 @@ const { data: related } = await useAsyncData(`news-related-${id}`, async () => {
         const latest = await fetchList<StrapiList<NewsItem>>('news-and-updates', {
             ...listParams,
             filters: {
-                documentId: { $notIn: [id, ...picked.map(n => n.documentId)] },
+                documentId: { $notIn: [selfId, ...picked.map(n => n.documentId)] },
             },
             pagination: { start: 0, limit: RELATED_COUNT - picked.length },
         })

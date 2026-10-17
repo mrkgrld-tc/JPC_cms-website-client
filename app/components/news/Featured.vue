@@ -54,8 +54,9 @@ const props = defineProps<{
 }>()
 
 const { mediaUrl } = useStrapiMedia()
+const { newsPath } = useNews()
 
-const url = computed(() => `/news/${props.news.documentId}`)
+const url = computed(() => newsPath(props.news))
 
 const imageSrc = computed(
     () => mediaUrl(props.news.image?.url) ?? `https://picsum.photos/1200/675?random=${props.news.id}`
