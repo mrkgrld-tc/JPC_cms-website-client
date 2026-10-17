@@ -44,7 +44,7 @@ const { fetchList } = useStrapiApi()
 const { data: latest } = await useAsyncData('home-latest-news', () =>
     fetchList<StrapiList<NewsItem>>('news-and-updates', {
         sort: ['published_date:desc', 'createdAt:desc'],
-        fields: ['title', 'subtitle', 'category', 'published_date'],
+        fields: ['title', 'subtitle', 'category', 'published_date', 'slug'],
         populate: ['image'],
         ...(props.featured_news
             ? { filters: { documentId: { $ne: props.featured_news.documentId } } }
