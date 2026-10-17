@@ -8,7 +8,6 @@ v-if="aboutpageData"
 <AboutPresidentMessage
 v-if="aboutpageData"
 :message_section="aboutpageData.data.message_section"/>
-
 <AboutMissionVision
 v-if="aboutpageData"
 :statement_section="aboutpageData.data.statement_section"/>
