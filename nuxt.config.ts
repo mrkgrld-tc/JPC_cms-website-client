@@ -7,7 +7,9 @@ export default defineNuxtConfig({
 
     runtimeConfig: {
         public: {
-            apiBase: 'https://api.jonhpaul.cloud'
+            apiBase: 'https://api.jonhpaul.cloud',
+            academicsSource: 'strapi',
+            researchSource: 'strapi',
         }
     },
 

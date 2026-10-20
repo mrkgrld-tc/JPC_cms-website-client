@@ -1,9 +1,42 @@
 <template>
     <UContainer class="flex flex-col py-5 md:py-10 min-h-dvh">
-        <BreadcrumbHeader :items="paths" title="Research" />
+        <PageHeader
+            :items="paths"
+            title="Research"
+            subtitle="Studies and papers by the students and faculty of John Paul College."
+        />
 
-        <div class="flex flex-col-reverse md:flex-row md:items-center md:justify-between gap-3 mt-6">
-            <div v-if="categories.length" class="flex flex-wrap gap-2">
+        <ResearchPortalBanner
+            v-if="portal"
+            :title="portal.title"
+            :description="portal.description"
+            :cta="portal.primary_cta"
+        />
+
+        <!-- Featured: up to 3 papers ticked "is_featured", all the same size. Unfiltered first page only -->
+        <section v-if="showFeatured && featured.length" aria-labelledby="featured-heading" class="mb-12">
+            <h2 id="featured-heading" class="text-h5 font-semibold text-neutral-900">Featured</h2>
+            <div class="mt-5 flex flex-col gap-5">
+                <ResearchFeatured v-for="item in featured" :key="item.documentId" :research="item" />
+            </div>
+        </section>
+
+        <section aria-labelledby="latest-heading">
+            <div class="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
+                <h2 id="latest-heading" class="text-h5 font-semibold text-neutral-900">
+                    {{ hasFilters ? 'Results' : 'Latest research' }}
+                </h2>
+
+                <UInput
+                    v-model="search"
+                    icon="i-lucide-search"
+                    placeholder="Search research"
+                    variant="outline"
+                    class="w-full md:w-64"
+                />
+            </div>
+
+            <div v-if="categories.length" class="mt-4 flex flex-wrap gap-2">
                 <UButton
                     size="sm"
                     class="rounded-full px-4"
@@ -25,51 +58,35 @@
                     {{ cat.name }}
                 </UButton>
             </div>
-            <div v-else />
 
-            <UInput
-                v-model="search"
-                icon="i-lucide-search"
-                placeholder="Search research"
-                variant="outline"
-                class="w-full md:w-64"
+            <div
+                v-if="items.length"
+                class="mt-6 transition-opacity"
+                :class="{ 'opacity-60': status === 'pending' }"
+            >
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                    <ResearchCard v-for="item in items" :key="item.documentId" :research="item" />
+                </div>
+
+                <div v-if="total > PAGE_SIZE" class="flex justify-center mt-8">
+                    <UPagination
+                        v-model:page="page"
+                        :total="total"
+                        :items-per-page="PAGE_SIZE"
+                    />
+                </div>
+            </div>
+
+            <UEmpty
+                v-else-if="status !== 'pending' && !(showFeatured && featured.length)"
+                icon="i-lucide-flask-conical"
+                title="No research found"
+                description="No research matches your filters. Try another category or search term."
+                class="mt-10"
             />
-        </div>
-
-        <section v-if="showFeatured && featured" class="mt-8">
-            <h2 class="text-h5 font-semibold mb-4">Featured</h2>
-            <ResearchFeatured :research="featured" />
         </section>
 
-        <section
-            v-if="items.length"
-            class="mt-8 transition-opacity"
-            :class="{ 'opacity-60': status === 'pending' }"
-        >
-            <h2 class="text-h5 font-semibold mb-4">
-                {{ hasFilters ? 'Results' : 'Latest' }}
-            </h2>
-
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-                <ResearchCard v-for="item in items" :key="item.documentId" :research="item" />
-            </div>
-
-            <div v-if="total > PAGE_SIZE" class="flex justify-center mt-8">
-                <UPagination
-                    v-model:page="page"
-                    :total="total"
-                    :items-per-page="PAGE_SIZE"
-                />
-            </div>
-        </section>
-
-        <UEmpty
-            v-else-if="status !== 'pending' && !(showFeatured && featured)"
-            icon="i-lucide-flask-conical"
-            title="No research found"
-            description="No research matches your filters. Try another category or search term."
-            class="mt-10"
-        />
+        <ResearchEditorialBoard v-if="editorial.length" :sections="editorial" />
     </UContainer>
 </template>
 
@@ -79,9 +96,15 @@ import type { Research, ResearchCategory } from '~/types/research'
 import type { StrapiList } from '~/types/strapi'
 
 const PAGE_SIZE = 6
+const FEATURED_COUNT = 3
 
 const { fetchList } = useStrapiApi()
+const { getPortal, getEditorialBoard } = useResearch()
 const route = useRoute()
+
+// Portal banner and editorial board: mock data or Strapi, see researchSource in nuxt.config.ts
+const portal = await getPortal()
+const editorial = await getEditorialBoard()
 const router = useRouter()
 
 const category = computed<string | null>({
@@ -109,18 +132,18 @@ watch(search, (value) => {
 
 const hasFilters = computed(() => !!category.value || !!query.value)
 
-// Featured paper: newest one flagged in Strapi. No flag means no featured section.
+// Featured papers: the newest ones flagged in Strapi, same rule as News. No flag means no featured section.
 const { data: featuredData } = await useAsyncData('research-featured', () =>
     fetchList<StrapiList<Research>>('researchs', {
         filters: { is_featured: { $eq: true } },
         sort: ['published_date:desc', 'createdAt:desc'],
         fields: ['title', 'slug', 'abstract', 'author', 'published_date'],
         populate: ['cover_image', 'research_categories'],
-        pagination: { limit: 1 },
+        pagination: { start: 0, limit: FEATURED_COUNT },
     })
 )
 
-const featured = computed(() => featuredData.value?.data[0] ?? null)
+const featured = computed(() => featuredData.value?.data ?? [])
 
 // Featured only shows on the unfiltered first page
 const showFeatured = computed(() => !hasFilters.value && page.value === 1)
@@ -140,9 +163,9 @@ const filters = computed(() => {
             ],
         })
     }
-    // Keep the featured paper out of "Latest" on every page, so it never appears twice
-    if (!hasFilters.value && featured.value) {
-        and.push({ documentId: { $ne: featured.value.documentId } })
+    // Keep the featured papers out of "Latest" on every page, so none appears twice
+    if (!hasFilters.value && featured.value.length) {
+        and.push({ documentId: { $notIn: featured.value.map(r => r.documentId) } })
     }
     
     return and.length ? { $and: and } : {}

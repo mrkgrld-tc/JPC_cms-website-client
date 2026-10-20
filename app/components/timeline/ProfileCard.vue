@@ -1,7 +1,7 @@
 <template>
     <div class="group flex items-start gap-3 m-2">
         <!-- Photo -->
-        <div class="relative w-20 sm:w-24 shrink-0 aspect-square overflow-hidden bg-gray-100">
+        <div class="relative w-20 sm:w-24 shrink-0 aspect-square overflow-hidden bg-gray-100 rounded-lg">
             <!-- blurred backdrop: same image, tiny and stretched -->
             <NuxtImg
                 :src="imageSrc"

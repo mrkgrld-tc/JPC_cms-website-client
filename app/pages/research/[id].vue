@@ -1,43 +1,38 @@
 <template>
     <UContainer class="flex flex-col py-5 md:py-10 min-h-dvh">
-        <BreadcrumbHeader
-            :items="paths"
-            title="Research"
-        />
+        <!-- One column: breadcrumb, title and body share the same left edge -->
         <div class="w-full max-w-3xl mx-auto">
-            <article class="mt-6">
-                <div v-if="research.research_categories?.length" class="flex flex-wrap gap-2">
-                    <NuxtLink
-                        v-for="cat in research.research_categories"
-                        :key="cat.documentId"
-                        :to="cat.slug ? { path: '/research', query: { category: cat.slug } } : undefined"
+            <article>
+                <!-- The abstract is the subtitle; the breadcrumb links to the first category -->
+                <PageHeader :items="paths" :title="research.title" :subtitle="research.abstract ?? undefined">
+                    <p v-if="details" class="mt-3 text-small text-muted">{{ details }}</p>
+
+                    <!-- Other categories, when a paper has more than the one in the breadcrumb -->
+                    <div v-if="otherCategories.length" class="mt-3 flex flex-wrap gap-2">
+                        <NuxtLink
+                            v-for="cat in otherCategories"
+                            :key="cat.documentId"
+                            :to="{ path: '/research', query: { category: cat.slug } }"
+                        >
+                            <UBadge color="neutral" variant="subtle">{{ cat.name }}</UBadge>
+                        </NuxtLink>
+                    </div>
+
+                    <!-- The page's one main action -->
+                    <UButton
+                        v-if="paperUrl"
+                        :to="paperUrl"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        size="lg"
+                        trailing-icon="i-lucide-external-link"
+                        class="mt-6 self-start"
                     >
-                        <UBadge color="primary" variant="subtle">{{ cat.name }}</UBadge>
-                    </NuxtLink>
-                </div>
+                        Read the full paper
+                    </UButton>
+                </PageHeader>
 
-                <h1 class="text-h4 font-semibold mt-3">{{ research.title }}</h1>
-
-                <p v-if="details" class="mt-3 text-link text-muted">{{ details }}</p>
-
-                <p v-if="research.abstract" class="mt-4 text-h6 text-muted">
-                    {{ research.abstract }}
-                </p>
-
-                <UButton
-                    v-if="paperUrl"
-                    :to="paperUrl"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    trailing-icon="i-lucide-external-link"
-                    size="md"
-                    color="neutral"
-                    class="mt-6"
-                >
-                    Read paper
-                </UButton>
-
-                <BlocksRenderer :blocks="research.content" class="mt-6" />
+                <BlocksRenderer :blocks="research.content" class="max-w-prose text-p1" />
             </article>
 
             <NewsShare
@@ -50,7 +45,7 @@
 
         <section v-if="related?.length" class="mt-16 pt-10 border-t border-default">
             <div class="flex items-center justify-between gap-4">
-                <h2 class="text-h5 font-semibold">Expand Your Insights</h2>
+                <h2 class="text-h5 font-semibold">Related research</h2>
                 <UButton to="/research" variant="link" trailing-icon="i-lucide-arrow-right" class="px-0">
                     View all research
                 </UButton>
@@ -117,6 +112,10 @@ const details = computed(() =>
 
 const firstCategory = computed(() =>
     research.value.research_categories?.find(c => c.slug)
+)
+
+const otherCategories = computed(() =>
+    (research.value.research_categories ?? []).filter(c => c.slug && c !== firstCategory.value)
 )
 
 const paths = computed<BreadcrumbItem[]>(() => [
