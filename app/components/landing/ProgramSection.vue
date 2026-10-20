@@ -1,14 +1,14 @@
 <template>
-    <UContainer id="programs" class="flex flex-col items-center ">
+    <UContainer v-if="items.length" id="programs" class="flex flex-col items-center ">
         <div class="flex flex-col items-center text-center mt-10 md:mt-16">
-            <h1 class="text-h3 font-bold uppercase">Programs</h1>
+            <h1 class="text-h3 font-bold uppercase">Colleges</h1>
             <p class="text-link mt-4 max-w-md">
                 Formed in Character, Focused on Innovation
             </p>
         </div>
-        
+
         <div class="w-full min-w-0">
-            <Carousel v-if="items.length" :items="items" v-slot="{ item }">
+            <Carousel :items="items" v-slot="{ item }">
                 <ProgramsCard
                     :img="item.img"
                     :title="item.title"
@@ -19,25 +19,31 @@
             </Carousel>
         </div>
         <UButton
-            to="/programs"
+            to="/academics/college"
             variant="outline"
             color="neutral"
             size="xl"
             trailing-icon="i-lucide-arrow-right"
             class="mt-8 border-2 border-black"
         >
-            View all programs
+            View all colleges
         </UButton>
     </UContainer>
 </template>
 
 <script lang="ts" setup>
-import type { Program } from '~/types/program'
+// Shows every college automatically, in the order set for the College level
+const { getLevel } = useAcademics()
 
-const props = defineProps<{
-    programs: Program[]
-}>()
+const college = getLevel('college')
 
-const { toCard } = useProgramCard()
-const items = computed(() => (props.programs ?? []).map(toCard))
+const items = computed(() =>
+    (college?.units ?? []).map(unit => ({
+        img: unit.cover_image,
+        title: unit.name,
+        subtitle: unit.code ?? '',
+        description: unit.tagline,
+        url: `/academics/college/${unit.slug}`,
+    }))
+)
 </script>
