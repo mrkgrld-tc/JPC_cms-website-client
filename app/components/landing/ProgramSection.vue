@@ -9,12 +9,13 @@
 
         <div class="w-full min-w-0">
             <Carousel :items="items" v-slot="{ item }">
-                <ProgramsCard
-                    :img="item.img"
+                <ContentCard
+                    :to="item.url"
                     :title="item.title"
-                    :subtitle="item.subtitle"
-                    :detail="item.description"
-                    :url="item.url"
+                    :image="item.img"
+                    :eyebrow="item.code"
+                    :description="item.description"
+                    cta="Read more"
                 />
             </Carousel>
         </div>
@@ -33,16 +34,16 @@
 
 <script lang="ts" setup>
 // Shows every college automatically, in the order set for the College level
-const { getLevel } = useAcademics()
+const { getLevel, imageUrl } = useAcademics()
 
-const college = getLevel('college')
+const college = await getLevel('college')
 
 const items = computed(() =>
     (college?.units ?? []).map(unit => ({
-        img: unit.cover_image,
+        img: imageUrl(unit.cover_image, unit.slug),
         title: unit.name,
-        subtitle: unit.code ?? '',
-        description: unit.tagline,
+        code: unit.code,
+        description: unit.tagline ?? '',
         url: `/academics/college/${unit.slug}`,
     }))
 )

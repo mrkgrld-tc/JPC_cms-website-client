@@ -1,16 +1,27 @@
 <template>
     <UContainer class="flex flex-col py-5 md:py-10">
-        <PageHeader :items="paths" :title="unit.name" :subtitle="unit.tagline" />
+        <PageHeader :items="paths" :title="unit.name" :subtitle="unit.tagline ?? undefined" />
 
-        <CoverImage :src="unit.cover_image" :alt="unit.name" />
+        <CoverImage :src="imageUrl(unit.cover_image, unit.slug)" :alt="unit.name" />
 
-        <BlocksRenderer :blocks="unit.description" class="mt-8 max-w-prose text-p1 text-neutral-800" />
+        <BlocksRenderer
+            v-if="unit.description?.length"
+            :blocks="unit.description"
+            class="mt-8 max-w-prose text-p1 text-neutral-800"
+        />
 
-        <section v-if="unit.programs.length" aria-labelledby="programs-heading" class="mt-14">
+        <section v-if="listItems.length" aria-labelledby="programs-heading" class="mt-14">
             <h2 id="programs-heading" class="text-h5 font-semibold text-neutral-900">{{ level.program_label }}</h2>
+            <!-- Programs link to their own pages; offerings (subjects) are listed only -->
             <AcademicsProgramList
+                v-if="unit.programs?.length"
                 :programs="unit.programs"
-                :base-url="level.has_program_pages ? `/academics/${level.slug}/${unit.slug}` : undefined"
+                :base-url="unitUrl"
+                class="mt-6"
+            />
+            <AcademicsProgramList
+                v-if="unit.offerings?.length"
+                :programs="unit.offerings"
                 class="mt-6"
             />
         </section>
@@ -40,14 +51,14 @@
 
 <script setup lang="ts">
 import type { BreadcrumbItem } from '@nuxt/ui'
+import type { BlockNode } from '~/types/blocks'
 
 const route = useRoute()
-const { getLevel, getUnit } = useAcademics()
+const { getUnit, imageUrl } = useAcademics()
 
-const foundLevel = getLevel(route.params.level as string)
-const foundUnit = getUnit(route.params.level as string, route.params.unit as string)
+const found = await getUnit(route.params.level as string, route.params.unit as string)
 
-if (!foundLevel || !foundUnit) {
+if (!found?.level) {
     throw createError({
         statusCode: 404,
         statusMessage: 'Page not found',
@@ -55,14 +66,17 @@ if (!foundLevel || !foundUnit) {
     })
 }
 
-const level = foundLevel
-const unit = foundUnit
+const unit = found
+const level = found.level
+const unitUrl = `/academics/${level.slug}/${unit.slug}`
+
+const listItems = [...(unit.programs ?? []), ...(unit.offerings ?? [])]
 
 // Only show the statements that exist
 const statements = [
     { title: 'Mission', blocks: unit.mission },
     { title: 'Vision', blocks: unit.vision },
-].filter((s): s is { title: string; blocks: NonNullable<typeof unit.mission> } => !!s.blocks?.length)
+].filter((s): s is { title: string; blocks: BlockNode[] } => !!s.blocks?.length)
 
 const paths = computed<BreadcrumbItem[]>(() => [
     { label: 'Home', to: '/' },
@@ -73,7 +87,7 @@ const paths = computed<BreadcrumbItem[]>(() => [
 
 useSeoMeta({
     title: () => unit.name,
-    description: () => blocksToText(unit.description).slice(0, 160),
+    description: () => blocksToText(unit.description ?? []).slice(0, 160) || unit.tagline || '',
 })
 
 definePageMeta({

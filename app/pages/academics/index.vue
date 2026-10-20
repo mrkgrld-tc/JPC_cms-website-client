@@ -22,7 +22,7 @@
 <script setup lang="ts">
 const { getLevels } = useAcademics()
 
-const levels = getLevels()
+const levels = await getLevels()
 
 useSeoMeta({
     title: 'Academics',

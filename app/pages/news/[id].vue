@@ -1,24 +1,15 @@
 <template>
     <UContainer class="flex flex-col py-5 md:py-10 min-h-dvh">
-        <BreadcrumbHeader
-            :items="paths"
-            title="News"
-        />
+        <!-- One column: breadcrumb, title and body share the same left edge -->
         <div class="w-full max-w-3xl mx-auto">
-            <article class="mt-6">
-                <UBadge v-if="news.category" color="primary" variant="subtle">
-                    {{ news.category }}
-                </UBadge>
+            <article>
+                <!-- The breadcrumb already links to the category, so there is no separate badge -->
+                <PageHeader :items="paths" :title="news.title" :subtitle="news.subtitle ?? undefined">
+                    <p v-if="details" class="mt-3 text-small text-muted">{{ details }}</p>
+                </PageHeader>
 
-                <h1 class="text-h4 font-semibold mt-3">{{ news.title }}</h1>
-
-                <p v-if="details" class="mt-3 text-link text-muted">{{ details }}</p>
-
-                <p v-if="news.subtitle" class="mt-4 text-h6 text-muted">
-                    {{ news.subtitle }}
-                </p>
-
-                <BlocksRenderer :blocks="news.content" class="mt-6" />
+                <!-- Articles carry their poster as the first content block -->
+                <BlocksRenderer :blocks="news.content" class="max-w-prose text-p1" />
             </article>
 
             <NewsShare :url="shareUrl" :title="news.title" label="Share this news" class="mt-10 pt-6 border-t border-default" />

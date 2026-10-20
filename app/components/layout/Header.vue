@@ -1,22 +1,22 @@
 <template>
-  <UHeader 
-    :ui="{ 
-      root: 'bg-blue-700' 
-    }"
+  <UHeader
     v-model:open="menuOpen"
+    :ui="{
+      root: 'bg-primary-900 border-white/10',
+      toggle: 'text-white hover:bg-white/10 hover:text-white',
+      content: 'bg-primary-900 divide-white/10',
+    }"
   >
     <template #left>
-      <NuxtLink to="/" class="flex items-center gap-2">
+      <NuxtLink to="/" class="flex items-center gap-3">
         <img
           v-if="logoUrl"
           :src="logoUrl"
           :alt="schoolName"
           class="h-15 w-auto"
         />
-        <p
-          class="text-h6 uppercase font-semibold"
-          :class="menuOpen ? 'text-gray-900 dark:text-white' : 'text-white'"
-        >
+        <span v-if="logoUrl" class="h-8 w-px bg-white/25" />
+        <p class="text-h6 uppercase font-semibold text-white">
           {{ schoolName }}
         </p>
       </NuxtLink>
@@ -29,7 +29,11 @@
         class="hidden lg:flex"
         :ui="{
           list: 'gap-6',
-          link: 'text-white/70 hover:text-white data-[active]:text-white',
+          link: [
+            'relative text-white/65 hover:text-white data-[active]:text-white transition-colors',
+            'after:absolute after:-bottom-2 after:inset-x-2.5 after:h-px after:rounded-full',
+            'after:bg-white after:opacity-0 after:transition-opacity data-[active]:after:opacity-100'
+          ],
           linkLabel: 'font-normal text-sm'
         }"
       />
@@ -40,7 +44,15 @@
         :items="items"
         orientation="vertical"
         class="-mx-2.5"
+        :ui="{
+          link: 'px-2.5 py-3 text-base text-white/70 hover:text-white data-[active]:text-white data-[active]:before:bg-white/10',
+          linkLabel: 'font-medium'
+        }"
       />
+
+      <div v-if="schoolAddress" class="mt-6 border-t border-white/10 px-2.5 pt-4">
+        <p class="text-link text-white/50">{{ schoolAddress }}</p>
+      </div>
     </template>
   </UHeader>
 </template>
@@ -71,19 +83,21 @@ interface SchoolLogo {
 interface SiteSettingsData {
   id: number
   school_name: string
+  school_address: string
   school_logo: SchoolLogo
 }
 
-const config = useRuntimeConfig()
+const { findSingle } = useStrapiApi()
+const { mediaUrl } = useStrapiMedia()
 
-const { data } = await useFetch<{ data: HeaderData }>(
-  `${config.public.apiBase}/api/header`,
-  { query: { populate: '*' } }
+const { data } = await findSingle<{ data: HeaderData }>(
+  'header',
+  { populate: '*' }
 )
 
-const { data: siteSettings } = await useFetch<{ data: SiteSettingsData }>(
-  `${config.public.apiBase}/api/site-setting`,
-  { query: { populate: '*' } }
+const { data: siteSettings } = await findSingle<{ data: SiteSettingsData }>(
+  'site-setting',
+  { populate: '*' }
 )
 
 const navItems = computed(() => data.value?.data?.navigations ?? [])
@@ -99,11 +113,8 @@ const items = computed<NavigationMenuItem[]>(() =>
 )
 
 const schoolName = computed(() => siteSettings.value?.data?.school_name ?? '')
-const logoUrl = computed(() => {
-  const path = siteSettings.value?.data?.school_logo?.url
-  if (!path) return null
-  return `${new URL(config.public.apiBase).origin}${path}`
-})
+const schoolAddress = computed(() => siteSettings.value?.data?.school_address ?? '')
+const logoUrl = computed(() => mediaUrl(siteSettings.value?.data?.school_logo?.url))
 
 watch(() => route.fullPath, () => {
   menuOpen.value = false
