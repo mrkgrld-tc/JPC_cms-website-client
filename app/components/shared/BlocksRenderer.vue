@@ -82,7 +82,8 @@ export default defineComponent({
                     return h('p', { class: 'my-4 whitespace-pre-line' }, block.children.map(renderInline))
 
                 case 'heading':
-                    return h(`h${block.level}`, { class: HEADING_CLASSES[block.level] }, block.children.map(renderInline))
+                    // The tag is one level down too, so a Heading 1 in the CMS never adds a second <h1> to the page
+                    return h(`h${Math.min(block.level + 1, 6)}`, { class: HEADING_CLASSES[block.level] }, block.children.map(renderInline))
 
                 case 'list':
                     return renderList(block)

@@ -11,15 +11,9 @@
             :philosophy_section="mainpageData.data.philosophy_section"
         />
         <div class="bg-gray-200 py-20">
-            <LandingProgramSection
-                v-if="mainpageData"
-                :programs="mainpageData.data.programs"
-            />
+            <LandingProgramSection />
         </div>
-        <LandingNewsSection
-            v-if="mainpageData"
-            :featured_news="mainpageData.data.featured_news"
-        />  
+        <LandingNewsSection />
         <div class="bg-gray-200 py-20">
             <LandingSustainableDevelopmentGoals
                 v-if="mainpageData"
@@ -33,8 +27,6 @@
 </template>
 
 <script setup lang="ts">
-import type { NewsItem } from '~/types/news'
-import type { Program } from '~/types/program'
 import type { Hero } from '~/types/hero'
 import type { Philosophy } from '~/types/philosophy'
 import type { SdgCommitment } from '~/types/sdg'
@@ -42,8 +34,6 @@ import type { Location } from '~/types/location'
 
 interface MainpageData {
     id: number
-    featured_news: NewsItem | null
-    programs: Program[] 
     hero_section: Hero
     philosophy_section: Philosophy
     sdg_section: SdgCommitment
@@ -65,8 +55,6 @@ const { data: mainpageData } = await findSingle<{ data: MainpageData }>(
             },
             },
             philosophy_section: { populate: '*' },
-            featured_news: { populate: ['image'] },
-            programs: { populate: '*' },
             sdg_section: {
                 populate: {
                     media: {

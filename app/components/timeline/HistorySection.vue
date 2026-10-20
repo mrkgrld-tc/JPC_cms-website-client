@@ -11,7 +11,7 @@
             <!-- vertical line: left on mobile, centered on desktop -->
             <span
                 aria-hidden="true"
-                class="absolute top-0 bottom-0 left-3 w-px bg-gray-400 md:left-1/2 md:-translate-x-1/2"
+                class="absolute top-0 bottom-0 left-3 w-px bg-gray-300 md:left-1/2 md:-translate-x-1/2"
             />
 
             <li
@@ -22,12 +22,12 @@
                 <!-- dot -->
                 <span
                     aria-hidden="true"
-                    class="relative z-10 col-start-1 row-start-1 size-3.5 self-center justify-self-center rounded-full border-2 border-gray-500 bg-gray-300 md:col-start-2"
+                    class="relative z-10 col-start-1 row-start-1 size-3.5 self-center justify-self-center rounded-full border-2 border-blue-700 bg-white md:col-start-2"
                 />
 
                 <!-- year -->
                 <h3
-                    class="col-start-2 row-start-1 text-xl font-bold text-gray-700 md:text-3xl"
+                    class="col-start-2 row-start-1 text-h5 md:text-h3 font-bold text-blue-700"
                     :class="index % 2 === 0 ? 'md:col-start-1 md:text-right' : 'md:col-start-3'"
                 >
                     {{ getYear(entry.date) }}
