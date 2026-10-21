@@ -14,26 +14,24 @@ const iconName = computed(() =>
 
 <template>
   <div
-    class="sdg-card relative overflow-hidden flex flex-col justify-between aspect-1/1.5 p-4 text-white"
+    class="sdg-card relative overflow-hidden flex flex-col gap-2 aspect-1/1.5 p-4 text-white"
     :style="{ backgroundColor: color }"
   >
-    <!-- Background icon -->
     <UIcon
       :name="iconName"
       class="pointer-events-none absolute left-1/2 top-[38%] -translate-x-1/2 -translate-y-1/2 size-64 opacity-10"
       aria-hidden="true"
     />
 
-    <!-- Content (relative so it stacks above the background icon) -->
-    <span class="relative z-10 text-h6 font-extrabold leading-none">
-      {{ number }} {{title  }}
+    <span class="relative z-10 shrink-0 text-h6 font-extrabold leading-none">
+      {{ number }} {{ title }}
     </span>
 
-    <div class="relative z-10 flex flex-col items-start gap-2">
-      <p class="text-p1 sm:text-sm font-bold uppercase leading-tight">
-        {{  description }}
-      </p>
-      <UIcon :name="iconName" class="size-20" />
-    </div>
+    <!-- Takes all remaining space, scrolls only if text is taller than it -->
+    <p class="relative z-10 flex-1 min-h-0 overflow-y-auto break-words text-p1 sm:text-sm font-bold uppercase leading-tight">
+      {{ description }}
+    </p>
+
+    <UIcon :name="iconName" class="relative z-10 size-20 shrink-0" />
   </div>
 </template>
