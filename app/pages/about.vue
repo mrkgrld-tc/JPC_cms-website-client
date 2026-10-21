@@ -12,8 +12,7 @@ v-if="aboutpageData?.data?.message_section"
 <AboutMissionVision
 v-if="aboutpageData?.data?.statement_section"
 :statement_section="aboutpageData.data.statement_section"/>
-
-<AboutCommunityProgram />
+ 
 </template>
 
 <script lang="ts" setup>
