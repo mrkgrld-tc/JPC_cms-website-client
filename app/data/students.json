@@ -1,0 +1,80 @@
+{
+  "banner": {
+    "title": "Apply for Admission",
+    "description": "Choose your level and fill in the online application form. The Admissions Office will contact you about the next steps. Each form opens in a new tab.",
+    "primary_cta": {
+      "text": "Start your application",
+      "href": "#apply",
+      "is_external": false
+    }
+  },
+  "sections": [
+    {
+      "title": "Campus Life",
+      "description": [
+        "Life at JPC goes beyond the classroom. Student organizations, clubs, sports and cultural events give every student a place to grow, lead and belong.",
+        "The Office of Student Affairs supports student-led activities throughout the school year, from orientation week to the annual intramurals."
+      ]
+    },
+    {
+      "title": "JPC in Community",
+      "description": [
+        "Our students put their learning to work through outreach programs, volunteer drives and partnerships with local communities.",
+        "Every activity is guided by the college's commitment to service and social responsibility."
+      ]
+    },
+    {
+      "title": "Student Welfare",
+      "description": [
+        "The Office of Student Affairs looks after the well-being of every student: discipline and conduct, student rights, grievances, and support for students in need.",
+        "Guidance counselors are available for academic, career and personal concerns."
+      ]
+    },
+    {
+      "title": "Health & Services",
+      "description": [
+        "The school clinic provides first aid, basic consultations and health monitoring for students and staff.",
+        "Other student services include the library, ID issuance, and assistance with scholarships and financial aid."
+      ]
+    }
+  ],
+  "form_groups": [
+    {
+      "heading": "Apply for Admission",
+      "description": "Choose your level and fill in the online application form. The Admissions Office will contact you about the next steps. Each form opens in a new tab.",
+      "forms": [
+        {
+          "title": "College Admission",
+          "description": "Apply to a college degree program for the coming school year.",
+          "href": "https://forms.gle/REPLACE-college-admission"
+        },
+        {
+          "title": "Senior High School Admission",
+          "description": "Apply to Grade 11 and choose your strand.",
+          "href": "https://forms.gle/REPLACE-shs-admission"
+        },
+        {
+          "title": "Elementary Admission",
+          "description": "Enroll your child in Kindergarten to Grade 6.",
+          "href": "https://forms.gle/REPLACE-elementary-admission"
+        }
+      ]
+    },
+    {
+      "heading": "Scholarships and guidance",
+      "description": "Apply for a scholarship, or book a session with a guidance counselor.",
+      "forms": [
+        {
+          "title": "College Scholarship Application",
+          "description": "Apply for an academic, athletic or financial-aid scholarship.",
+          "href": "https://forms.gle/REPLACE-college-scholarship"
+        },
+        {
+          "title": "Guidance Services",
+          "description": "Request a session with a guidance counselor.",
+          "href": "https://forms.gle/REPLACE-guidance-services"
+        }
+      ]
+    }
+  ]
+}

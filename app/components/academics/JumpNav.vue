@@ -4,17 +4,18 @@
         class="sticky top-(--ui-header-height) z-20 border-b border-default bg-white/90 backdrop-blur"
     >
         <UContainer class="flex gap-2 overflow-x-auto py-3 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
-            <UButton
+            <!-- Same pills as the Students topic strip: the current level outlined in blue, the rest plain grey text -->
+            <a
                 v-for="level in levels"
                 :key="level.slug"
-                :to="`#${level.slug}`"
-                :variant="active === level.slug ? 'solid' : 'ghost'"
-                :color="active === level.slug ? 'primary' : 'neutral'"
+                :href="`#${level.slug}`"
                 :aria-current="active === level.slug ? 'location' : undefined"
-                class="shrink-0 rounded-full"
+                class="shrink-0 rounded-full border border-transparent px-4 py-2 text-link whitespace-nowrap text-neutral-600
+                       transition-colors hover:text-primary-500
+                       aria-[current=location]:border-primary-500 aria-[current=location]:text-primary-500"
             >
                 {{ level.short_name }}
-            </UButton>
+            </a>
         </UContainer>
     </nav>
 </template>

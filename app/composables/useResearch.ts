@@ -3,7 +3,7 @@ import type { StudentPortal } from '~/types/student'
 import type { StrapiList } from '~/types/strapi'
 import { loadResearchMock } from '~/data/researchMock'
 
-// Where the portal banner and editorial board get their data: 'mock' (app/data/research.json)
+// Where the portal button and editorial board get their data: 'mock' (app/data/research.json)
 // or 'strapi'. Set by runtimeConfig.public.researchSource in nuxt.config.ts, or the
 // NUXT_PUBLIC_RESEARCH_SOURCE environment variable. Both return the same shapes.
 
