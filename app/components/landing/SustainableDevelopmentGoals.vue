@@ -1,6 +1,6 @@
 <template>
 
-        <UContainer  class="py-10" >
+        <UContainer  id="sdg" class="py-10" >
             <h1 class="text-h3 font-bold uppercase text-balance">{{sdg_section?.title}}</h1> 
             <section class=" grid grid-cols-1 sm:grid-cols-3 gap-2 items-center md:py-20 sm:space-x-20 sm:space-y-0  space-x-0 ">
                 <div class="col-span-1 flex items-start justify-center h-full">
