@@ -16,7 +16,7 @@
                     <div class="col-span-2 "> 
                        <BlocksRenderer :blocks="sdg_section?.body" class="mt-6" /> 
                     <UButton
-                        to="/sustainable-development-goals"
+                        to="/sdg/goals"
                         variant="outline"
                         color="neutral"
                         size="xl"
@@ -26,13 +26,13 @@
                         Explore the 17 Goals
                     </UButton>
                     <UButton
-                        to="/sustainable-development-goals"
+                        to="/sdg/community-programs"
                         variant="outline"
                         color="neutral"
                         size="xl"
                         class="mt-4 w-full md:w-72 justify-center border-2 border-black md:ms-5"
                     >
-                        Contribution of JPC
+                        Community Programs
                     </UButton>
                     </div>
             </section>

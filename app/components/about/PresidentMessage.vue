@@ -42,10 +42,10 @@
         </div>
       </div>
 
-      <div class="order-1 md:order-2">
+      <div v-if="photo" class="order-1 md:order-2">
         <NuxtImg
-          :src="image.graphic.url"
-          :alt="image.graphic?.alternativeText"
+          :src="photo.url"
+          :alt="photo.alternativeText ?? ''"
           class="mx-auto w-full max-w-xs rounded-lg bg-black object-cover shadow-2xl
                  md:w-[380px] md:max-w-none"
           loading="lazy"
@@ -63,5 +63,6 @@ const props = defineProps<{
   message_section: Message
 }>()
 
-const image = props.message_section?.image
+// The photo is optional, so a message without one still renders
+const photo = computed(() => props.message_section?.image?.graphic)
 </script>

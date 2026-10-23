@@ -1,9 +1,10 @@
 <template>
     <div>
-        <AcademicsPageHero
-            image="https://picsum.photos/seed/jpc-academics/1600/900"
-            title="Learning at every stage"
-            tagline="From the first day of elementary school to college graduation and technical certification, we guide every learner toward excellence and service."
+        <PageHeader
+            inverted
+            :items="paths"
+            title="Academics"
+            subtitle="From the first day of elementary school to college graduation and technical certification, we guide every learner toward excellence and service."
         />
 
         <AcademicsJumpNav :levels="levels" />
@@ -20,9 +21,16 @@
 </template>
 
 <script setup lang="ts">
+import type { BreadcrumbItem } from '@nuxt/ui'
+
 const { getLevels } = useAcademics()
 
-const levels = getLevels()
+const levels = await getLevels()
+
+const paths: BreadcrumbItem[] = [
+    { label: 'Home', to: '/' },
+    { label: 'Academics' },
+]
 
 useSeoMeta({
     title: 'Academics',
