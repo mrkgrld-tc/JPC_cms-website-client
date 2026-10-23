@@ -1,40 +1,53 @@
-
-
 <template>
-    <StudentBanner
-    v-if="StudentpageData?.data.student_portal"
-    :title="StudentpageData.data.student_portal.title"
-    :description="StudentpageData.data.student_portal.description"
-    :cta="StudentpageData.data.student_portal.primary_cta"
-    />  
-    <StudentAnnouncement
-    v-if="StudentpageData?.data.announcements?.length"
-    :announcements="StudentpageData.data.announcements"
-  />
+    <div>
+        <PageHeader
+            inverted
+            :items="paths"
+            title="Students"
+            subtitle="The Office of Student Affairs looks after campus life, student welfare and health services, and handles admission and scholarship applications."
+        >
+            <UButton
+                v-if="content.banner"
+                :to="content.banner.primary_cta.href"
+                :target="content.banner.primary_cta.is_external ? '_blank' : undefined"
+                color="neutral"
+                variant="solid"
+                size="lg"
+                class="mt-6 self-start bg-white px-5 text-primary-900 hover:bg-white/90 focus-visible:outline-white"
+            >
+                {{ content.banner.primary_cta.text }}
+            </UButton>
+        </PageHeader>
+
+        <UContainer v-if="content.sections.length" class="py-14 md:py-20">
+            <StudentSections :sections="content.sections" />
+        </UContainer>
+
+        <StudentForms v-if="content.formGroups.length" :groups="content.formGroups" />
+
+        <StudentAnnouncement
+            v-if="content.featured.length || content.announcements.length"
+            :featured="content.featured"
+            :announcements="content.announcements"
+        />
+    </div>
 </template>
 
-<script  lang="ts" setup>
+<script lang="ts" setup>
+import type { BreadcrumbItem } from '@nuxt/ui'
 
-import type { NewsItem } from "~/types/news";
-import type { StudentPortal } from '~/types/student';
+const { getStudentPage } = useStudents()
 
-interface StudentpageData {
-  student_portal: StudentPortal
-  announcement: NewsItem[]
-}
-const { findSingle } = useStrapiApi()
+// Banner, sections and forms: mock data or Strapi, see studentsSource in nuxt.config.ts
+const content = await getStudentPage()
 
-const { data: StudentpageData } = await findSingle<{ data: StudentpageData }>(
-    'Student-page',
-    {
-        populate: {
-            student_portal: {  populate: '*' },  
-            announcements: {
-                fields: ['title', 'subtitle', 'category', 'author', 'published_date', 'slug'],
-                populate: ['image'],
-                sort: ['published_date:desc'],
-            },
-        },
-    }
-)
+const paths: BreadcrumbItem[] = [
+    { label: 'Home', to: '/' },
+    { label: 'Students' },
+]
+
+useSeoMeta({
+    title: 'Students',
+    description: 'Campus life, student welfare, health services and admissions at John Paul College, from the Office of Student Affairs.',
+})
 </script>

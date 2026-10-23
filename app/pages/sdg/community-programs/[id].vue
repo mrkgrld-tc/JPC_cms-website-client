@@ -1,34 +1,41 @@
 <template>
     <UContainer class="flex flex-col py-5 md:py-10 min-h-dvh">
-        <BreadcrumbHeader
-            :items="paths"
-            title="Community Program"
-        />
+        <!-- One column: breadcrumb, title and body share the same left edge, as on News -->
+        <div class="w-full max-w-3xl mx-auto">
+            <article>
+                <PageHeader :items="paths" :title="program.title" :subtitle="program.description || undefined" />
 
-        <div class="w-full max-w-3xl mx-auto" v-if="program">
-            <article class="mt-6">
-                <h1 class="text-h4 font-semibold">{{ program.title }}</h1>
-                <p class="mt-3 text-link text-muted">{{ program.description }}</p>
-
-                <NuxtImg
+                <!-- The thumbnail isn't part of the content, so it is shown here as the cover -->
+                <CoverImage
                     v-if="imageSrc"
                     :src="imageSrc"
-                    class="w-full rounded-xl mt-6 object-cover"
                     :alt="program.thumbnail?.alternativeText ?? program.title"
+                    class="mb-8"
                 />
 
-                <BlocksRenderer :blocks="program.content" class="mt-6" />
+                <BlocksRenderer :blocks="program.content" class="max-w-prose text-p1" />
             </article>
+
+            <NewsShare
+                :url="shareUrl"
+                :title="program.title"
+                label="Share this program"
+                class="mt-10 pt-6 border-t border-default"
+            />
         </div>
 
-        <UButton
-            to="/community-programs"
-            variant="outline"
-            color="neutral"
-            class="mt-8 self-start border-2 border-black"
-        >
-            Back to Community Programs
-        </UButton>
+        <section v-if="others?.length" class="mt-16 pt-10 border-t border-default">
+            <div class="flex items-center justify-between gap-4">
+                <h2 class="text-h5 font-semibold">More community programs</h2>
+                <UButton to="/community-programs" variant="link" trailing-icon="i-lucide-arrow-right" class="px-0">
+                    View all programs
+                </UButton>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 mt-6">
+                <CommunityProgramsCard v-for="item in others" :key="item.documentId" :program="item" />
+            </div>
+        </section>
     </UContainer>
 </template>
 
@@ -37,13 +44,16 @@ import type { BreadcrumbItem } from '@nuxt/ui'
 import type { CommunityProgram } from '~/types/community'
 import type { StrapiList } from '~/types/strapi'
 
+const OTHERS_COUNT = 3
+
 const route = useRoute()
-const { findOneBySlug } = useStrapiApi()
+const id = route.params.id as string
+const { findOneBySlug, fetchList } = useStrapiApi()
 const { mediaUrl } = useStrapiMedia()
 
 const { data: response, error } = await findOneBySlug<StrapiList<CommunityProgram>>(
     'community-programs',
-    route.params.id as string,
+    id,
     { populate: ['thumbnail'] }
 )
 
@@ -64,6 +74,19 @@ const paths = computed<BreadcrumbItem[]>(() => [
     { label: 'Community Programs', to: '/community-programs' },
     { label: program.value.title },
 ])
+
+const shareUrl = useRequestURL().href
+
+// The newest other programs, so a reader can keep browsing
+const { data: others } = await useAsyncData(`community-others-${id}`, async () =>
+    (await fetchList<StrapiList<CommunityProgram>>('community-programs', {
+        filters: { documentId: { $ne: program.value.documentId } },
+        fields: ['title', 'slug', 'description'],
+        populate: ['thumbnail'],
+        sort: ['createdAt:desc'],
+        pagination: { start: 0, limit: OTHERS_COUNT },
+    })).data
+)
 
 useSeoMeta({
     title: () => program.value.title,

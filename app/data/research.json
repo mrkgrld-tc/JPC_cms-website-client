@@ -1,7 +1,7 @@
 {
   "portal": {
     "title": "Research Portal",
-    "description": "Students and faculty can submit papers, follow their review status and download templates through the JPC Research Portal. Log in with your school account to continue.",
+    "description": "Submit papers, follow their review status and download templates. Log in with your school account.",
     "primary_cta": {
       "text": "Log in to the Research Portal",
       "href": "https://example.com/research-portal",
