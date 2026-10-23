@@ -43,6 +43,7 @@
             />
         </section>
     </UContainer>
+
 </template>
 
 <script lang="ts" setup>
@@ -72,6 +73,7 @@ const filtered = computed(() => {
 
 const paths: BreadcrumbItem[] = [
     { label: 'Home', to: '/' },
+    { label: 'Sustainable Development Goals', to: '/#sustainable_development_goals' },
     { label: 'Community Programs' },
 ]
 

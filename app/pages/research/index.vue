@@ -112,8 +112,10 @@ import type { StrapiList } from '~/types/strapi'
 
 const PAGE_SIZE = 6
 const FEATURED_COUNT = 3
+const FEATURED_COUNT = 3
 
 const { fetchList } = useStrapiApi()
+const { getPortal, getEditorialBoard } = useResearch()
 const { getPortal, getEditorialBoard } = useResearch()
 const route = useRoute()
 
@@ -148,6 +150,7 @@ watch(search, (value) => {
 const hasFilters = computed(() => !!category.value || !!query.value)
 
 // Featured papers: the newest ones flagged in Strapi, same rule as News. No flag means no featured section.
+// Featured papers: the newest ones flagged in Strapi, same rule as News. No flag means no featured section.
 const { data: featuredData } = await useAsyncData('research-featured', () =>
     fetchList<StrapiList<Research>>('researchs', {
         filters: { is_featured: { $eq: true } },
@@ -155,9 +158,11 @@ const { data: featuredData } = await useAsyncData('research-featured', () =>
         fields: ['title', 'slug', 'abstract', 'author', 'published_date'],
         populate: ['cover_image', 'research_categories'],
         pagination: { start: 0, limit: FEATURED_COUNT },
+        pagination: { start: 0, limit: FEATURED_COUNT },
     })
 )
 
+const featured = computed(() => featuredData.value?.data ?? [])
 const featured = computed(() => featuredData.value?.data ?? [])
 
 // Featured only shows on the unfiltered first page
@@ -178,6 +183,9 @@ const filters = computed(() => {
             ],
         })
     }
+    // Keep the featured papers out of "Latest" on every page, so none appears twice
+    if (!hasFilters.value && featured.value.length) {
+        and.push({ documentId: { $notIn: featured.value.map(r => r.documentId) } })
     // Keep the featured papers out of "Latest" on every page, so none appears twice
     if (!hasFilters.value && featured.value.length) {
         and.push({ documentId: { $notIn: featured.value.map(r => r.documentId) } })
