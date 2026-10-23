@@ -1,28 +1,28 @@
 <template>
     <UContainer class="flex flex-col py-5 md:py-10 min-h-dvh">
-        <PageHeader :items="paths" :title="level.name" :subtitle="level.tagline" />
+        <PageHeader :items="paths" :title="level.name" :subtitle="level.tagline ?? undefined" />
 
-        <CoverImage :src="level.hero_image" :alt="level.name" />
+        <CoverImage :src="imageUrl(level.hero_image, level.slug)" :alt="level.name" />
 
-        <p class="mt-8 max-w-prose text-p1 text-neutral-800">{{ level.intro }}</p>
+        <p v-if="level.intro" class="mt-8 max-w-prose text-p1 text-neutral-800">{{ level.intro }}</p>
 
-        <ul class="mt-5 flex flex-wrap gap-2">
-            <li v-for="item in level.highlights" :key="item">
-                <UBadge color="primary" size="lg" icon="i-lucide-check">{{ item }}</UBadge>
+        <ul v-if="level.highlights?.length" class="mt-5 flex flex-wrap gap-2">
+            <li v-for="item in level.highlights" :key="item.id">
+                <UBadge color="primary" size="lg" icon="i-lucide-check">{{ item.text }}</UBadge>
             </li>
         </ul>
 
-        <section aria-labelledby="units-heading" class="mt-14">
+        <section v-if="level.units?.length" aria-labelledby="units-heading" class="mt-14">
             <h2 id="units-heading" class="text-h5 font-semibold text-neutral-900">{{ level.unit_label }}</h2>
 
             <div class="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
                 <AcademicsUnitCard
                     v-for="unit in level.units"
                     :key="unit.slug"
-                    :img="unit.cover_image"
+                    :img="imageUrl(unit.cover_image, unit.slug)"
                     :title="unit.name"
-                    :subtitle="unit.code"
-                    :detail="unit.tagline"
+                    :subtitle="unit.code ?? undefined"
+                    :detail="unit.tagline ?? ''"
                     :url="`/academics/${level.slug}/${unit.slug}`"
                 />
             </div>
@@ -43,9 +43,9 @@
 import type { BreadcrumbItem } from '@nuxt/ui'
 
 const route = useRoute()
-const { getLevel } = useAcademics()
+const { getLevel, imageUrl } = useAcademics()
 
-const found = getLevel(route.params.level as string)
+const found = await getLevel(route.params.level as string)
 
 if (!found) {
     throw createError({
@@ -65,7 +65,7 @@ const paths = computed<BreadcrumbItem[]>(() => [
 
 useSeoMeta({
     title: () => level.name,
-    description: () => level.intro,
+    description: () => level.intro ?? level.tagline ?? '',
 })
 
 definePageMeta({

@@ -7,7 +7,17 @@ export default defineNuxtConfig({
 
     runtimeConfig: {
         public: {
-            apiBase: 'https://api.jonhpaul.cloud'
+            apiBase: 'https://api.jonhpaul.cloud',
+            
+            // Academics data source: 'strapi' or 'mock' (app/data/academics.json).
+            // Override with NUXT_PUBLIC_ACADEMICS_SOURCE=mock. Setup: docs/strapi-setup.md
+            academicsSource: 'strapi',
+            // Research page portal banner and editorial board: 'strapi' or 'mock' (app/data/research.json).
+            // Override with NUXT_PUBLIC_RESEARCH_SOURCE=mock. Setup: docs/strapi-setup.md
+            researchSource: 'strapi',
+            // Students page banner, sections, forms and featured announcements: 'strapi' or 'mock' (app/data/students.json).
+            // Override with NUXT_PUBLIC_STUDENTS_SOURCE=strapi once the Student Page fields exist. Setup: docs/strapi-setup.md
+            studentsSource: 'mock',
         }
     },
 

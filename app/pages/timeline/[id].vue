@@ -1,20 +1,14 @@
 <template>
     <UContainer class="flex flex-col py-5 md:py-10 min-h-dvh">
-        <BreadcrumbHeader
-            :items="paths"
-            title="Timeline"
-        />
-
+        <!-- One column: breadcrumb, year and body share the same left edge -->
         <div class="w-full max-w-3xl mx-auto">
-            <article class="mt-6">
-                <!-- <p class="text-3xl md:text-5xl font-bold text-gray-700">{{ year }}</p> -->
-
-                <h1 class="text-2xl md:text-3xl font-semibold mt-3">{{ year }}</h1>
+            <article>
+                <PageHeader :items="paths" :title="year" :subtitle="formattedDate" />
 
                 <BlocksRenderer
                     v-if="entry.discription"
                     :blocks="entry.discription"
-                    class="mt-6"
+                    class="max-w-prose text-p1"
                 />
             </article>
             
@@ -55,11 +49,14 @@
                 </UButton>
             </div>
 
-            <div class="mt-6 text-center">
-                <UButton to="/timeline" variant="link" class="px-0">
-                    Back to timeline
-                </UButton>
-            </div>
+            <UButton
+                to="/timeline"
+                variant="outline"
+                color="neutral"
+                class="mt-6 border-2 border-black"
+            >
+                Back to timeline
+            </UButton>
         </nav>
     </UContainer>
 </template>

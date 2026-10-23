@@ -6,7 +6,7 @@
                 :class="reverse ? 'lg:order-2' : ''"
             >
                 <NuxtImg
-                    :src="level.hero_image"
+                    :src="imageUrl(level.hero_image, level.slug)"
                     width="900"
                     height="675"
                     fit="cover"
@@ -26,14 +26,14 @@
                 <p class="mt-5 max-w-prose text-p1 text-neutral-700">{{ level.intro }}</p>
 
                 <!-- Three highlights here; the level page lists them all -->
-                <ul class="mt-6 flex flex-wrap gap-2">
+                <ul v-if="level.highlights?.length" class="mt-6 flex flex-wrap gap-2">
                     <li
                         v-for="item in level.highlights.slice(0, 3)"
-                        :key="item"
+                        :key="item.id"
                         class="flex items-center gap-1.5 rounded-full bg-white px-3 py-1 text-small text-neutral-700 ring-1 ring-neutral-200"
                     >
                         <UIcon name="i-lucide-check" class="size-4 text-blue-700" aria-hidden="true" />
-                        {{ item }}
+                        {{ item.text }}
                     </li>
                 </ul>
 
@@ -59,4 +59,6 @@ defineProps<{
     level: AcademicLevel
     reverse?: boolean
 }>()
+
+const { imageUrl } = useAcademics()
 </script>

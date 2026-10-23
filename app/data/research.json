@@ -1,0 +1,45 @@
+{
+  "portal": {
+    "title": "Research Portal",
+    "description": "Submit papers, follow their review status and download templates. Log in with your school account.",
+    "primary_cta": {
+      "text": "Log in to the Research Portal",
+      "href": "https://example.com/research-portal",
+      "is_external": true
+    }
+  },
+  "editorial_board": [
+    {
+      "key": "eic",
+      "data": { "name": "Dr. Maria Elena R. Santos", "position": "Editor-in-Chief", "department": "Research and Development Office", "group": "Editor-in-Chief", "order": 1 }
+    },
+    {
+      "key": "managing",
+      "data": { "name": "Dr. Jose Miguel A. Reyes", "position": "Managing Editor", "department": "College of Education", "group": "Managing Editor", "order": 2 }
+    },
+    {
+      "key": "assoc-1",
+      "data": { "name": "Prof. Ana Liza C. Dela Cruz", "position": "Associate Editor", "department": "College of Business and Accountancy", "group": "Associate Editors", "order": 3 }
+    },
+    {
+      "key": "assoc-2",
+      "data": { "name": "Engr. Mark Anthony P. Villanueva", "position": "Associate Editor", "department": "College of Engineering and Technology", "group": "Associate Editors", "order": 4 }
+    },
+    {
+      "key": "assoc-3",
+      "data": { "name": "Dr. Kristine Joy M. Bautista", "position": "Associate Editor", "department": "College of Arts and Sciences", "group": "Associate Editors", "order": 5 }
+    },
+    {
+      "key": "reviewer-1",
+      "data": { "name": "Prof. Ramon L. Garcia", "position": "Peer Reviewer", "department": "Senior High School", "group": "Peer Reviewers", "order": 6 }
+    },
+    {
+      "key": "reviewer-2",
+      "data": { "name": "Ms. Patricia Anne T. Mendoza", "position": "Peer Reviewer", "department": "College of Nursing", "group": "Peer Reviewers", "order": 7 }
+    },
+    {
+      "key": "copy-editor",
+      "data": { "name": "Mr. Carlo B. Navarro", "position": "Copy Editor", "department": "Library and Information Services", "group": "Editorial Staff", "order": 8 }
+    }
+  ]
+}

@@ -1,16 +1,16 @@
 <template>
-<AboutHistory 
- v-if="aboutpageData"
+<!-- Each section renders only when it is filled in on Strapi -->
+<AboutHistory
+ v-if="aboutpageData?.data?.history_section"
 :history_section="aboutpageData.data.history_section"/>
 <AboutInspiration
-v-if="aboutpageData"
+v-if="aboutpageData?.data?.inspiration_section"
 :inspiration_section="aboutpageData.data.inspiration_section"/>
 <AboutPresidentMessage
-v-if="aboutpageData"
+v-if="aboutpageData?.data?.message_section"
 :message_section="aboutpageData.data.message_section"/>
-
 <AboutMissionVision
-v-if="aboutpageData"
+v-if="aboutpageData?.data?.statement_section"
 :statement_section="aboutpageData.data.statement_section"/>
 
 <AboutCommunityProgram />
