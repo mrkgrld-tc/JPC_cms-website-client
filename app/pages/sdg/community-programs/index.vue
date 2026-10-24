@@ -42,6 +42,16 @@
                 class="mt-10"
             />
         </section>
+        <UButton
+            to="/sdg/goals"
+            variant="outline"
+            color="neutral"
+            size="xl"
+            trailing-icon="i-lucide-arrow-left"
+            class="mt-10 w-full md:w-72 justify-center border-2 border-black rounded-none self-start"
+        >
+            17 Goals
+        </UButton>
     </UContainer>
 
 </template>
@@ -73,7 +83,7 @@ const filtered = computed(() => {
 
 const paths: BreadcrumbItem[] = [
     { label: 'Home', to: '/' },
-    { label: 'Sustainable Development Goals', to: '/#sustainable_development_goals' },
+    { label: 'Sustainable Development Goals', to: '/#sdg' },
     { label: 'Community Programs' },
 ]
 

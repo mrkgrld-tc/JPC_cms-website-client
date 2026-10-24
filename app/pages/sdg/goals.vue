@@ -32,8 +32,8 @@
 import type { BreadcrumbItem } from '@nuxt/ui'
 
 const paths = computed<BreadcrumbItem[]>(() => [
-    { label: 'Home', to: '#sustainable_development_goals' },
-    { label: 'Sustainable Development Goals', to: '#sustainable_development_goals' },
+    { label: 'Home', to: '/' },
+    { label: 'Sustainable Development Goals', to: '/#sdg' },
     { label: '17 Goals', to: '/sdg/goals' }
 ])
 

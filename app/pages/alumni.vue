@@ -1,128 +1,48 @@
-<script lang="ts" setup>
-import type { AnnouncementItem } from '~/types/announcement'
 
-interface AlumniSection {
-    key: string
-    label: string
-    description: string
-    title: string
-    paragraphs: string[]
-}
-
-const sections: AlumniSection[] = [
-    {
-        key: 'announcement',
-        label: 'Announcement',
-        description: 'Latest alumni notices',
-        title: 'Announcement',
-        paragraphs: [],
-    },
-    {
-        key: 'alumni',
-        label: 'Alumni',
-        description: 'About this community',
-        title: 'Alumni',
-        paragraphs: [
-            'Vestibulum eget sem arcu. Duis et rhoncus lacus. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Etiam a diam non nulla vestibulum tincidunt eget vitae nisi. Aliquam aliquet velit eget cursus semper.',
-            'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Pellentesque vulputate finibus elementum. Aliquam fermentum urna sed maximus eleifend.',
-        ],
-    },
-    {
-        key: 'job-placement',
-        label: 'Job Placement',
-        description: 'Career services & openings',
-        title: 'Job Placement',
-        paragraphs: [
-            'Vestibulum eget sem arcu. Duis et rhoncus lacus. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Etiam a diam non nulla vestibulum tincidunt eget vitae nisi. Aliquam aliquet velit eget cursus semper. Donec consequat sem at sem cursus mattis. Sed faucibus lobortis malesuada. Suspendisse velit purus, semper nec dui sit amet, ornare efficitur mauris. Morbi sit amet tempus neque, a porta velit.',
-            'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Pellentesque vulputate finibus elementum. Aliquam fermentum urna sed maximus eleifend. Suspendisse ante orci, posuere nec fermentum at, convallis ut dolor. Suspendisse dui purus, placerat nec turpis id, vehicula lacinia ante. Cras nulla eget velit pellentesque, eu dictum sapien vestibulum. Nulla quis sapien mi. Nulla volutpat ullamcorper sem rhoncus commodo. Aliquam congue luctus interdum. Phasellus a diam lectus.',
-        ],
-    },
-    {
-        key: 'alumni-association',
-        label: 'Alumni Association',
-        description: 'Membership & events',
-        title: 'Alumni Association',
-        paragraphs: [
-            'Vestibulum eget sem arcu. Duis et rhoncus lacus. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Etiam a diam non nulla vestibulum tincidunt eget vitae nisi.',
-            'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Pellentesque vulputate finibus elementum. Aliquam fermentum urna sed maximus eleifend.',
-        ],
-    },
-    {
-        key: 'privilege-card',
-        label: 'Privilege Card',
-        description: 'Discounts & benefits',
-        title: 'Privilege Card',
-        paragraphs: [
-            'Vestibulum eget sem arcu. Duis et rhoncus lacus. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Etiam a diam non nulla vestibulum tincidunt eget vitae nisi.',
-            'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Pellentesque vulputate finibus elementum. Aliquam fermentum urna sed maximus eleifend.',
-        ],
-    },
-    {
-        key: 'alumni-info-sheet',
-        label: 'Alumni Info Sheet',
-        description: 'Update your records',
-        title: 'Alumni Info Sheet',
-        paragraphs: [
-            'Vestibulum eget sem arcu. Duis et rhoncus lacus. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Etiam a diam non nulla vestibulum tincidunt eget vitae nisi.',
-            'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Pellentesque vulputate finibus elementum. Aliquam fermentum urna sed maximus eleifend.',
-        ],
-    },
-]
-
-const activeKey = ref('job-placement')
-
-const activeSection = computed(
-    () => sections.find((section) => section.key === activeKey.value) ?? sections[0]!,
-)
-
-const { find } = useStrapiApi()
-
-const { data: announcementResponse } = await find<{ data: AnnouncementItem[] }>('announcements', {
-    filters: { category: { $eqi: 'Alumni' } },
-    sort: ['published_date:desc'],
-})
-
-const alumniAnnouncements = computed(() => announcementResponse.value?.data ?? [])
-
-const announcementPageSize = 3
-const announcementPage = ref(1)
-
-const pagedAnnouncements = computed(() => {
-    const start = (announcementPage.value - 1) * announcementPageSize
-    return alumniAnnouncements.value.slice(start, start + announcementPageSize)
-})
-
-function formattedDate(date: string | null) {
-    if (!date) return ''
-    return new Date(date).toLocaleDateString('en-PH', {
-        year: 'numeric',
-        month: 'long',
-        day: 'numeric',
-    })
-}
-</script>
 
 <template>
-    <UContainer class="flex flex-col py-5 md:py-10 min-h-dvh">
-        <h1 class="text-3xl font-extrabold uppercase tracking-tight">Alumni</h1>
+    <PageHeader
+        inverted
+        :items="paths"
+        :title="infoSheet?.title ?? 'Alumni'"
+        :subtitle="infoSheet?.description"
+    >
+        <UButton
+            v-if="infoSheet?.is_visible && infoSheet.link_address"
+            :to="infoSheet.link_address"
+            target="_blank"
+            color="neutral"
+            variant="solid"
+            :trailing-icon="'i-lucide-arrow-up-right'"
+            size="lg"
+            class="mt-6 self-start bg-white px-5 text-custom-primary-900 hover:bg-white/90 focus-visible:outline-white"
+        >
+            Go to Info Sheet Form
+        </UButton>
+    </PageHeader>
 
+    <UContainer class="flex flex-col py-5 md:py-10 "> 
         <div class="mt-8 grid grid-cols-1 gap-8 md:grid-cols-[240px_1fr] md:gap-12">
-            <nav aria-label="Alumni sections" class="flex flex-col border-t border-neutral-200">
+            <nav
+                aria-label="Alumni sections"
+                class="flex flex-col border-t border-custom-typography-200"
+            >
                 <button
                     v-for="section in sections"
                     :key="section.key"
                     type="button"
-                    class="flex items-center justify-between gap-3 border-b border-neutral-200 px-4 py-3.5 text-left transition-colors"
+                    class="flex items-center justify-between gap-3 border-b border-custom-typography-200 px-4 py-3.5 text-left transition-colors"
                     :class="section.key === activeKey
                         ? 'bg-custom-primary-500 text-white'
-                        : 'text-neutral-900 hover:bg-neutral-100'"
+                        : 'text-custom-typography-900 hover:bg-custom-typography-50'"
                     @click="activeKey = section.key"
                 >
                     <span class="flex flex-col">
-                        <span class="text-sm font-medium">{{ section.label }}</span>
+                        <span class="text-p1 font-medium">{{ section.label }}</span>
                         <span
-                            class="mt-0.5 text-xs"
-                            :class="section.key === activeKey ? 'text-white/70' : 'text-neutral-500'"
+                            v-if="section.description"
+                            class="mt-0.5 line-clamp-1 text-link"
+                            :class="section.key === activeKey ? 'text-white/70' : 'text-custom-typography-400'"
                         >
                             {{ section.description }}
                         </span>
@@ -130,84 +50,99 @@ function formattedDate(date: string | null) {
                     <UIcon
                         name="i-lucide-chevron-right"
                         class="size-4 shrink-0"
-                        :class="section.key === activeKey ? 'text-white' : 'text-neutral-400'"
+                        :class="section.key === activeKey ? 'text-white' : 'text-custom-typography-400'"
                     />
                 </button>
             </nav>
 
-            <div v-if="activeKey === 'announcement'" class="flex flex-col">
-                <h2 class="text-2xl font-bold uppercase tracking-tight text-neutral-900">
+           
+
+            <!-- Menu entries: display the content of the selected menu -->
+            <div v-if="activeSection" class="flex flex-col">
+                <h2 class="text-h3   font-bold uppercase tracking-tight text-custom-typography-900">
                     {{ activeSection.title }}
                 </h2>
 
-                <ol class="mt-6 flex flex-col">
-                    <li
-                        v-for="(announcement, index) in pagedAnnouncements"
-                        :key="announcement.id"
-                        class="relative flex gap-5 pb-8 last:pb-0"
-                    >
-                        <span
-                            v-if="index < pagedAnnouncements.length - 1"
-                            class="absolute left-[5px] top-3 bottom-0 w-px bg-neutral-200"
-                            aria-hidden="true"
-                        />
-                        <span
-                            class="relative z-10 mt-1.5 size-2.5 shrink-0 rounded-full bg-custom-primary-500"
-                            aria-hidden="true"
-                        />
-                        <NuxtLink
-                            :to="`/announcements/${announcement.documentId}`"
-                            class="group -mt-1 flex flex-1 flex-col"
-                        >
-                            <time class="text-xs font-medium text-neutral-500">
-                                {{ formattedDate(announcement.published_date) }}
-                            </time>
-                            <h3 class="mt-1 text-lg font-semibold text-neutral-900 group-hover:text-custom-primary-500">
-                                {{ announcement.title }}
-                            </h3>
-                            <p v-if="announcement.subtitle" class="mt-2 text-sm leading-relaxed text-neutral-700">
-                                {{ announcement.subtitle }}
-                            </p>
-                        </NuxtLink>
-                    </li>
-                </ol>
-
-                <p v-if="!alumniAnnouncements.length" class="mt-6 text-sm text-neutral-500">
-                    No announcements yet.
-                </p>
-
-                <UPagination
-                    v-if="alumniAnnouncements.length > announcementPageSize"
-                    v-model:page="announcementPage"
-                    :total="alumniAnnouncements.length"
-                    :items-per-page="announcementPageSize"
-                    class="mt-4 self-center"
+                <BlocksRenderer
+                    v-if="activeSection.content?.length"
+                    :blocks="activeSection.content"
+                    class="mt-4 max-w-prose text-p1 text-custom-typography-700"
                 />
-            </div>
-
-            <div v-else class="flex flex-col">
-                <div
-                    class="relative flex aspect-video w-full items-center justify-center overflow-hidden rounded-sm bg-neutral-100"
-                >
-                    <svg class="absolute inset-0 h-full w-full text-neutral-300" preserveAspectRatio="none">
-                        <line x1="0" y1="0" x2="100%" y2="100%" stroke="currentColor" />
-                        <line x1="100%" y1="0" x2="0" y2="100%" stroke="currentColor" />
-                    </svg>
-                    <span class="relative text-sm text-neutral-400">Image</span>
-                </div>
-
-                <h2 class="mt-8 text-2xl font-bold uppercase tracking-tight text-neutral-900">
-                    {{ activeSection.title }}
-                </h2>
-
-                <p
-                    v-for="(paragraph, index) in activeSection.paragraphs"
-                    :key="index"
-                    class="mt-4 text-sm leading-relaxed text-neutral-700"
-                >
-                    {{ paragraph }}
-                </p>
+                <p v-else class="mt-4 text-p1 text-custom-typography-400">No content yet.</p>
             </div>
         </div>
+        
     </UContainer>
+    <AlumniAnnouncements  :announcement="announcement" />
+   
 </template>
+
+
+<script lang="ts" setup>
+import type { BreadcrumbItem } from '@nuxt/ui'
+import type { AlumniPageData, AlumniSection } from '~/types/alumni'
+
+
+const { findSingle } = useStrapiApi()
+
+const { data: alumniPageResponse } = await findSingle<{ data: AlumniPageData }>('alumni-page', {
+    populate: {
+        menu: true,
+        announcement: {
+            fields: ['title', 'description', 'is_visible'],
+            populate: {
+                news_and_updates: {
+                    fields: ['title', 'subtitle', 'category', 'author', 'published_date', 'slug'],
+                    populate: ['image'],
+                    sort: ['published_date:desc'],  
+                },
+            },
+        },
+        info_sheet: {
+            fields: ['title', 'description', 'is_visible', 'link_address'],
+        },
+    },
+})
+
+
+
+const pageData = computed(() => alumniPageResponse.value?.data)
+const infoSheet = computed(() => pageData.value?.info_sheet ?? null)
+const announcement = computed(() => pageData.value?.announcement ?? null)
+
+function slugify(text: string) {
+    return text.toLowerCase().trim().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '')
+}
+
+// Sidebar sections built from Strapi: announcement -> menu entries
+const sections = computed<AlumniSection[]>(() => {
+    const result: AlumniSection[] = []
+    const data = pageData.value
+    if (!data) return result
+
+    for (const item of data.menu ?? []) {
+        result.push({
+            key: slugify(item.title),
+            kind: 'menu',
+            label: item.title,
+            description: item.description ?? '',
+            title: item.title,
+            content: item.content ?? null,
+        })
+    }
+
+    return result
+})
+
+const activeKey = ref(sections.value[0]?.key ?? '')
+
+const activeSection = computed(
+    () => sections.value.find((section) => section.key === activeKey.value) ?? sections.value[0],
+)
+
+
+const paths: BreadcrumbItem[] = [
+    { label: 'Home', to: '/' },
+    { label: 'Alumni' },
+]
+</script>

@@ -1,6 +1,6 @@
 <template>
     <ContentCard
-        :to="`/community-programs/${program.slug}`"
+        :to="`/sdg/community-programs/${program.slug}`"
         :title="program.title"
         :image="imageSrc"
         :image-alt="program.thumbnail?.alternativeText"

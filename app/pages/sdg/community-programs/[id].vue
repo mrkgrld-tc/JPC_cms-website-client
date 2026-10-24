@@ -27,7 +27,7 @@
         <section v-if="others?.length" class="mt-16 pt-10 border-t border-default">
             <div class="flex items-center justify-between gap-4">
                 <h2 class="text-h5 font-semibold">More community programs</h2>
-                <UButton to="/community-programs" variant="link" trailing-icon="i-lucide-arrow-right" class="px-0">
+                <UButton to="/sdg/community-programs" variant="link" trailing-icon="i-lucide-arrow-right" class="px-0">
                     View all programs
                 </UButton>
             </div>
@@ -71,7 +71,8 @@ const imageSrc = computed(() => mediaUrl(program.value.thumbnail?.url))
 
 const paths = computed<BreadcrumbItem[]>(() => [
     { label: 'Home', to: '/' },
-    { label: 'Community Programs', to: '/community-programs' },
+    { label: 'Sustainable Development Goals', to: '/#sdg' },
+    { label: 'Community Programs', to: '/sdg/community-programs' },
     { label: program.value.title },
 ])
 
