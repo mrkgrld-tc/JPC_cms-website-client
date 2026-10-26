@@ -36,43 +36,47 @@
                 />
             </div>
 
-            <div class="mt-4 flex flex-wrap items-center gap-2">
-                <UButton
-                    v-for="cat in categories"
-                    :key="cat"
-                    size="sm"
-                    class="rounded-full px-4"
-                    color="neutral"
-                    :variant="cat === category ? 'solid' : 'outline'"
-                    @click="category = cat"
-                >
-                    {{ cat }}
-                </UButton>
-
-                <USelectMenu
-                    v-model="year"
-                    :items="years"
-                    size="sm"
-                    class="w-36 ml-auto"
-                    aria-label="Browse news archive by year"
-                />
-
-                <UFieldGroup size="sm">
+            <div class="mt-4 flex flex-col gap-3 md:flex-row md:items-center">
+                <div class="flex flex-wrap items-center gap-2">
                     <UButton
+                        v-for="cat in categories"
+                        :key="cat"
+                        size="sm"
+                        class="rounded-full px-4"
                         color="neutral"
-                        :variant="sortOrder === 'desc' ? 'solid' : 'outline'"
-                        @click="sortOrder = 'desc'"
+                        :variant="cat === category ? 'solid' : 'outline'"
+                        @click="category = cat"
                     >
-                        Newest
+                        {{ cat }}
                     </UButton>
-                    <UButton
-                        color="neutral"
-                        :variant="sortOrder === 'asc' ? 'solid' : 'outline'"
-                        @click="sortOrder = 'asc'"
-                    >
-                        Oldest
-                    </UButton>
-                </UFieldGroup>
+                </div>
+
+                <div class="flex w-full items-center gap-2 md:ml-auto md:w-auto">
+                    <USelectMenu
+                        v-model="year"
+                        :items="years"
+                        size="sm"
+                        class="flex-1 md:w-36 md:flex-none"
+                        aria-label="Browse news archive by year"
+                    />
+
+                    <UFieldGroup size="sm" class="shrink-0">
+                        <UButton
+                            color="neutral"
+                            :variant="sortOrder === 'desc' ? 'solid' : 'outline'"
+                            @click="sortOrder = 'desc'"
+                        >
+                            Newest
+                        </UButton>
+                        <UButton
+                            color="neutral"
+                            :variant="sortOrder === 'asc' ? 'solid' : 'outline'"
+                            @click="sortOrder = 'asc'"
+                        >
+                            Oldest
+                        </UButton>
+                    </UFieldGroup>
+                </div>
             </div>
 
             <div
