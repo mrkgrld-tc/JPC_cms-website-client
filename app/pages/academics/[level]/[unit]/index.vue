@@ -7,8 +7,18 @@
         <BlocksRenderer
             v-if="unit.description?.length"
             :blocks="unit.description"
-            class="mt-8 max-w-prose text-p1 text-neutral-800"
+            class="mt-8 text-p1 text-neutral-800"
         />
+
+        <section v-if="statements.length" aria-labelledby="mission-heading" class="mt-14">
+            <h2 id="mission-heading" class="text-h5 font-semibold text-neutral-900">Mission and vision</h2>
+            <div class="mt-6 grid gap-8 md:grid-cols-2 md:gap-12">
+                <article v-for="statement in statements" :key="statement.title" class="max-w-prose">
+                    <h3 class="text-h6 font-semibold text-blue-700">{{ statement.title }}</h3>
+                    <BlocksRenderer :blocks="statement.blocks" class="mt-3 text-p1 text-neutral-800" />
+                </article>
+            </div>
+        </section>
 
         <section v-if="listItems.length" aria-labelledby="programs-heading" class="mt-14">
             <h2 id="programs-heading" class="text-h5 font-semibold text-neutral-900">{{ level.program_label }}</h2>
@@ -26,15 +36,7 @@
             />
         </section>
 
-        <section v-if="statements.length" aria-labelledby="mission-heading" class="mt-14">
-            <h2 id="mission-heading" class="text-h5 font-semibold text-neutral-900">Mission and vision</h2>
-            <div class="mt-6 grid gap-8 md:grid-cols-2 md:gap-12">
-                <article v-for="statement in statements" :key="statement.title" class="max-w-prose">
-                    <h3 class="text-h6 font-semibold text-blue-700">{{ statement.title }}</h3>
-                    <BlocksRenderer :blocks="statement.blocks" class="mt-3 text-p1 text-neutral-800" />
-                </article>
-            </div>
-        </section>
+        
 
         <AcademicsFacultySection v-if="unit.faculty_sections?.length" :sections="unit.faculty_sections" class="mt-14" />
 

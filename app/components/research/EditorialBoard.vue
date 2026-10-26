@@ -1,5 +1,5 @@
 <template>
-    <section aria-labelledby="editorial-heading" class="mt-16 pt-10 border-t border-default">
+    <section aria-labelledby="editorial-heading">
         <h2 id="editorial-heading" class="text-h5 font-semibold text-neutral-900 mb-5">Editorial Board</h2>
 
         <!-- Same layout as the Timeline page's board members section -->
