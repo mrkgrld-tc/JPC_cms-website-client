@@ -27,8 +27,11 @@
         </PageHeader>
 
         <UContainer class="flex flex-col py-10 md:py-14">
+
+            <ResearchEditorialBoard v-if="editorial.length" :sections="editorial" />
+
             <!-- Featured: up to 3 papers ticked "is_featured", all the same size. Unfiltered first page only -->
-            <section v-if="showFeatured && featured.length" aria-labelledby="featured-heading" class="mb-12">
+            <section v-if="showFeatured && featured.length" aria-labelledby="featured-heading" class="mb-12 mt-16 pt-10 border-t border-default">
                 <h2 id="featured-heading" class="text-h5 font-semibold text-neutral-900">Featured</h2>
                 <div class="mt-5 flex flex-col gap-5">
                     <ResearchFeatured v-for="item in featured" :key="item.documentId" :research="item" />
@@ -99,8 +102,6 @@
                     class="mt-10"
                 />
             </section>
-
-            <ResearchEditorialBoard v-if="editorial.length" :sections="editorial" />
         </UContainer>
     </div>
 </template>
