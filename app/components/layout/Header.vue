@@ -5,6 +5,7 @@
       root: 'bg-primary-900 border-white/10',
       toggle: 'text-white hover:bg-white/10 hover:text-white',
       content: 'bg-primary-900 divide-white/10',
+      right: 'lg:pr-12',
     }"
   >
     <template #left>
@@ -34,7 +35,7 @@
             'after:absolute after:-bottom-2 after:inset-x-2.5 after:h-px after:rounded-full',
             'after:bg-white after:opacity-0 after:transition-opacity data-[active]:after:opacity-100'
           ],
-          linkLabel: 'font-normal text-sm'
+          linkLabel: 'font-semibold text-sm'
         }"
       />
     </template>
