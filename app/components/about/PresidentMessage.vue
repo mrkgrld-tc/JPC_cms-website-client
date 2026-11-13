@@ -92,13 +92,7 @@
 
         <!-- Body: full message as paragraphs -->
         <div class="space-y-6 px-6 py-10 text-p1 text-custom-primary-900 sm:px-12">
-          Lorem ipsum dolor sit amet consectetur adipiscing elit. Dolorum do est eos praesentium dolorum ex eligendi harum consequat est. Ducimus placeat provident voluptas eiusmod ad esse nam imperdiet aliquip. Enim reprehenderit reprehenderit occaecat molestias nam laborum proident excepteur minus in fuga.
-          <br><br>
-          Distinctio similique lorem assumenda cum enim nisi et ad sunt. Minim repellendus deleniti labore in molestias voluptas et minus cum quas aut. Qui animi deleniti do pariatur magna.
-          <br><br>
-          Blanditiis quidem ea libero sit facilis. Sit quas dolores praesentium facilis sed velit cupiditate blanditiis quo ullamco. Nam ut distinctio dolore animi dolore occaecat odio nam et et. Lorem sint excepteur amet minim quidem eum voluptate consequatur et distinctio.
-          <br><br>
-          Deleniti minus occaecat sunt cumque quos enim qui. Cupidatat fugiat sint dolorum nostrud autem nobis sunt. Soluta imperdiet fuga dolor exercitation sed odio expedita facere et.
+           <BlocksRenderer :blocks="message_section.full_message" class="max-w-prose text-p1" />
         </div>
       </template>
     </UModal>
@@ -116,8 +110,6 @@ const isOpen = ref(false)
 
 const photo = computed(() => props.message_section?.image?.graphic)
 
-const ctaText = computed(
-  () => props.message_section?.primary_cta?.[0]?.text ?? 'Read full message'
-)
+const ctaText =  'Read full message';
  
 </script>
