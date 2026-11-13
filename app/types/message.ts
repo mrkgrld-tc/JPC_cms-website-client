@@ -1,3 +1,5 @@
+import type { BlockNode } from '~/types/blocks'
+
 export interface Cta {
   id: number;
   text: string;
@@ -19,5 +21,5 @@ export interface Message {
   author: string;
   role: string;
   image: MessageImage;
-  primary_cta: Cta;
+  full_message: BlockNode[] | null;
 }
