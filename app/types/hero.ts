@@ -19,6 +19,7 @@ export interface Hero {
     id: number
     documentId: string
     title: string
+    badge:string
     subtitle: string   
     badge: string   
     cutout:  graphic
