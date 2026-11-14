@@ -1,27 +1,12 @@
 <template>
-    <NuxtLink
-        :to="`/news/${news.documentId}`"
-        class="group flex flex-col h-full rounded-xl border border-gray-300 overflow-hidden transition hover:shadow-md hover:border-gray-400"
-    >
-        <div class="w-full aspect-video overflow-hidden">
-            <NuxtImg
-                :src="imageSrc"
-                width="600"
-                height="338"
-                fit="cover"
-                class="w-full h-full object-cover transition-transform group-hover:scale-105"
-                :alt="news.title"
-            />
-        </div>
-
-        <div class="flex flex-col gap-1 p-3 flex-1">
-            <p v-if="showCategory && news.category" class="text-small font-semibold text-primary">
-                {{ news.category }}
-            </p>
-            <p class="font-semibold line-clamp-2 group-hover:text-primary">{{ news.title }}</p>
-            <time v-if="formattedDate" class="text-small text-muted mt-auto">{{ formattedDate }}</time>
-        </div>
-    </NuxtLink>
+    <ContentCard
+        :to="newsPath(news)"
+        :title="news.title"
+        :image="imageSrc"
+        :eyebrow="showCategory ? news.category : null"
+        :description="news.subtitle"
+        :meta="formattedDate"
+    />
 </template>
 
 <script lang="ts" setup>
@@ -33,6 +18,7 @@ const props = defineProps<{
 }>()
 
 const { mediaUrl } = useStrapiMedia()
+const { newsPath } = useNews()
 
 const imageSrc = computed(
     () => mediaUrl(props.news.image?.url) ?? `https://picsum.photos/600/338?random=${props.news.id}`

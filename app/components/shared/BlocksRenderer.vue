@@ -4,13 +4,15 @@ import type {
     BlockNode, InlineNode, ListNode, ListItemNode, TextNode,
 } from '~/types/blocks'
 
+// Shifted down one step so article headings don't compete with the page title.
+// Keep these as full, static class strings so Tailwind's scanner can find them.
 const HEADING_CLASSES: Record<number, string> = {
-    1: 'text-3xl font-bold mt-8 mb-4',
-    2: 'text-2xl font-semibold mt-8 mb-3',
-    3: 'text-xl font-semibold mt-6 mb-2',
-    4: 'text-lg font-semibold mt-4 mb-2',
-    5: 'text-base font-semibold mt-4 mb-2',
-    6: 'text-sm font-semibold mt-4 mb-2',
+    1: 'text-h3 font-bold mt-8 mb-4',
+    2: 'text-h4 font-bold mt-8 mb-3',
+    3: 'text-h5 font-semibold mt-6 mb-3',
+    4: 'text-h6 font-semibold mt-6 mb-2',
+    5: 'text-p1 font-semibold mt-4 mb-2',
+    6: 'text-p1 font-semibold text-muted mt-4 mb-2',
 }
 
 export default defineComponent({
@@ -26,7 +28,8 @@ export default defineComponent({
 
         function renderText(node: TextNode): VNode | string {
             let el: VNode | string = node.text
-            if (node.code) el = h('code', { class: 'rounded bg-elevated px-1 py-0.5 text-sm' }, [el])
+            // 0.9em scales with the surrounding text instead of a fixed size
+            if (node.code) el = h('code', { class: 'rounded bg-elevated px-1 py-0.5 text-[0.9em]' }, [el])
             if (node.bold) el = h('strong', [el])
             if (node.italic) el = h('em', [el])
             if (node.underline) el = h('u', [el])
@@ -79,7 +82,8 @@ export default defineComponent({
                     return h('p', { class: 'my-4 whitespace-pre-line' }, block.children.map(renderInline))
 
                 case 'heading':
-                    return h(`h${block.level}`, { class: HEADING_CLASSES[block.level] }, block.children.map(renderInline))
+                    // The tag is one level down too, so a Heading 1 in the CMS never adds a second <h1> to the page
+                    return h(`h${Math.min(block.level + 1, 6)}`, { class: HEADING_CLASSES[block.level] }, block.children.map(renderInline))
 
                 case 'list':
                     return renderList(block)
@@ -92,13 +96,13 @@ export default defineComponent({
                     )
 
                 case 'code':
-                    return h('pre', { class: 'my-4 overflow-x-auto rounded-lg bg-elevated p-4 text-sm' }, [
+                    return h('pre', { class: 'my-4 overflow-x-auto rounded-lg bg-elevated p-4 text-link' }, [
                         h('code', block.children.map(c => c.text).join('')),
                     ])
 
                 case 'image': {
                     const { url, alternativeText, caption } = block.image
-                    return h('figure', { class: 'my-6' }, [
+                    return h('figure', { class: 'my-6 flex flex-col items-center' }, [
                         h('img', {
                             src: mediaUrl(url) ?? url,
                             alt: alternativeText ?? '',
@@ -106,7 +110,7 @@ export default defineComponent({
                             class: 'max-w-full h-auto rounded-lg',
                         }),
                         caption
-                            ? h('figcaption', { class: 'mt-2 text-sm text-muted' }, caption)
+                            ? h('figcaption', { class: 'mt-2 text-link text-muted text-center' }, caption)
                             : null,
                     ])
                 }
@@ -116,7 +120,8 @@ export default defineComponent({
             }
         }
 
-        return () => h('div', (props.blocks ?? []).map(renderBlock))
+        // text-p1 on the wrapper gives paragraphs, lists and quotes the body size
+        return () => h('div', { class: 'text-p1' }, (props.blocks ?? []).map(renderBlock))
     },
 })
 </script>

@@ -1,6 +1,6 @@
 <template>
     <div class="flex items-center gap-3">
-        <span class="text-link font-semibold">Share this story</span>
+        <span class="text-link font-semibold">{{ label }}</span>
 
         <UButton
             :to="facebookUrl"
@@ -35,6 +35,7 @@
 const props = defineProps<{
     url: string
     title: string
+    label: string
 }>()
 
 const toast = useToast()

@@ -1,20 +1,28 @@
 <template>
+    <!-- The arrows sit 48px outside the carousel; md:px-12 keeps them inside the page so it never scrolls sideways -->
+    <div class="mt-5 w-full md:px-12">
     <UCarousel
         ref="carousel"
         v-slot="{ item }"
         loop  
         dots
+        arrows 
+        :prev="{ size: 'md', class: 'hidden md:inline-flex' }"
+        :next="{ size: 'md', class: 'hidden md:inline-flex' }"
         :items="detailedProps.items"
-        :ui="{ 
+        :ui="{
+            // stretch slides so cards in a row share the tallest card's height
+            container: 'items-stretch',
             item: 'basis-1/1 md:basis-1/3',
             dots: 'md:hidden' }"
-        class="mt-5  w-full"
+        class="w-full"
         @select="onSelect"
-    >      
+    >
         <slot :item="item" />
     </UCarousel>
+    </div>
 
-    <div class="hidden md:flex items-center justify-center gap-1 mt-15">
+    <!-- <div class="hidden md:flex items-center justify-center gap-1 mt-15">
         <button
             type="button"
             class="size-7 w-15 bg-transparent text-xs font-medium flex items-center justify-center transition hover:bg-info-300 cursor-pointer"
@@ -43,7 +51,7 @@
         >
             <UIcon name="i-lucide-chevron-right" class="size-5" />
         </button>
-    </div>
+    </div> -->
 </template>
 
 <script setup lang="ts">

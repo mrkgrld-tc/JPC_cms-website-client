@@ -1,0 +1,3523 @@
+{
+  "levels": [
+    {
+      "key": "elementary",
+      "data": {
+        "name": "Elementary Education",
+        "short_name": "Elementary",
+        "slug": "elementary",
+        "order": 1,
+        "tagline": "Building strong foundations for lifelong learning.",
+        "intro": "Our elementary program nurtures curiosity, character and core skills in reading, writing, mathematics and science through a child-centered, values-based curriculum.",
+        "unit_label": "Grade Levels",
+        "program_label": "Learning Areas",
+        "highlights": [
+          {
+            "text": "Grades 1–6"
+          },
+          {
+            "text": "Values formation"
+          },
+          {
+            "text": "Reading & numeracy programs"
+          },
+          {
+            "text": "Small class sizes"
+          }
+        ]
+      }
+    },
+    {
+      "key": "junior-high",
+      "data": {
+        "name": "Junior High School",
+        "short_name": "Junior High",
+        "slug": "junior-high",
+        "order": 2,
+        "tagline": "Discovering passions, developing potential.",
+        "intro": "Junior High School follows the K–12 curriculum from Grades 7 to 10, strengthening core competencies while helping students explore their interests ahead of Senior High.",
+        "unit_label": "Programs",
+        "program_label": "Curriculum Highlights",
+        "highlights": [
+          {
+            "text": "Grades 7–10"
+          },
+          {
+            "text": "K–12 aligned"
+          },
+          {
+            "text": "Science curriculum track"
+          },
+          {
+            "text": "Clubs & competitions"
+          }
+        ]
+      }
+    },
+    {
+      "key": "senior-high",
+      "data": {
+        "name": "Senior High School",
+        "short_name": "Senior High",
+        "slug": "senior-high",
+        "order": 3,
+        "tagline": "Preparing you for college, career and life.",
+        "intro": "Senior High School (Grades 11–12) offers specialized strands that prepare students for higher education, employment or entrepreneurship.",
+        "unit_label": "Strands",
+        "program_label": "Core Subjects",
+        "highlights": [
+          {
+            "text": "Grades 11–12"
+          },
+          {
+            "text": "Academic & TVL tracks"
+          },
+          {
+            "text": "Work immersion"
+          },
+          {
+            "text": "College readiness"
+          }
+        ]
+      }
+    },
+    {
+      "key": "college",
+      "data": {
+        "name": "College",
+        "short_name": "College",
+        "slug": "college",
+        "order": 4,
+        "tagline": "Excellence in higher education, rooted in service.",
+        "intro": "Our colleges offer CHED-recognized undergraduate degrees that combine strong academics, industry partnerships and community engagement.",
+        "unit_label": "Colleges",
+        "program_label": "Programs Offered",
+        "highlights": [
+          {
+            "text": "CHED-recognized programs"
+          },
+          {
+            "text": "Industry partnerships"
+          },
+          {
+            "text": "On-the-job training"
+          },
+          {
+            "text": "Scholarships available"
+          }
+        ]
+      }
+    },
+    {
+      "key": "tesda",
+      "data": {
+        "name": "TESDA Programs",
+        "short_name": "TESDA",
+        "slug": "tesda",
+        "order": 5,
+        "tagline": "Skills for work, certified for the world.",
+        "intro": "Our TESDA-accredited technical-vocational programs give learners practical, industry-ready skills and National Certificates (NC) for local and overseas employment.",
+        "unit_label": "Qualifications",
+        "program_label": "Courses Offered",
+        "highlights": [
+          {
+            "text": "TESDA-accredited"
+          },
+          {
+            "text": "National Certification"
+          },
+          {
+            "text": "Short courses"
+          },
+          {
+            "text": "Scholarship slots"
+          }
+        ]
+      }
+    }
+  ],
+  "units": [
+    {
+      "key": "elementary/primary",
+      "level": "elementary",
+      "data": {
+        "name": "Primary Grades",
+        "slug": "primary",
+        "code": "Grades 1–3",
+        "order": 1,
+        "tagline": "Learning through play, discovery and guidance.",
+        "description": [
+          {
+            "type": "paragraph",
+            "children": [
+              {
+                "type": "text",
+                "text": "The primary grades focus on literacy, numeracy and social skills, giving every child a confident start in school."
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "children": [
+              {
+                "type": "text",
+                "text": "Learners take part in hands-on activities, storytelling and guided exploration that make learning meaningful and fun."
+              }
+            ]
+          }
+        ],
+        "mission": [
+          {
+            "type": "paragraph",
+            "children": [
+              {
+                "type": "text",
+                "text": "To provide a safe, caring environment where young learners develop basic literacy, numeracy and Christian values."
+              }
+            ]
+          }
+        ],
+        "vision": [
+          {
+            "type": "paragraph",
+            "children": [
+              {
+                "type": "text",
+                "text": "Joyful, confident children who love learning and live with kindness and respect."
+              }
+            ]
+          }
+        ],
+        "offerings": [
+          {
+            "name": "Foundational Literacy",
+            "code": null,
+            "duration": "Grades 1–3",
+            "description": "Phonics, reading comprehension and early writing in English and Filipino."
+          },
+          {
+            "name": "Early Numeracy",
+            "code": null,
+            "duration": "Grades 1–3",
+            "description": "Number sense, basic operations and problem solving through manipulatives."
+          },
+          {
+            "name": "Values Education",
+            "code": null,
+            "duration": "Grades 1–3",
+            "description": "Character building rooted in faith, family and community."
+          }
+        ]
+      }
+    },
+    {
+      "key": "elementary/intermediate",
+      "level": "elementary",
+      "data": {
+        "name": "Intermediate Grades",
+        "slug": "intermediate",
+        "code": "Grades 4–6",
+        "order": 2,
+        "tagline": "Growing independent, critical thinkers.",
+        "description": [
+          {
+            "type": "paragraph",
+            "children": [
+              {
+                "type": "text",
+                "text": "The intermediate grades deepen subject mastery and introduce research, collaboration and leadership opportunities."
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "children": [
+              {
+                "type": "text",
+                "text": "Learners prepare for junior high through project-based work and co-curricular activities."
+              }
+            ]
+          }
+        ],
+        "mission": [
+          {
+            "type": "paragraph",
+            "children": [
+              {
+                "type": "text",
+                "text": "To develop independent learners equipped with strong academic skills and sound moral values."
+              }
+            ]
+          }
+        ],
+        "vision": [
+          {
+            "type": "paragraph",
+            "children": [
+              {
+                "type": "text",
+                "text": "Responsible, curious learners ready to take on the challenges of junior high school."
+              }
+            ]
+          }
+        ],
+        "offerings": [
+          {
+            "name": "Science & Technology",
+            "code": null,
+            "duration": "Grades 4–6",
+            "description": "Inquiry-based science with simple experiments and introductory computing."
+          },
+          {
+            "name": "Mathematics Enrichment",
+            "code": null,
+            "duration": "Grades 4–6",
+            "description": "Problem solving, logic and math competitions preparation."
+          },
+          {
+            "name": "Arts & Physical Education",
+            "code": null,
+            "duration": "Grades 4–6",
+            "description": "Music, visual arts and sports for holistic development."
+          }
+        ]
+      }
+    },
+    {
+      "key": "junior-high/regular-curriculum",
+      "level": "junior-high",
+      "data": {
+        "name": "Regular Curriculum",
+        "slug": "regular-curriculum",
+        "code": "RC",
+        "order": 3,
+        "tagline": "A well-rounded K–12 education.",
+        "description": [
+          {
+            "type": "paragraph",
+            "children": [
+              {
+                "type": "text",
+                "text": "The regular curriculum covers the full DepEd K–12 learning areas with added emphasis on values formation and communication skills."
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "children": [
+              {
+                "type": "text",
+                "text": "Students build a broad foundation that prepares them for any Senior High School strand."
+              }
+            ]
+          }
+        ],
+        "mission": [
+          {
+            "type": "paragraph",
+            "children": [
+              {
+                "type": "text",
+                "text": "To form competent, God-fearing students through a balanced and relevant secondary education."
+              }
+            ]
+          }
+        ],
+        "vision": [
+          {
+            "type": "paragraph",
+            "children": [
+              {
+                "type": "text",
+                "text": "Well-rounded young people ready to choose their path with confidence."
+              }
+            ]
+          }
+        ],
+        "offerings": [
+          {
+            "name": "Core Learning Areas",
+            "code": null,
+            "duration": "4 years",
+            "description": "English, Filipino, Mathematics, Science, Araling Panlipunan, MAPEH, TLE and ESP."
+          },
+          {
+            "name": "Technology & Livelihood Education",
+            "code": null,
+            "duration": "4 years",
+            "description": "Exploratory courses in ICT, home economics and industrial arts."
+          }
+        ]
+      }
+    },
+    {
+      "key": "junior-high/ste",
+      "level": "junior-high",
+      "data": {
+        "name": "Science, Technology & Engineering",
+        "slug": "ste",
+        "code": "STE",
+        "order": 4,
+        "tagline": "For learners with a passion for science and math.",
+        "description": [
+          {
+            "type": "paragraph",
+            "children": [
+              {
+                "type": "text",
+                "text": "The STE program offers an enriched science and mathematics curriculum with research, robotics and advanced laboratory work."
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "children": [
+              {
+                "type": "text",
+                "text": "Admission is through a qualifying examination and interview."
+              }
+            ]
+          }
+        ],
+        "mission": [
+          {
+            "type": "paragraph",
+            "children": [
+              {
+                "type": "text",
+                "text": "To develop scientifically minded students through rigorous, research-driven learning."
+              }
+            ]
+          }
+        ],
+        "vision": [
+          {
+            "type": "paragraph",
+            "children": [
+              {
+                "type": "text",
+                "text": "Future scientists, engineers and innovators serving the nation."
+              }
+            ]
+          }
+        ],
+        "offerings": [
+          {
+            "name": "Research I–IV",
+            "code": null,
+            "duration": "4 years",
+            "description": "Progressive research training culminating in a capstone investigatory project."
+          },
+          {
+            "name": "Robotics & Coding",
+            "code": null,
+            "duration": "2 years",
+            "description": "Programming fundamentals and robotics competitions."
+          }
+        ]
+      }
+    },
+    {
+      "key": "senior-high/stem",
+      "level": "senior-high",
+      "data": {
+        "name": "Science, Technology, Engineering & Mathematics",
+        "slug": "stem",
+        "code": "STEM",
+        "order": 5,
+        "tagline": "For future engineers, doctors and scientists.",
+        "description": [
+          {
+            "type": "paragraph",
+            "children": [
+              {
+                "type": "text",
+                "text": "STEM prepares students for degrees in engineering, medicine, the natural sciences and information technology through advanced math and science subjects."
+              }
+            ]
+          }
+        ],
+        "mission": [
+          {
+            "type": "paragraph",
+            "children": [
+              {
+                "type": "text",
+                "text": "To prepare students for science and technology careers through rigorous, inquiry-based learning."
+              }
+            ]
+          }
+        ],
+        "vision": [
+          {
+            "type": "paragraph",
+            "children": [
+              {
+                "type": "text",
+                "text": "Graduates who drive innovation and solve real-world problems."
+              }
+            ]
+          }
+        ],
+        "offerings": [
+          {
+            "name": "Pre-Calculus & Basic Calculus",
+            "code": null,
+            "duration": "Grade 11",
+            "description": "Foundations for engineering and science degrees."
+          },
+          {
+            "name": "General Biology, Chemistry & Physics",
+            "code": null,
+            "duration": "Grades 11–12",
+            "description": "Laboratory-based sciences."
+          },
+          {
+            "name": "Research Capstone",
+            "code": null,
+            "duration": "Grade 12",
+            "description": "A full research project defended before a panel."
+          }
+        ]
+      }
+    },
+    {
+      "key": "senior-high/abm",
+      "level": "senior-high",
+      "data": {
+        "name": "Accountancy, Business & Management",
+        "slug": "abm",
+        "code": "ABM",
+        "order": 6,
+        "tagline": "For future entrepreneurs and business leaders.",
+        "description": [
+          {
+            "type": "paragraph",
+            "children": [
+              {
+                "type": "text",
+                "text": "ABM introduces the fundamentals of accounting, business management, economics and entrepreneurship."
+              }
+            ]
+          }
+        ],
+        "mission": [
+          {
+            "type": "paragraph",
+            "children": [
+              {
+                "type": "text",
+                "text": "To develop ethical, business-minded students with strong analytical skills."
+              }
+            ]
+          }
+        ],
+        "vision": [
+          {
+            "type": "paragraph",
+            "children": [
+              {
+                "type": "text",
+                "text": "Graduates who lead and build businesses that serve their communities."
+              }
+            ]
+          }
+        ],
+        "offerings": [
+          {
+            "name": "Fundamentals of Accountancy",
+            "code": null,
+            "duration": "Grades 11–12",
+            "description": "Basic accounting principles and financial statements."
+          },
+          {
+            "name": "Business Enterprise Simulation",
+            "code": null,
+            "duration": "Grade 12",
+            "description": "Students plan and run a small business."
+          }
+        ]
+      }
+    },
+    {
+      "key": "senior-high/humss",
+      "level": "senior-high",
+      "data": {
+        "name": "Humanities & Social Sciences",
+        "slug": "humss",
+        "code": "HUMSS",
+        "order": 7,
+        "tagline": "For future teachers, lawyers and communicators.",
+        "description": [
+          {
+            "type": "paragraph",
+            "children": [
+              {
+                "type": "text",
+                "text": "HUMSS explores human behavior, society, culture and communication, preparing students for law, education, journalism and the social sciences."
+              }
+            ]
+          }
+        ],
+        "mission": [
+          {
+            "type": "paragraph",
+            "children": [
+              {
+                "type": "text",
+                "text": "To form socially aware students who think critically and communicate effectively."
+              }
+            ]
+          }
+        ],
+        "vision": [
+          {
+            "type": "paragraph",
+            "children": [
+              {
+                "type": "text",
+                "text": "Graduates who champion justice, culture and public service."
+              }
+            ]
+          }
+        ],
+        "offerings": [
+          {
+            "name": "Creative Writing",
+            "code": null,
+            "duration": "Grade 11",
+            "description": "Fiction, poetry and creative nonfiction."
+          },
+          {
+            "name": "Philippine Politics & Governance",
+            "code": null,
+            "duration": "Grade 12",
+            "description": "Government, citizenship and public policy."
+          }
+        ]
+      }
+    },
+    {
+      "key": "senior-high/gas",
+      "level": "senior-high",
+      "data": {
+        "name": "General Academic Strand",
+        "slug": "gas",
+        "code": "GAS",
+        "order": 8,
+        "tagline": "For students still exploring their path.",
+        "description": [
+          {
+            "type": "paragraph",
+            "children": [
+              {
+                "type": "text",
+                "text": "GAS offers a flexible mix of subjects across the humanities, social sciences and business for students who are still deciding on a college course."
+              }
+            ]
+          }
+        ],
+        "mission": null,
+        "vision": null,
+        "offerings": [
+          {
+            "name": "Applied Economics",
+            "code": null,
+            "duration": "Grade 12",
+            "description": "Economic principles applied to Philippine issues."
+          },
+          {
+            "name": "Disaster Readiness & Risk Reduction",
+            "code": null,
+            "duration": "Grade 11",
+            "description": "Hazards, preparedness and community resilience."
+          }
+        ]
+      }
+    },
+    {
+      "key": "senior-high/tvl",
+      "level": "senior-high",
+      "data": {
+        "name": "Technical-Vocational-Livelihood",
+        "slug": "tvl",
+        "code": "TVL",
+        "order": 9,
+        "tagline": "Job-ready skills with national certification.",
+        "description": [
+          {
+            "type": "paragraph",
+            "children": [
+              {
+                "type": "text",
+                "text": "The TVL track builds practical skills in ICT and Home Economics, with the chance to earn TESDA National Certificates before graduation."
+              }
+            ]
+          }
+        ],
+        "mission": [
+          {
+            "type": "paragraph",
+            "children": [
+              {
+                "type": "text",
+                "text": "To equip students with industry-relevant skills for immediate employment."
+              }
+            ]
+          }
+        ],
+        "vision": [
+          {
+            "type": "paragraph",
+            "children": [
+              {
+                "type": "text",
+                "text": "Skilled, certified graduates ready for work or further study."
+              }
+            ]
+          }
+        ],
+        "offerings": [
+          {
+            "name": "ICT – Computer Systems Servicing",
+            "code": null,
+            "duration": "Grades 11–12",
+            "description": "Hardware, networking and system setup."
+          },
+          {
+            "name": "Home Economics – Cookery",
+            "code": null,
+            "duration": "Grades 11–12",
+            "description": "Food preparation and kitchen operations."
+          }
+        ]
+      }
+    },
+    {
+      "key": "college/college-of-computer-science",
+      "level": "college",
+      "data": {
+        "name": "College of Computer Science",
+        "slug": "college-of-computer-science",
+        "code": "CCS",
+        "order": 10,
+        "tagline": "Shaping the next generation of tech innovators.",
+        "description": [
+          {
+            "type": "paragraph",
+            "children": [
+              {
+                "type": "text",
+                "text": "The College of Computer Science prepares students to design, build and manage software and information systems."
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "children": [
+              {
+                "type": "text",
+                "text": "Students learn through hands-on laboratories, hackathons and internships with technology partners."
+              }
+            ]
+          }
+        ],
+        "mission": [
+          {
+            "type": "paragraph",
+            "children": [
+              {
+                "type": "text",
+                "text": "To produce competent and ethical computing professionals who use technology to serve society."
+              }
+            ]
+          }
+        ],
+        "vision": [
+          {
+            "type": "paragraph",
+            "children": [
+              {
+                "type": "text",
+                "text": "A leading center of excellence in computing education and research in the region."
+              }
+            ]
+          }
+        ],
+        "offerings": []
+      }
+    },
+    {
+      "key": "college/college-of-business-and-accountancy",
+      "level": "college",
+      "data": {
+        "name": "College of Business & Accountancy",
+        "slug": "college-of-business-and-accountancy",
+        "code": "CBA",
+        "order": 11,
+        "tagline": "Developing ethical leaders for business.",
+        "description": [
+          {
+            "type": "paragraph",
+            "children": [
+              {
+                "type": "text",
+                "text": "The College of Business & Accountancy trains future accountants, managers and entrepreneurs with a strong ethical foundation."
+              }
+            ]
+          }
+        ],
+        "mission": [
+          {
+            "type": "paragraph",
+            "children": [
+              {
+                "type": "text",
+                "text": "To develop competent, ethical business professionals and entrepreneurs."
+              }
+            ]
+          }
+        ],
+        "vision": [
+          {
+            "type": "paragraph",
+            "children": [
+              {
+                "type": "text",
+                "text": "A premier business school known for integrity and excellence."
+              }
+            ]
+          }
+        ],
+        "offerings": []
+      }
+    },
+    {
+      "key": "college/college-of-arts-and-sciences",
+      "level": "college",
+      "data": {
+        "name": "College of Arts & Sciences",
+        "slug": "college-of-arts-and-sciences",
+        "code": "CAS",
+        "order": 12,
+        "tagline": "Inquiry, expression and understanding.",
+        "description": [
+          {
+            "type": "paragraph",
+            "children": [
+              {
+                "type": "text",
+                "text": "The College of Arts & Sciences offers programs in communication, psychology and the natural sciences, and teaches the general education courses for the whole college."
+              }
+            ]
+          }
+        ],
+        "mission": [
+          {
+            "type": "paragraph",
+            "children": [
+              {
+                "type": "text",
+                "text": "To cultivate critical thinkers and communicators grounded in the liberal arts."
+              }
+            ]
+          }
+        ],
+        "vision": [
+          {
+            "type": "paragraph",
+            "children": [
+              {
+                "type": "text",
+                "text": "A community of scholars advancing knowledge, culture and human dignity."
+              }
+            ]
+          }
+        ],
+        "offerings": []
+      }
+    },
+    {
+      "key": "college/college-of-education",
+      "level": "college",
+      "data": {
+        "name": "College of Education",
+        "slug": "college-of-education",
+        "code": "CoEd",
+        "order": 13,
+        "tagline": "Forming teachers who inspire.",
+        "description": [
+          {
+            "type": "paragraph",
+            "children": [
+              {
+                "type": "text",
+                "text": "The College of Education prepares compassionate, competent teachers for basic education through classroom immersion and practice teaching."
+              }
+            ]
+          }
+        ],
+        "mission": [
+          {
+            "type": "paragraph",
+            "children": [
+              {
+                "type": "text",
+                "text": "To form excellent, values-driven educators for the nation."
+              }
+            ]
+          }
+        ],
+        "vision": [
+          {
+            "type": "paragraph",
+            "children": [
+              {
+                "type": "text",
+                "text": "Teachers who transform lives and communities."
+              }
+            ]
+          }
+        ],
+        "offerings": []
+      }
+    },
+    {
+      "key": "college/college-of-engineering",
+      "level": "college",
+      "data": {
+        "name": "College of Engineering",
+        "slug": "college-of-engineering",
+        "code": "CoE",
+        "order": 14,
+        "tagline": "Designing solutions for a better world.",
+        "description": [
+          {
+            "type": "paragraph",
+            "children": [
+              {
+                "type": "text",
+                "text": "The College of Engineering builds strong technical foundations through design projects, laboratory work and industry exposure."
+              }
+            ]
+          }
+        ],
+        "mission": [
+          {
+            "type": "paragraph",
+            "children": [
+              {
+                "type": "text",
+                "text": "To produce globally competitive engineers committed to sustainable development."
+              }
+            ]
+          }
+        ],
+        "vision": [
+          {
+            "type": "paragraph",
+            "children": [
+              {
+                "type": "text",
+                "text": "A leading engineering school recognized for innovation and service."
+              }
+            ]
+          }
+        ],
+        "offerings": []
+      }
+    },
+    {
+      "key": "tesda/computer-systems-servicing",
+      "level": "tesda",
+      "data": {
+        "name": "Computer Systems Servicing",
+        "slug": "computer-systems-servicing",
+        "code": "NC II",
+        "order": 15,
+        "tagline": "Install, configure and maintain computer systems.",
+        "description": [
+          {
+            "type": "paragraph",
+            "children": [
+              {
+                "type": "text",
+                "text": "Learn to assemble computers, install operating systems, set up networks and troubleshoot hardware and software problems."
+              }
+            ]
+          }
+        ],
+        "mission": [
+          {
+            "type": "paragraph",
+            "children": [
+              {
+                "type": "text",
+                "text": "To produce skilled computer technicians ready for industry."
+              }
+            ]
+          }
+        ],
+        "vision": [
+          {
+            "type": "paragraph",
+            "children": [
+              {
+                "type": "text",
+                "text": "Certified ICT workers supporting businesses and communities."
+              }
+            ]
+          }
+        ],
+        "offerings": []
+      }
+    },
+    {
+      "key": "tesda/cookery",
+      "level": "tesda",
+      "data": {
+        "name": "Cookery",
+        "slug": "cookery",
+        "code": "NC II",
+        "order": 16,
+        "tagline": "Professional kitchen skills.",
+        "description": [
+          {
+            "type": "paragraph",
+            "children": [
+              {
+                "type": "text",
+                "text": "Prepare hot and cold meals, appetizers, desserts and sauces following food safety and sanitation standards."
+              }
+            ]
+          }
+        ],
+        "mission": null,
+        "vision": null,
+        "offerings": []
+      }
+    },
+    {
+      "key": "tesda/bread-and-pastry-production",
+      "level": "tesda",
+      "data": {
+        "name": "Bread & Pastry Production",
+        "slug": "bread-and-pastry-production",
+        "code": "NC II",
+        "order": 17,
+        "tagline": "Baking skills for business and employment.",
+        "description": [
+          {
+            "type": "paragraph",
+            "children": [
+              {
+                "type": "text",
+                "text": "Prepare and present breads, cakes, pastries and desserts using industry-standard techniques."
+              }
+            ]
+          }
+        ],
+        "mission": null,
+        "vision": null,
+        "offerings": []
+      }
+    },
+    {
+      "key": "tesda/electrical-installation-and-maintenance",
+      "level": "tesda",
+      "data": {
+        "name": "Electrical Installation & Maintenance",
+        "slug": "electrical-installation-and-maintenance",
+        "code": "NC II",
+        "order": 18,
+        "tagline": "Safe, code-compliant electrical work.",
+        "description": [
+          {
+            "type": "paragraph",
+            "children": [
+              {
+                "type": "text",
+                "text": "Install and maintain electrical wiring, lighting and power systems in residential and commercial buildings."
+              }
+            ]
+          }
+        ],
+        "mission": [
+          {
+            "type": "paragraph",
+            "children": [
+              {
+                "type": "text",
+                "text": "To train safe, competent electricians for the construction industry."
+              }
+            ]
+          }
+        ],
+        "vision": [
+          {
+            "type": "paragraph",
+            "children": [
+              {
+                "type": "text",
+                "text": "Certified electricians powering homes and businesses."
+              }
+            ]
+          }
+        ],
+        "offerings": []
+      }
+    }
+  ],
+  "programs": [
+    {
+      "key": "college/college-of-computer-science/bscs",
+      "unit": "college/college-of-computer-science",
+      "data": {
+        "name": "Bachelor of Science in Computer Science",
+        "slug": "bscs",
+        "code": "BSCS",
+        "degree_type": "Bachelor",
+        "duration": "4 years",
+        "order": 1,
+        "summary": "Algorithms, software engineering, AI and theory of computation.",
+        "overview": [
+          {
+            "type": "paragraph",
+            "children": [
+              {
+                "type": "text",
+                "text": "BS Computer Science focuses on the theory and practice of computation: how to design efficient algorithms, build reliable software and apply intelligent systems to real problems."
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "children": [
+              {
+                "type": "text",
+                "text": "Students complete a two-semester thesis and a 400-hour internship with one of our industry partners."
+              }
+            ]
+          }
+        ],
+        "learning_outcomes": [
+          {
+            "text": "Design and analyze algorithms and data structures"
+          },
+          {
+            "text": "Build software using modern engineering practices"
+          },
+          {
+            "text": "Apply machine learning and AI techniques"
+          },
+          {
+            "text": "Conduct computing research and present findings"
+          }
+        ],
+        "curriculum": [
+          {
+            "title": "First Year",
+            "subjects": [
+              {
+                "text": "Introduction to Computing"
+              },
+              {
+                "text": "Computer Programming 1 & 2"
+              },
+              {
+                "text": "Discrete Structures"
+              },
+              {
+                "text": "Purposive Communication"
+              },
+              {
+                "text": "Mathematics in the Modern World"
+              }
+            ]
+          },
+          {
+            "title": "Second Year",
+            "subjects": [
+              {
+                "text": "Data Structures & Algorithms"
+              },
+              {
+                "text": "Object-Oriented Programming"
+              },
+              {
+                "text": "Computer Organization"
+              },
+              {
+                "text": "Linear Algebra"
+              },
+              {
+                "text": "Information Management"
+              }
+            ]
+          },
+          {
+            "title": "Third Year",
+            "subjects": [
+              {
+                "text": "Software Engineering"
+              },
+              {
+                "text": "Operating Systems"
+              },
+              {
+                "text": "Automata Theory"
+              },
+              {
+                "text": "Artificial Intelligence"
+              },
+              {
+                "text": "Networks & Communications"
+              }
+            ]
+          },
+          {
+            "title": "Fourth Year",
+            "subjects": [
+              {
+                "text": "Thesis 1 & 2"
+              },
+              {
+                "text": "Machine Learning"
+              },
+              {
+                "text": "Information Assurance & Security"
+              },
+              {
+                "text": "Internship (400 hours)"
+              }
+            ]
+          }
+        ],
+        "careers": [
+          {
+            "text": "Software Engineer"
+          },
+          {
+            "text": "Data Scientist"
+          },
+          {
+            "text": "AI / ML Engineer"
+          },
+          {
+            "text": "Systems Analyst"
+          },
+          {
+            "text": "Researcher"
+          },
+          {
+            "text": "Game Developer"
+          }
+        ],
+        "requirements": [
+          {
+            "text": "Senior High School report card (Form 138)"
+          },
+          {
+            "text": "Certificate of Good Moral Character"
+          },
+          {
+            "text": "PSA Birth Certificate"
+          },
+          {
+            "text": "Two (2) 2x2 ID photos"
+          },
+          {
+            "text": "Passing score on the JPC College Entrance Test"
+          }
+        ]
+      }
+    },
+    {
+      "key": "college/college-of-computer-science/bsit",
+      "unit": "college/college-of-computer-science",
+      "data": {
+        "name": "Bachelor of Science in Information Technology",
+        "slug": "bsit",
+        "code": "BSIT",
+        "degree_type": "Bachelor",
+        "duration": "4 years",
+        "order": 2,
+        "summary": "Networking, web and mobile development, and systems administration.",
+        "overview": [
+          {
+            "type": "paragraph",
+            "children": [
+              {
+                "type": "text",
+                "text": "BS Information Technology prepares students to build, deploy and support the technology that organizations run on, from networks and servers to web and mobile applications."
+              }
+            ]
+          }
+        ],
+        "learning_outcomes": [
+          {
+            "text": "Develop web and mobile applications"
+          },
+          {
+            "text": "Set up and secure computer networks"
+          },
+          {
+            "text": "Administer servers and cloud platforms"
+          },
+          {
+            "text": "Support users and manage IT projects"
+          }
+        ],
+        "curriculum": [
+          {
+            "title": "First Year",
+            "subjects": [
+              {
+                "text": "Introduction to Computing"
+              },
+              {
+                "text": "Computer Programming 1 & 2"
+              },
+              {
+                "text": "Discrete Mathematics"
+              },
+              {
+                "text": "Purposive Communication"
+              }
+            ]
+          },
+          {
+            "title": "Second Year",
+            "subjects": [
+              {
+                "text": "Data Structures"
+              },
+              {
+                "text": "Web Development"
+              },
+              {
+                "text": "Networking 1"
+              },
+              {
+                "text": "Information Management"
+              }
+            ]
+          },
+          {
+            "title": "Third Year",
+            "subjects": [
+              {
+                "text": "Mobile Development"
+              },
+              {
+                "text": "Networking 2"
+              },
+              {
+                "text": "Systems Integration"
+              },
+              {
+                "text": "Human-Computer Interaction"
+              }
+            ]
+          },
+          {
+            "title": "Fourth Year",
+            "subjects": [
+              {
+                "text": "Capstone Project 1 & 2"
+              },
+              {
+                "text": "Systems Administration"
+              },
+              {
+                "text": "Cloud Computing"
+              },
+              {
+                "text": "Internship (486 hours)"
+              }
+            ]
+          }
+        ],
+        "careers": [
+          {
+            "text": "Web Developer"
+          },
+          {
+            "text": "Network Administrator"
+          },
+          {
+            "text": "IT Support Specialist"
+          },
+          {
+            "text": "Cloud Engineer"
+          },
+          {
+            "text": "Mobile App Developer"
+          }
+        ],
+        "requirements": [
+          {
+            "text": "Senior High School report card (Form 138)"
+          },
+          {
+            "text": "Certificate of Good Moral Character"
+          },
+          {
+            "text": "PSA Birth Certificate"
+          },
+          {
+            "text": "Two (2) 2x2 ID photos"
+          },
+          {
+            "text": "Passing score on the JPC College Entrance Test"
+          }
+        ]
+      }
+    },
+    {
+      "key": "college/college-of-computer-science/bsis",
+      "unit": "college/college-of-computer-science",
+      "data": {
+        "name": "Bachelor of Science in Information Systems",
+        "slug": "bsis",
+        "code": "BSIS",
+        "degree_type": "Bachelor",
+        "duration": "4 years",
+        "order": 3,
+        "summary": "Business processes, databases and enterprise systems.",
+        "overview": [
+          {
+            "type": "paragraph",
+            "children": [
+              {
+                "type": "text",
+                "text": "BS Information Systems bridges business and technology, training students to analyze business processes and design the information systems that support them."
+              }
+            ]
+          }
+        ],
+        "learning_outcomes": [],
+        "curriculum": [],
+        "careers": [
+          {
+            "text": "Business Analyst"
+          },
+          {
+            "text": "Database Administrator"
+          },
+          {
+            "text": "ERP Consultant"
+          },
+          {
+            "text": "IT Project Manager"
+          }
+        ],
+        "requirements": [
+          {
+            "text": "Senior High School report card (Form 138)"
+          },
+          {
+            "text": "Certificate of Good Moral Character"
+          },
+          {
+            "text": "PSA Birth Certificate"
+          },
+          {
+            "text": "Two (2) 2x2 ID photos"
+          },
+          {
+            "text": "Passing score on the JPC College Entrance Test"
+          }
+        ]
+      }
+    },
+    {
+      "key": "college/college-of-business-and-accountancy/bsa",
+      "unit": "college/college-of-business-and-accountancy",
+      "data": {
+        "name": "Bachelor of Science in Accountancy",
+        "slug": "bsa",
+        "code": "BSA",
+        "degree_type": "Bachelor",
+        "duration": "4 years",
+        "order": 4,
+        "summary": "Prepares students for the CPA licensure examination.",
+        "overview": [
+          {
+            "type": "paragraph",
+            "children": [
+              {
+                "type": "text",
+                "text": "BS Accountancy gives students a thorough grounding in financial accounting, auditing, taxation and business law."
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "children": [
+              {
+                "type": "text",
+                "text": "The program includes an integrated CPA board review in the final year."
+              }
+            ]
+          }
+        ],
+        "learning_outcomes": [
+          {
+            "text": "Prepare and analyze financial statements"
+          },
+          {
+            "text": "Perform audits following Philippine standards"
+          },
+          {
+            "text": "Apply tax laws and regulations"
+          },
+          {
+            "text": "Make ethical, data-driven business decisions"
+          }
+        ],
+        "curriculum": [
+          {
+            "title": "First Year",
+            "subjects": [
+              {
+                "text": "Financial Accounting & Reporting"
+              },
+              {
+                "text": "Microeconomics"
+              },
+              {
+                "text": "Business Mathematics"
+              },
+              {
+                "text": "Purposive Communication"
+              }
+            ]
+          },
+          {
+            "title": "Second Year",
+            "subjects": [
+              {
+                "text": "Intermediate Accounting 1 & 2"
+              },
+              {
+                "text": "Cost Accounting"
+              },
+              {
+                "text": "Business Law"
+              },
+              {
+                "text": "Management Science"
+              }
+            ]
+          },
+          {
+            "title": "Third Year",
+            "subjects": [
+              {
+                "text": "Advanced Financial Accounting"
+              },
+              {
+                "text": "Auditing Theory"
+              },
+              {
+                "text": "Income Taxation"
+              },
+              {
+                "text": "Accounting Information Systems"
+              }
+            ]
+          },
+          {
+            "title": "Fourth Year",
+            "subjects": [
+              {
+                "text": "Auditing Problems"
+              },
+              {
+                "text": "Business Taxation"
+              },
+              {
+                "text": "Integrated CPA Review"
+              },
+              {
+                "text": "Accounting Internship"
+              }
+            ]
+          }
+        ],
+        "careers": [
+          {
+            "text": "Certified Public Accountant"
+          },
+          {
+            "text": "Auditor"
+          },
+          {
+            "text": "Tax Consultant"
+          },
+          {
+            "text": "Financial Analyst"
+          },
+          {
+            "text": "Controller"
+          }
+        ],
+        "requirements": [
+          {
+            "text": "Senior High School report card (Form 138)"
+          },
+          {
+            "text": "Certificate of Good Moral Character"
+          },
+          {
+            "text": "PSA Birth Certificate"
+          },
+          {
+            "text": "Two (2) 2x2 ID photos"
+          },
+          {
+            "text": "Passing score on the JPC College Entrance Test"
+          }
+        ]
+      }
+    },
+    {
+      "key": "college/college-of-business-and-accountancy/bsba-mm",
+      "unit": "college/college-of-business-and-accountancy",
+      "data": {
+        "name": "BS Business Administration – Marketing",
+        "slug": "bsba-mm",
+        "code": "BSBA-MM",
+        "degree_type": "Bachelor",
+        "duration": "4 years",
+        "order": 5,
+        "summary": "Marketing strategy, consumer behavior and digital marketing.",
+        "overview": [
+          {
+            "type": "paragraph",
+            "children": [
+              {
+                "type": "text",
+                "text": "BS Business Administration major in Marketing Management develops strategic marketers who understand consumers, brands and digital channels."
+              }
+            ]
+          }
+        ],
+        "learning_outcomes": [],
+        "curriculum": [],
+        "careers": [
+          {
+            "text": "Marketing Officer"
+          },
+          {
+            "text": "Brand Manager"
+          },
+          {
+            "text": "Digital Marketing Specialist"
+          },
+          {
+            "text": "Sales Manager"
+          }
+        ],
+        "requirements": [
+          {
+            "text": "Senior High School report card (Form 138)"
+          },
+          {
+            "text": "Certificate of Good Moral Character"
+          },
+          {
+            "text": "PSA Birth Certificate"
+          },
+          {
+            "text": "Two (2) 2x2 ID photos"
+          },
+          {
+            "text": "Passing score on the JPC College Entrance Test"
+          }
+        ]
+      }
+    },
+    {
+      "key": "college/college-of-business-and-accountancy/bsba-fm",
+      "unit": "college/college-of-business-and-accountancy",
+      "data": {
+        "name": "BS Business Administration – Financial Mgmt.",
+        "slug": "bsba-fm",
+        "code": "BSBA-FM",
+        "degree_type": "Bachelor",
+        "duration": "4 years",
+        "order": 6,
+        "summary": "Corporate finance, investments and banking.",
+        "overview": [
+          {
+            "type": "paragraph",
+            "children": [
+              {
+                "type": "text",
+                "text": "BS Business Administration major in Financial Management trains students to plan, manage and analyze the finances of organizations."
+              }
+            ]
+          }
+        ],
+        "learning_outcomes": [],
+        "curriculum": [],
+        "careers": [
+          {
+            "text": "Financial Analyst"
+          },
+          {
+            "text": "Bank Officer"
+          },
+          {
+            "text": "Treasury Analyst"
+          },
+          {
+            "text": "Investment Associate"
+          }
+        ],
+        "requirements": [
+          {
+            "text": "Senior High School report card (Form 138)"
+          },
+          {
+            "text": "Certificate of Good Moral Character"
+          },
+          {
+            "text": "PSA Birth Certificate"
+          },
+          {
+            "text": "Two (2) 2x2 ID photos"
+          },
+          {
+            "text": "Passing score on the JPC College Entrance Test"
+          }
+        ]
+      }
+    },
+    {
+      "key": "college/college-of-arts-and-sciences/abcomm",
+      "unit": "college/college-of-arts-and-sciences",
+      "data": {
+        "name": "Bachelor of Arts in Communication",
+        "slug": "abcomm",
+        "code": "ABComm",
+        "degree_type": "Bachelor",
+        "duration": "4 years",
+        "order": 7,
+        "summary": "Journalism, broadcasting and media production.",
+        "overview": [
+          {
+            "type": "paragraph",
+            "children": [
+              {
+                "type": "text",
+                "text": "AB Communication trains storytellers and media professionals in writing, broadcasting and multimedia production for print, broadcast and online platforms."
+              }
+            ]
+          }
+        ],
+        "learning_outcomes": [],
+        "curriculum": [],
+        "careers": [
+          {
+            "text": "Journalist"
+          },
+          {
+            "text": "Broadcaster"
+          },
+          {
+            "text": "Public Relations Officer"
+          },
+          {
+            "text": "Content Producer"
+          }
+        ],
+        "requirements": [
+          {
+            "text": "Senior High School report card (Form 138)"
+          },
+          {
+            "text": "Certificate of Good Moral Character"
+          },
+          {
+            "text": "PSA Birth Certificate"
+          },
+          {
+            "text": "Two (2) 2x2 ID photos"
+          },
+          {
+            "text": "Passing score on the JPC College Entrance Test"
+          }
+        ]
+      }
+    },
+    {
+      "key": "college/college-of-arts-and-sciences/bspsych",
+      "unit": "college/college-of-arts-and-sciences",
+      "data": {
+        "name": "Bachelor of Science in Psychology",
+        "slug": "bspsych",
+        "code": "BSPsych",
+        "degree_type": "Bachelor",
+        "duration": "4 years",
+        "order": 8,
+        "summary": "Human behavior, assessment and counseling foundations.",
+        "overview": [
+          {
+            "type": "paragraph",
+            "children": [
+              {
+                "type": "text",
+                "text": "BS Psychology explores human behavior and mental processes, preparing students for careers in human resources, counseling and further study in psychology or medicine."
+              }
+            ]
+          }
+        ],
+        "learning_outcomes": [],
+        "curriculum": [],
+        "careers": [
+          {
+            "text": "HR Specialist"
+          },
+          {
+            "text": "Psychometrician"
+          },
+          {
+            "text": "Guidance Associate"
+          },
+          {
+            "text": "Research Assistant"
+          }
+        ],
+        "requirements": [
+          {
+            "text": "Senior High School report card (Form 138)"
+          },
+          {
+            "text": "Certificate of Good Moral Character"
+          },
+          {
+            "text": "PSA Birth Certificate"
+          },
+          {
+            "text": "Two (2) 2x2 ID photos"
+          },
+          {
+            "text": "Passing score on the JPC College Entrance Test"
+          }
+        ]
+      }
+    },
+    {
+      "key": "college/college-of-education/beed",
+      "unit": "college/college-of-education",
+      "data": {
+        "name": "Bachelor of Elementary Education",
+        "slug": "beed",
+        "code": "BEEd",
+        "degree_type": "Bachelor",
+        "duration": "4 years",
+        "order": 9,
+        "summary": "Teaching across elementary learning areas.",
+        "overview": [
+          {
+            "type": "paragraph",
+            "children": [
+              {
+                "type": "text",
+                "text": "The Bachelor of Elementary Education prepares teachers for all learning areas in Grades 1 to 6, with extensive classroom observation and practice teaching."
+              }
+            ]
+          }
+        ],
+        "learning_outcomes": [],
+        "curriculum": [],
+        "careers": [
+          {
+            "text": "Elementary School Teacher"
+          },
+          {
+            "text": "Reading Specialist"
+          },
+          {
+            "text": "Curriculum Writer"
+          }
+        ],
+        "requirements": [
+          {
+            "text": "Senior High School report card (Form 138)"
+          },
+          {
+            "text": "Certificate of Good Moral Character"
+          },
+          {
+            "text": "PSA Birth Certificate"
+          },
+          {
+            "text": "Two (2) 2x2 ID photos"
+          },
+          {
+            "text": "Passing score on the JPC College Entrance Test"
+          }
+        ]
+      }
+    },
+    {
+      "key": "college/college-of-education/bsed-eng",
+      "unit": "college/college-of-education",
+      "data": {
+        "name": "Bachelor of Secondary Education – English",
+        "slug": "bsed-eng",
+        "code": "BSEd-Eng",
+        "degree_type": "Bachelor",
+        "duration": "4 years",
+        "order": 10,
+        "summary": "Language and literature teaching for high school.",
+        "overview": [
+          {
+            "type": "paragraph",
+            "children": [
+              {
+                "type": "text",
+                "text": "BSEd major in English prepares future high school teachers of language and literature, with strong grounding in linguistics and teaching methods."
+              }
+            ]
+          }
+        ],
+        "learning_outcomes": [],
+        "curriculum": [],
+        "careers": [
+          {
+            "text": "High School English Teacher"
+          },
+          {
+            "text": "Language Trainer"
+          },
+          {
+            "text": "Editor"
+          }
+        ],
+        "requirements": [
+          {
+            "text": "Senior High School report card (Form 138)"
+          },
+          {
+            "text": "Certificate of Good Moral Character"
+          },
+          {
+            "text": "PSA Birth Certificate"
+          },
+          {
+            "text": "Two (2) 2x2 ID photos"
+          },
+          {
+            "text": "Passing score on the JPC College Entrance Test"
+          }
+        ]
+      }
+    },
+    {
+      "key": "college/college-of-education/bsed-math",
+      "unit": "college/college-of-education",
+      "data": {
+        "name": "Bachelor of Secondary Education – Math",
+        "slug": "bsed-math",
+        "code": "BSEd-Math",
+        "degree_type": "Bachelor",
+        "duration": "4 years",
+        "order": 11,
+        "summary": "Mathematics teaching for high school.",
+        "overview": [
+          {
+            "type": "paragraph",
+            "children": [
+              {
+                "type": "text",
+                "text": "BSEd major in Mathematics prepares future high school math teachers who make mathematics clear, practical and engaging."
+              }
+            ]
+          }
+        ],
+        "learning_outcomes": [],
+        "curriculum": [],
+        "careers": [
+          {
+            "text": "High School Math Teacher"
+          },
+          {
+            "text": "Math Tutor"
+          },
+          {
+            "text": "Assessment Specialist"
+          }
+        ],
+        "requirements": [
+          {
+            "text": "Senior High School report card (Form 138)"
+          },
+          {
+            "text": "Certificate of Good Moral Character"
+          },
+          {
+            "text": "PSA Birth Certificate"
+          },
+          {
+            "text": "Two (2) 2x2 ID photos"
+          },
+          {
+            "text": "Passing score on the JPC College Entrance Test"
+          }
+        ]
+      }
+    },
+    {
+      "key": "college/college-of-engineering/bsce",
+      "unit": "college/college-of-engineering",
+      "data": {
+        "name": "BS Civil Engineering",
+        "slug": "bsce",
+        "code": "BSCE",
+        "degree_type": "Bachelor",
+        "duration": "5 years",
+        "order": 12,
+        "summary": "Structures, transportation and water resources.",
+        "overview": [
+          {
+            "type": "paragraph",
+            "children": [
+              {
+                "type": "text",
+                "text": "BS Civil Engineering applies science and mathematics to plan, design and build the structures and infrastructure communities depend on, from buildings and roads to water systems."
+              }
+            ]
+          }
+        ],
+        "learning_outcomes": [],
+        "curriculum": [],
+        "careers": [
+          {
+            "text": "Civil Engineer"
+          },
+          {
+            "text": "Structural Engineer"
+          },
+          {
+            "text": "Project Engineer"
+          },
+          {
+            "text": "Construction Manager"
+          }
+        ],
+        "requirements": [
+          {
+            "text": "Senior High School report card (Form 138)"
+          },
+          {
+            "text": "Certificate of Good Moral Character"
+          },
+          {
+            "text": "PSA Birth Certificate"
+          },
+          {
+            "text": "Two (2) 2x2 ID photos"
+          },
+          {
+            "text": "Passing score on the JPC College Entrance Test"
+          }
+        ]
+      }
+    },
+    {
+      "key": "college/college-of-engineering/bsee",
+      "unit": "college/college-of-engineering",
+      "data": {
+        "name": "BS Electrical Engineering",
+        "slug": "bsee",
+        "code": "BSEE",
+        "degree_type": "Bachelor",
+        "duration": "5 years",
+        "order": 13,
+        "summary": "Power systems, electronics and controls.",
+        "overview": [
+          {
+            "type": "paragraph",
+            "children": [
+              {
+                "type": "text",
+                "text": "BS Electrical Engineering covers the generation, transmission and use of electrical power, along with electronics and control systems."
+              }
+            ]
+          }
+        ],
+        "learning_outcomes": [],
+        "curriculum": [],
+        "careers": [
+          {
+            "text": "Electrical Engineer"
+          },
+          {
+            "text": "Power Plant Engineer"
+          },
+          {
+            "text": "Design Engineer"
+          },
+          {
+            "text": "Maintenance Engineer"
+          }
+        ],
+        "requirements": [
+          {
+            "text": "Senior High School report card (Form 138)"
+          },
+          {
+            "text": "Certificate of Good Moral Character"
+          },
+          {
+            "text": "PSA Birth Certificate"
+          },
+          {
+            "text": "Two (2) 2x2 ID photos"
+          },
+          {
+            "text": "Passing score on the JPC College Entrance Test"
+          }
+        ]
+      }
+    },
+    {
+      "key": "tesda/computer-systems-servicing/computer-systems-servicing-nc-ii",
+      "unit": "tesda/computer-systems-servicing",
+      "data": {
+        "name": "Computer Systems Servicing NC II",
+        "slug": "computer-systems-servicing-nc-ii",
+        "code": null,
+        "degree_type": "NC II",
+        "duration": "280 hours",
+        "order": 14,
+        "summary": "Full qualification leading to the national assessment.",
+        "overview": [
+          {
+            "type": "paragraph",
+            "children": [
+              {
+                "type": "text",
+                "text": "This competency-based course trains learners to install, configure, maintain and repair computer systems and networks, and prepares them for the TESDA National Assessment."
+              }
+            ]
+          }
+        ],
+        "learning_outcomes": [
+          {
+            "text": "Install and configure computer systems"
+          },
+          {
+            "text": "Set up computer networks"
+          },
+          {
+            "text": "Set up computer servers"
+          },
+          {
+            "text": "Maintain and repair computer systems and networks"
+          }
+        ],
+        "curriculum": [
+          {
+            "title": "Basic Competencies",
+            "subjects": [
+              {
+                "text": "Participate in workplace communication"
+              },
+              {
+                "text": "Work in a team environment"
+              },
+              {
+                "text": "Practice occupational health and safety"
+              }
+            ]
+          },
+          {
+            "title": "Core Competencies",
+            "subjects": [
+              {
+                "text": "Install and configure computer systems"
+              },
+              {
+                "text": "Set up computer networks"
+              },
+              {
+                "text": "Set up computer servers"
+              },
+              {
+                "text": "Maintain and repair computer systems and networks"
+              }
+            ]
+          }
+        ],
+        "careers": [
+          {
+            "text": "Computer Technician"
+          },
+          {
+            "text": "Network Support Technician"
+          },
+          {
+            "text": "IT Help Desk Staff"
+          }
+        ],
+        "requirements": [
+          {
+            "text": "At least 18 years old, or a Senior High School TVL student"
+          },
+          {
+            "text": "PSA Birth Certificate"
+          },
+          {
+            "text": "High school diploma or certificate of completion"
+          },
+          {
+            "text": "Three (3) passport-size photos"
+          }
+        ]
+      }
+    },
+    {
+      "key": "tesda/cookery/cookery-nc-ii",
+      "unit": "tesda/cookery",
+      "data": {
+        "name": "Cookery NC II",
+        "slug": "cookery-nc-ii",
+        "code": null,
+        "degree_type": "NC II",
+        "duration": "316 hours",
+        "order": 15,
+        "summary": "Kitchen operations and food preparation.",
+        "overview": [
+          {
+            "type": "paragraph",
+            "children": [
+              {
+                "type": "text",
+                "text": "This course trains learners to prepare hot and cold meals in a commercial kitchen while following food safety and sanitation standards, leading to the TESDA National Assessment."
+              }
+            ]
+          }
+        ],
+        "learning_outcomes": [],
+        "curriculum": [],
+        "careers": [
+          {
+            "text": "Cook"
+          },
+          {
+            "text": "Line Cook"
+          },
+          {
+            "text": "Kitchen Staff"
+          },
+          {
+            "text": "Food Entrepreneur"
+          }
+        ],
+        "requirements": [
+          {
+            "text": "At least 18 years old, or a Senior High School TVL student"
+          },
+          {
+            "text": "PSA Birth Certificate"
+          },
+          {
+            "text": "High school diploma or certificate of completion"
+          },
+          {
+            "text": "Three (3) passport-size photos"
+          }
+        ]
+      }
+    },
+    {
+      "key": "tesda/bread-and-pastry-production/bread-and-pastry-production-nc-ii",
+      "unit": "tesda/bread-and-pastry-production",
+      "data": {
+        "name": "Bread & Pastry Production NC II",
+        "slug": "bread-and-pastry-production-nc-ii",
+        "code": null,
+        "degree_type": "NC II",
+        "duration": "141 hours",
+        "order": 16,
+        "summary": "Baking and pastry fundamentals.",
+        "overview": [
+          {
+            "type": "paragraph",
+            "children": [
+              {
+                "type": "text",
+                "text": "This course covers the preparation and presentation of breads, cakes, pastries and desserts, leading to the TESDA National Assessment."
+              }
+            ]
+          }
+        ],
+        "learning_outcomes": [],
+        "curriculum": [],
+        "careers": [
+          {
+            "text": "Baker"
+          },
+          {
+            "text": "Pastry Cook"
+          },
+          {
+            "text": "Bakeshop Owner"
+          }
+        ],
+        "requirements": [
+          {
+            "text": "At least 18 years old, or a Senior High School TVL student"
+          },
+          {
+            "text": "PSA Birth Certificate"
+          },
+          {
+            "text": "High school diploma or certificate of completion"
+          },
+          {
+            "text": "Three (3) passport-size photos"
+          }
+        ]
+      }
+    },
+    {
+      "key": "tesda/electrical-installation-and-maintenance/electrical-installation-and-maintenance-nc-ii",
+      "unit": "tesda/electrical-installation-and-maintenance",
+      "data": {
+        "name": "Electrical Installation & Maintenance NC II",
+        "slug": "electrical-installation-and-maintenance-nc-ii",
+        "code": null,
+        "degree_type": "NC II",
+        "duration": "196 hours",
+        "order": 17,
+        "summary": "Wiring, safety and electrical systems.",
+        "overview": [
+          {
+            "type": "paragraph",
+            "children": [
+              {
+                "type": "text",
+                "text": "This course trains learners to install and maintain electrical wiring, lighting and devices in residential and commercial buildings, leading to the TESDA National Assessment."
+              }
+            ]
+          }
+        ],
+        "learning_outcomes": [],
+        "curriculum": [],
+        "careers": [
+          {
+            "text": "Electrician"
+          },
+          {
+            "text": "Building Maintenance Technician"
+          },
+          {
+            "text": "Electrical Contractor"
+          }
+        ],
+        "requirements": [
+          {
+            "text": "At least 18 years old, or a Senior High School TVL student"
+          },
+          {
+            "text": "PSA Birth Certificate"
+          },
+          {
+            "text": "High school diploma or certificate of completion"
+          },
+          {
+            "text": "Three (3) passport-size photos"
+          }
+        ]
+      }
+    }
+  ],
+  "faculty": [
+    {
+      "key": "Dr. Evelyn T. Marquez",
+      "units": [
+        "elementary/primary",
+        "elementary/intermediate"
+      ],
+      "data": {
+        "name": "Dr. Evelyn T. Marquez",
+        "position": "Elementary Principal",
+        "department": "Basic Education",
+        "group": "Leadership",
+        "order": 1
+      }
+    },
+    {
+      "key": "Ms. Jocelyn R. Abad",
+      "units": [
+        "elementary/primary"
+      ],
+      "data": {
+        "name": "Ms. Jocelyn R. Abad",
+        "position": "Primary Grades Coordinator",
+        "department": "Grades 1–3",
+        "group": "Leadership",
+        "order": 2
+      }
+    },
+    {
+      "key": "Ms. Lorna V. Santiago",
+      "units": [
+        "elementary/primary"
+      ],
+      "data": {
+        "name": "Ms. Lorna V. Santiago",
+        "position": "Grade 1 Adviser",
+        "department": "Grades 1–3",
+        "group": "Advisers",
+        "order": 3
+      }
+    },
+    {
+      "key": "Ms. Maricel D. Ignacio",
+      "units": [
+        "elementary/primary"
+      ],
+      "data": {
+        "name": "Ms. Maricel D. Ignacio",
+        "position": "Grade 2 Adviser",
+        "department": "Grades 1–3",
+        "group": "Advisers",
+        "order": 4
+      }
+    },
+    {
+      "key": "Mr. Nestor P. Alcantara",
+      "units": [
+        "elementary/primary"
+      ],
+      "data": {
+        "name": "Mr. Nestor P. Alcantara",
+        "position": "Grade 3 Adviser",
+        "department": "Grades 1–3",
+        "group": "Advisers",
+        "order": 5
+      }
+    },
+    {
+      "key": "Ms. Rhea C. Bernal",
+      "units": [
+        "elementary/primary"
+      ],
+      "data": {
+        "name": "Ms. Rhea C. Bernal",
+        "position": "Guidance Counselor",
+        "department": "Basic Education",
+        "group": "Staff",
+        "order": 6
+      }
+    },
+    {
+      "key": "Mr. Ariel G. Concepcion",
+      "units": [
+        "elementary/intermediate"
+      ],
+      "data": {
+        "name": "Mr. Ariel G. Concepcion",
+        "position": "Intermediate Grades Coordinator",
+        "department": "Grades 4–6",
+        "group": "Leadership",
+        "order": 7
+      }
+    },
+    {
+      "key": "Ms. Shiela M. Robles",
+      "units": [
+        "elementary/intermediate"
+      ],
+      "data": {
+        "name": "Ms. Shiela M. Robles",
+        "position": "Grade 4 Adviser",
+        "department": "Grades 4–6",
+        "group": "Advisers",
+        "order": 8
+      }
+    },
+    {
+      "key": "Mr. Dennis F. Lacson",
+      "units": [
+        "elementary/intermediate"
+      ],
+      "data": {
+        "name": "Mr. Dennis F. Lacson",
+        "position": "Grade 5 Adviser",
+        "department": "Grades 4–6",
+        "group": "Advisers",
+        "order": 9
+      }
+    },
+    {
+      "key": "Ms. Imelda A. Cabrera",
+      "units": [
+        "elementary/intermediate"
+      ],
+      "data": {
+        "name": "Ms. Imelda A. Cabrera",
+        "position": "Grade 6 Adviser",
+        "department": "Grades 4–6",
+        "group": "Advisers",
+        "order": 10
+      }
+    },
+    {
+      "key": "Ms. Janine B. Uy",
+      "units": [
+        "elementary/intermediate"
+      ],
+      "data": {
+        "name": "Ms. Janine B. Uy",
+        "position": "Science Teacher",
+        "department": "Grades 4–6",
+        "group": "Subject Teachers",
+        "order": 11
+      }
+    },
+    {
+      "key": "Mr. Carlo E. Pineda",
+      "units": [
+        "elementary/intermediate"
+      ],
+      "data": {
+        "name": "Mr. Carlo E. Pineda",
+        "position": "MAPEH Teacher",
+        "department": "Grades 4–6",
+        "group": "Subject Teachers",
+        "order": 12
+      }
+    },
+    {
+      "key": "Dr. Benjamin S. Arceo",
+      "units": [
+        "junior-high/regular-curriculum",
+        "junior-high/ste"
+      ],
+      "data": {
+        "name": "Dr. Benjamin S. Arceo",
+        "position": "High School Principal",
+        "department": "Junior High School",
+        "group": "Leadership",
+        "order": 13
+      }
+    },
+    {
+      "key": "Ms. Ruby L. Fajardo",
+      "units": [
+        "junior-high/regular-curriculum"
+      ],
+      "data": {
+        "name": "Ms. Ruby L. Fajardo",
+        "position": "Academic Coordinator",
+        "department": "Regular Curriculum",
+        "group": "Leadership",
+        "order": 14
+      }
+    },
+    {
+      "key": "Mr. Oliver T. Galang",
+      "units": [
+        "junior-high/regular-curriculum"
+      ],
+      "data": {
+        "name": "Mr. Oliver T. Galang",
+        "position": "English Teacher",
+        "department": "Regular Curriculum",
+        "group": "Faculty",
+        "order": 15
+      }
+    },
+    {
+      "key": "Ms. Analyn P. Rosales",
+      "units": [
+        "junior-high/regular-curriculum"
+      ],
+      "data": {
+        "name": "Ms. Analyn P. Rosales",
+        "position": "Mathematics Teacher",
+        "department": "Regular Curriculum",
+        "group": "Faculty",
+        "order": 16
+      }
+    },
+    {
+      "key": "Mr. Ramil D. Cordero",
+      "units": [
+        "junior-high/regular-curriculum"
+      ],
+      "data": {
+        "name": "Mr. Ramil D. Cordero",
+        "position": "Araling Panlipunan Teacher",
+        "department": "Regular Curriculum",
+        "group": "Faculty",
+        "order": 17
+      }
+    },
+    {
+      "key": "Ms. Mylene J. Estrada",
+      "units": [
+        "junior-high/regular-curriculum"
+      ],
+      "data": {
+        "name": "Ms. Mylene J. Estrada",
+        "position": "TLE Teacher",
+        "department": "Regular Curriculum",
+        "group": "Faculty",
+        "order": 18
+      }
+    },
+    {
+      "key": "Ms. Vanessa R. Tolentino",
+      "units": [
+        "junior-high/regular-curriculum"
+      ],
+      "data": {
+        "name": "Ms. Vanessa R. Tolentino",
+        "position": "Guidance Counselor",
+        "department": "Junior High School",
+        "group": "Staff",
+        "order": 19
+      }
+    },
+    {
+      "key": "Dr. Celeste M. Buenaventura",
+      "units": [
+        "junior-high/ste"
+      ],
+      "data": {
+        "name": "Dr. Celeste M. Buenaventura",
+        "position": "STE Program Coordinator",
+        "department": "Science, Technology & Engineering",
+        "group": "Leadership",
+        "order": 20
+      }
+    },
+    {
+      "key": "Mr. Gilbert A. Saldana",
+      "units": [
+        "junior-high/ste"
+      ],
+      "data": {
+        "name": "Mr. Gilbert A. Saldana",
+        "position": "Research Teacher",
+        "department": "Science, Technology & Engineering",
+        "group": "Faculty",
+        "order": 21
+      }
+    },
+    {
+      "key": "Ms. Kathleen F. Andres",
+      "units": [
+        "junior-high/ste"
+      ],
+      "data": {
+        "name": "Ms. Kathleen F. Andres",
+        "position": "Physics Teacher",
+        "department": "Science, Technology & Engineering",
+        "group": "Faculty",
+        "order": 22
+      }
+    },
+    {
+      "key": "Mr. Jose Mari L. Cuevas",
+      "units": [
+        "junior-high/ste"
+      ],
+      "data": {
+        "name": "Mr. Jose Mari L. Cuevas",
+        "position": "Robotics Coach",
+        "department": "Science, Technology & Engineering",
+        "group": "Faculty",
+        "order": 23
+      }
+    },
+    {
+      "key": "Dr. Rolando P. Esguerra",
+      "units": [
+        "senior-high/stem",
+        "senior-high/abm",
+        "senior-high/humss",
+        "senior-high/gas",
+        "senior-high/tvl"
+      ],
+      "data": {
+        "name": "Dr. Rolando P. Esguerra",
+        "position": "Senior High School Principal",
+        "department": "Senior High School",
+        "group": "Leadership",
+        "order": 24
+      }
+    },
+    {
+      "key": "Engr. Michelle A. Ventura",
+      "units": [
+        "senior-high/stem"
+      ],
+      "data": {
+        "name": "Engr. Michelle A. Ventura",
+        "position": "STEM Strand Coordinator",
+        "department": "STEM",
+        "group": "Leadership",
+        "order": 25
+      }
+    },
+    {
+      "key": "Mr. Bryan C. Yap",
+      "units": [
+        "senior-high/stem"
+      ],
+      "data": {
+        "name": "Mr. Bryan C. Yap",
+        "position": "Calculus Teacher",
+        "department": "STEM",
+        "group": "Faculty",
+        "order": 26
+      }
+    },
+    {
+      "key": "Ms. Faith D. Mercado",
+      "units": [
+        "senior-high/stem"
+      ],
+      "data": {
+        "name": "Ms. Faith D. Mercado",
+        "position": "Chemistry Teacher",
+        "department": "STEM",
+        "group": "Faculty",
+        "order": 27
+      }
+    },
+    {
+      "key": "Dr. Noel R. Pacheco",
+      "units": [
+        "senior-high/stem"
+      ],
+      "data": {
+        "name": "Dr. Noel R. Pacheco",
+        "position": "Biology Teacher",
+        "department": "STEM",
+        "group": "Faculty",
+        "order": 28
+      }
+    },
+    {
+      "key": "Ms. Clarisse V. Ilagan",
+      "units": [
+        "senior-high/stem"
+      ],
+      "data": {
+        "name": "Ms. Clarisse V. Ilagan",
+        "position": "Research Adviser",
+        "department": "STEM",
+        "group": "Faculty",
+        "order": 29
+      }
+    },
+    {
+      "key": "Ms. Gemma T. Lorenzo, CPA",
+      "units": [
+        "senior-high/abm"
+      ],
+      "data": {
+        "name": "Ms. Gemma T. Lorenzo, CPA",
+        "position": "ABM Strand Coordinator",
+        "department": "ABM",
+        "group": "Leadership",
+        "order": 30
+      }
+    },
+    {
+      "key": "Mr. Harold B. Sison",
+      "units": [
+        "senior-high/abm"
+      ],
+      "data": {
+        "name": "Mr. Harold B. Sison",
+        "position": "Accounting Teacher",
+        "department": "ABM",
+        "group": "Faculty",
+        "order": 31
+      }
+    },
+    {
+      "key": "Ms. Pauline G. Del Rosario",
+      "units": [
+        "senior-high/abm"
+      ],
+      "data": {
+        "name": "Ms. Pauline G. Del Rosario",
+        "position": "Business Math Teacher",
+        "department": "ABM",
+        "group": "Faculty",
+        "order": 32
+      }
+    },
+    {
+      "key": "Mr. Ian M. Valencia",
+      "units": [
+        "senior-high/abm"
+      ],
+      "data": {
+        "name": "Mr. Ian M. Valencia",
+        "position": "Entrepreneurship Teacher",
+        "department": "ABM",
+        "group": "Faculty",
+        "order": 33
+      }
+    },
+    {
+      "key": "Ms. Lovely J. Cabanero",
+      "units": [
+        "senior-high/humss"
+      ],
+      "data": {
+        "name": "Ms. Lovely J. Cabanero",
+        "position": "HUMSS Strand Coordinator",
+        "department": "HUMSS",
+        "group": "Leadership",
+        "order": 34
+      }
+    },
+    {
+      "key": "Mr. Francis E. Lagman",
+      "units": [
+        "senior-high/humss"
+      ],
+      "data": {
+        "name": "Mr. Francis E. Lagman",
+        "position": "Creative Writing Teacher",
+        "department": "HUMSS",
+        "group": "Faculty",
+        "order": 35
+      }
+    },
+    {
+      "key": "Ms. Donna R. Panganiban",
+      "units": [
+        "senior-high/humss"
+      ],
+      "data": {
+        "name": "Ms. Donna R. Panganiban",
+        "position": "Politics & Governance Teacher",
+        "department": "HUMSS",
+        "group": "Faculty",
+        "order": 36
+      }
+    },
+    {
+      "key": "Mr. Raffy S. Montero",
+      "units": [
+        "senior-high/humss"
+      ],
+      "data": {
+        "name": "Mr. Raffy S. Montero",
+        "position": "Social Sciences Teacher",
+        "department": "HUMSS",
+        "group": "Faculty",
+        "order": 37
+      }
+    },
+    {
+      "key": "Mr. Elmer V. Bustamante",
+      "units": [
+        "senior-high/gas"
+      ],
+      "data": {
+        "name": "Mr. Elmer V. Bustamante",
+        "position": "GAS Strand Coordinator",
+        "department": "GAS",
+        "group": "Leadership",
+        "order": 38
+      }
+    },
+    {
+      "key": "Ms. Joy A. Natividad",
+      "units": [
+        "senior-high/gas"
+      ],
+      "data": {
+        "name": "Ms. Joy A. Natividad",
+        "position": "Economics Teacher",
+        "department": "GAS",
+        "group": "Faculty",
+        "order": 39
+      }
+    },
+    {
+      "key": "Mr. Ryan P. Gatchalian",
+      "units": [
+        "senior-high/gas"
+      ],
+      "data": {
+        "name": "Mr. Ryan P. Gatchalian",
+        "position": "DRRR Teacher",
+        "department": "GAS",
+        "group": "Faculty",
+        "order": 40
+      }
+    },
+    {
+      "key": "Mr. Alvin C. Macaraeg",
+      "units": [
+        "senior-high/tvl"
+      ],
+      "data": {
+        "name": "Mr. Alvin C. Macaraeg",
+        "position": "TVL Track Coordinator",
+        "department": "TVL",
+        "group": "Leadership",
+        "order": 41
+      }
+    },
+    {
+      "key": "Mr. Dexter L. Samonte",
+      "units": [
+        "senior-high/tvl"
+      ],
+      "data": {
+        "name": "Mr. Dexter L. Samonte",
+        "position": "ICT Trainer",
+        "department": "TVL – ICT",
+        "group": "Faculty",
+        "order": 42
+      }
+    },
+    {
+      "key": "Ms. Cherry B. Lucero",
+      "units": [
+        "senior-high/tvl"
+      ],
+      "data": {
+        "name": "Ms. Cherry B. Lucero",
+        "position": "Cookery Trainer",
+        "department": "TVL – Home Economics",
+        "group": "Faculty",
+        "order": 43
+      }
+    },
+    {
+      "key": "Mr. Rodel F. Ancheta",
+      "units": [
+        "senior-high/tvl"
+      ],
+      "data": {
+        "name": "Mr. Rodel F. Ancheta",
+        "position": "Laboratory Custodian",
+        "department": "TVL",
+        "group": "Staff",
+        "order": 44
+      }
+    },
+    {
+      "key": "Dr. Ramon S. Villanueva",
+      "units": [
+        "college/college-of-computer-science"
+      ],
+      "data": {
+        "name": "Dr. Ramon S. Villanueva",
+        "position": "Dean",
+        "department": "College of Computer Science",
+        "group": "Leadership",
+        "order": 45
+      }
+    },
+    {
+      "key": "Prof. Liza M. Dela Cruz",
+      "units": [
+        "college/college-of-computer-science"
+      ],
+      "data": {
+        "name": "Prof. Liza M. Dela Cruz",
+        "position": "Program Chair",
+        "department": "Computer Science",
+        "group": "Leadership",
+        "order": 46
+      }
+    },
+    {
+      "key": "Prof. Mark Anthony R. Bautista",
+      "units": [
+        "college/college-of-computer-science"
+      ],
+      "data": {
+        "name": "Prof. Mark Anthony R. Bautista",
+        "position": "Program Chair",
+        "department": "Information Technology",
+        "group": "Leadership",
+        "order": 47
+      }
+    },
+    {
+      "key": "Engr. Joanna P. Reyes",
+      "units": [
+        "college/college-of-computer-science"
+      ],
+      "data": {
+        "name": "Engr. Joanna P. Reyes",
+        "position": "Assistant Professor",
+        "department": "Computer Science",
+        "group": "Faculty",
+        "order": 48
+      }
+    },
+    {
+      "key": "Mr. Kevin T. Santos",
+      "units": [
+        "college/college-of-computer-science"
+      ],
+      "data": {
+        "name": "Mr. Kevin T. Santos",
+        "position": "Instructor",
+        "department": "Information Technology",
+        "group": "Faculty",
+        "order": 49
+      }
+    },
+    {
+      "key": "Ms. Patricia A. Gomez",
+      "units": [
+        "college/college-of-computer-science"
+      ],
+      "data": {
+        "name": "Ms. Patricia A. Gomez",
+        "position": "Instructor",
+        "department": "Information Systems",
+        "group": "Faculty",
+        "order": 50
+      }
+    },
+    {
+      "key": "Dr. Arnel C. Mendoza",
+      "units": [
+        "college/college-of-computer-science"
+      ],
+      "data": {
+        "name": "Dr. Arnel C. Mendoza",
+        "position": "Associate Professor",
+        "department": "Information Technology",
+        "group": "Faculty",
+        "order": 51
+      }
+    },
+    {
+      "key": "Ms. Grace L. Torres",
+      "units": [
+        "college/college-of-computer-science"
+      ],
+      "data": {
+        "name": "Ms. Grace L. Torres",
+        "position": "College Secretary",
+        "department": "Office of the Dean",
+        "group": "Staff",
+        "order": 52
+      }
+    },
+    {
+      "key": "Mr. Jerome D. Aquino",
+      "units": [
+        "college/college-of-computer-science"
+      ],
+      "data": {
+        "name": "Mr. Jerome D. Aquino",
+        "position": "Laboratory Technician",
+        "department": "Computer Laboratories",
+        "group": "Staff",
+        "order": 53
+      }
+    },
+    {
+      "key": "Dr. Maria Elena V. Castillo, CPA",
+      "units": [
+        "college/college-of-business-and-accountancy"
+      ],
+      "data": {
+        "name": "Dr. Maria Elena V. Castillo, CPA",
+        "position": "Dean",
+        "department": "College of Business & Accountancy",
+        "group": "Leadership",
+        "order": 54
+      }
+    },
+    {
+      "key": "Prof. Roberto F. Lim, CPA",
+      "units": [
+        "college/college-of-business-and-accountancy"
+      ],
+      "data": {
+        "name": "Prof. Roberto F. Lim, CPA",
+        "position": "Program Chair",
+        "department": "Accountancy",
+        "group": "Leadership",
+        "order": 55
+      }
+    },
+    {
+      "key": "Prof. Angela N. Ramos",
+      "units": [
+        "college/college-of-business-and-accountancy"
+      ],
+      "data": {
+        "name": "Prof. Angela N. Ramos",
+        "position": "Program Chair",
+        "department": "Business Administration",
+        "group": "Leadership",
+        "order": 56
+      }
+    },
+    {
+      "key": "Ms. Christine J. Navarro, CPA",
+      "units": [
+        "college/college-of-business-and-accountancy"
+      ],
+      "data": {
+        "name": "Ms. Christine J. Navarro, CPA",
+        "position": "Assistant Professor",
+        "department": "Accountancy",
+        "group": "Faculty",
+        "order": 57
+      }
+    },
+    {
+      "key": "Mr. Paolo G. Fernandez",
+      "units": [
+        "college/college-of-business-and-accountancy"
+      ],
+      "data": {
+        "name": "Mr. Paolo G. Fernandez",
+        "position": "Instructor",
+        "department": "Business Administration",
+        "group": "Faculty",
+        "order": 58
+      }
+    },
+    {
+      "key": "Atty. Daniel R. Cruz",
+      "units": [
+        "college/college-of-business-and-accountancy"
+      ],
+      "data": {
+        "name": "Atty. Daniel R. Cruz",
+        "position": "Lecturer",
+        "department": "Business Law",
+        "group": "Faculty",
+        "order": 59
+      }
+    },
+    {
+      "key": "Ms. Rowena B. Pascual",
+      "units": [
+        "college/college-of-business-and-accountancy"
+      ],
+      "data": {
+        "name": "Ms. Rowena B. Pascual",
+        "position": "College Secretary",
+        "department": "Office of the Dean",
+        "group": "Staff",
+        "order": 60
+      }
+    },
+    {
+      "key": "Dr. Teresa P. Salvador",
+      "units": [
+        "college/college-of-arts-and-sciences"
+      ],
+      "data": {
+        "name": "Dr. Teresa P. Salvador",
+        "position": "Dean",
+        "department": "College of Arts & Sciences",
+        "group": "Leadership",
+        "order": 61
+      }
+    },
+    {
+      "key": "Dr. Miguel A. Ocampo",
+      "units": [
+        "college/college-of-arts-and-sciences"
+      ],
+      "data": {
+        "name": "Dr. Miguel A. Ocampo",
+        "position": "Program Chair",
+        "department": "Psychology",
+        "group": "Leadership",
+        "order": 62
+      }
+    },
+    {
+      "key": "Prof. Andrea C. Velasco",
+      "units": [
+        "college/college-of-arts-and-sciences"
+      ],
+      "data": {
+        "name": "Prof. Andrea C. Velasco",
+        "position": "Associate Professor",
+        "department": "Communication",
+        "group": "Faculty",
+        "order": 63
+      }
+    },
+    {
+      "key": "Mr. Joshua E. Tan",
+      "units": [
+        "college/college-of-arts-and-sciences"
+      ],
+      "data": {
+        "name": "Mr. Joshua E. Tan",
+        "position": "Instructor",
+        "department": "Psychology",
+        "group": "Faculty",
+        "order": 64
+      }
+    },
+    {
+      "key": "Dr. Rosario M. Dizon",
+      "units": [
+        "college/college-of-arts-and-sciences"
+      ],
+      "data": {
+        "name": "Dr. Rosario M. Dizon",
+        "position": "Professor",
+        "department": "General Education",
+        "group": "Faculty",
+        "order": 65
+      }
+    },
+    {
+      "key": "Ms. Hannah S. Morales",
+      "units": [
+        "college/college-of-arts-and-sciences"
+      ],
+      "data": {
+        "name": "Ms. Hannah S. Morales",
+        "position": "College Secretary",
+        "department": "Office of the Dean",
+        "group": "Staff",
+        "order": 66
+      }
+    },
+    {
+      "key": "Dr. Lourdes G. Aguilar",
+      "units": [
+        "college/college-of-education"
+      ],
+      "data": {
+        "name": "Dr. Lourdes G. Aguilar",
+        "position": "Dean",
+        "department": "College of Education",
+        "group": "Leadership",
+        "order": 67
+      }
+    },
+    {
+      "key": "Prof. Victor H. Manalo",
+      "units": [
+        "college/college-of-education"
+      ],
+      "data": {
+        "name": "Prof. Victor H. Manalo",
+        "position": "Program Chair",
+        "department": "Secondary Education",
+        "group": "Leadership",
+        "order": 68
+      }
+    },
+    {
+      "key": "Prof. Cecilia R. Garcia",
+      "units": [
+        "college/college-of-education"
+      ],
+      "data": {
+        "name": "Prof. Cecilia R. Garcia",
+        "position": "Program Chair",
+        "department": "Elementary Education",
+        "group": "Leadership",
+        "order": 69
+      }
+    },
+    {
+      "key": "Ms. Kristine O. Valdez",
+      "units": [
+        "college/college-of-education"
+      ],
+      "data": {
+        "name": "Ms. Kristine O. Valdez",
+        "position": "Assistant Professor",
+        "department": "English Education",
+        "group": "Faculty",
+        "order": 70
+      }
+    },
+    {
+      "key": "Mr. Ronaldo B. Javier",
+      "units": [
+        "college/college-of-education"
+      ],
+      "data": {
+        "name": "Mr. Ronaldo B. Javier",
+        "position": "Instructor",
+        "department": "Educational Technology",
+        "group": "Faculty",
+        "order": 71
+      }
+    },
+    {
+      "key": "Ms. Diana F. Soriano",
+      "units": [
+        "college/college-of-education"
+      ],
+      "data": {
+        "name": "Ms. Diana F. Soriano",
+        "position": "Practice Teaching Coordinator",
+        "department": "Office of the Dean",
+        "group": "Staff",
+        "order": 72
+      }
+    },
+    {
+      "key": "Engr. Dr. Fernando L. Rivera",
+      "units": [
+        "college/college-of-engineering"
+      ],
+      "data": {
+        "name": "Engr. Dr. Fernando L. Rivera",
+        "position": "Dean",
+        "department": "College of Engineering",
+        "group": "Leadership",
+        "order": 73
+      }
+    },
+    {
+      "key": "Engr. Marites C. Domingo",
+      "units": [
+        "college/college-of-engineering"
+      ],
+      "data": {
+        "name": "Engr. Marites C. Domingo",
+        "position": "Program Chair",
+        "department": "Civil Engineering",
+        "group": "Leadership",
+        "order": 74
+      }
+    },
+    {
+      "key": "Engr. Allan J. Medina",
+      "units": [
+        "college/college-of-engineering"
+      ],
+      "data": {
+        "name": "Engr. Allan J. Medina",
+        "position": "Program Chair",
+        "department": "Electrical Engineering",
+        "group": "Leadership",
+        "order": 75
+      }
+    },
+    {
+      "key": "Engr. Bianca R. Cortez",
+      "units": [
+        "college/college-of-engineering"
+      ],
+      "data": {
+        "name": "Engr. Bianca R. Cortez",
+        "position": "Assistant Professor",
+        "department": "Civil Engineering",
+        "group": "Faculty",
+        "order": 76
+      }
+    },
+    {
+      "key": "Engr. Samuel P. Robles",
+      "units": [
+        "college/college-of-engineering"
+      ],
+      "data": {
+        "name": "Engr. Samuel P. Robles",
+        "position": "Instructor",
+        "department": "Electrical Engineering",
+        "group": "Faculty",
+        "order": 77
+      }
+    },
+    {
+      "key": "Mr. Edwin T. Flores",
+      "units": [
+        "college/college-of-engineering"
+      ],
+      "data": {
+        "name": "Mr. Edwin T. Flores",
+        "position": "Laboratory Technician",
+        "department": "Materials Testing Laboratory",
+        "group": "Staff",
+        "order": 78
+      }
+    },
+    {
+      "key": "Mr. Leonardo A. Briones",
+      "units": [
+        "tesda/computer-systems-servicing",
+        "tesda/cookery",
+        "tesda/bread-and-pastry-production",
+        "tesda/electrical-installation-and-maintenance"
+      ],
+      "data": {
+        "name": "Mr. Leonardo A. Briones",
+        "position": "TESDA Programs Director",
+        "department": "Technical-Vocational Education",
+        "group": "Leadership",
+        "order": 79
+      }
+    },
+    {
+      "key": "Mr. Joel R. Dimaculangan",
+      "units": [
+        "tesda/computer-systems-servicing"
+      ],
+      "data": {
+        "name": "Mr. Joel R. Dimaculangan",
+        "position": "Lead Trainer",
+        "department": "Computer Systems Servicing",
+        "group": "Leadership",
+        "order": 80
+      }
+    },
+    {
+      "key": "Ms. Abigail S. Ferrer",
+      "units": [
+        "tesda/computer-systems-servicing"
+      ],
+      "data": {
+        "name": "Ms. Abigail S. Ferrer",
+        "position": "Trainer",
+        "department": "Computer Systems Servicing",
+        "group": "Trainers and Assessors",
+        "order": 81
+      }
+    },
+    {
+      "key": "Mr. Ronnie T. Velez",
+      "units": [
+        "tesda/computer-systems-servicing"
+      ],
+      "data": {
+        "name": "Mr. Ronnie T. Velez",
+        "position": "Accredited Assessor",
+        "department": "Computer Systems Servicing",
+        "group": "Trainers and Assessors",
+        "order": 82
+      }
+    },
+    {
+      "key": "Chef Marlon D. Agustin",
+      "units": [
+        "tesda/cookery"
+      ],
+      "data": {
+        "name": "Chef Marlon D. Agustin",
+        "position": "Lead Trainer",
+        "department": "Cookery",
+        "group": "Leadership",
+        "order": 83
+      }
+    },
+    {
+      "key": "Ms. Lea C. Manzano",
+      "units": [
+        "tesda/cookery"
+      ],
+      "data": {
+        "name": "Ms. Lea C. Manzano",
+        "position": "Trainer",
+        "department": "Cookery",
+        "group": "Trainers and Assessors",
+        "order": 84
+      }
+    },
+    {
+      "key": "Ms. Bernadette P. Ong",
+      "units": [
+        "tesda/cookery"
+      ],
+      "data": {
+        "name": "Ms. Bernadette P. Ong",
+        "position": "Accredited Assessor",
+        "department": "Cookery",
+        "group": "Trainers and Assessors",
+        "order": 85
+      }
+    },
+    {
+      "key": "Ms. Sarah J. Villareal",
+      "units": [
+        "tesda/bread-and-pastry-production"
+      ],
+      "data": {
+        "name": "Ms. Sarah J. Villareal",
+        "position": "Lead Trainer",
+        "department": "Bread & Pastry Production",
+        "group": "Leadership",
+        "order": 86
+      }
+    },
+    {
+      "key": "Ms. Gina R. Padilla",
+      "units": [
+        "tesda/bread-and-pastry-production"
+      ],
+      "data": {
+        "name": "Ms. Gina R. Padilla",
+        "position": "Trainer",
+        "department": "Bread & Pastry Production",
+        "group": "Trainers and Assessors",
+        "order": 87
+      }
+    },
+    {
+      "key": "Engr. Rogelio M. Tamayo",
+      "units": [
+        "tesda/electrical-installation-and-maintenance"
+      ],
+      "data": {
+        "name": "Engr. Rogelio M. Tamayo",
+        "position": "Lead Trainer",
+        "department": "Electrical Installation & Maintenance",
+        "group": "Leadership",
+        "order": 88
+      }
+    },
+    {
+      "key": "Mr. Eduardo C. Basa",
+      "units": [
+        "tesda/electrical-installation-and-maintenance"
+      ],
+      "data": {
+        "name": "Mr. Eduardo C. Basa",
+        "position": "Trainer",
+        "department": "Electrical Installation & Maintenance",
+        "group": "Trainers and Assessors",
+        "order": 89
+      }
+    },
+    {
+      "key": "Mr. Wilfredo S. Ramos",
+      "units": [
+        "tesda/electrical-installation-and-maintenance"
+      ],
+      "data": {
+        "name": "Mr. Wilfredo S. Ramos",
+        "position": "Accredited Assessor",
+        "department": "Electrical Installation & Maintenance",
+        "group": "Trainers and Assessors",
+        "order": 90
+      }
+    }
+  ]
+}

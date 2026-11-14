@@ -1,33 +1,23 @@
 <template>
     <UContainer class="flex flex-col py-5 md:py-10 min-h-dvh">
+        <!-- One column: breadcrumb, title and body share the same left edge -->
         <div class="w-full max-w-3xl mx-auto">
-            <BreadcrumbHeader
-                :items="paths"
-                title="News"
-            />
+            <article>
+                <!-- The breadcrumb already links to the category, so there is no separate badge -->
+                <PageHeader :items="paths" :title="news.title" :subtitle="news.subtitle ?? undefined">
+                    <p v-if="details" class="mt-3 text-small text-muted">{{ details }}</p>
+                </PageHeader>
 
-            <article class="mt-6">
-                <UBadge v-if="news.category" color="primary" variant="subtle">
-                    {{ news.category }}
-                </UBadge>
-
-                <h1 class="text-2xl md:text-3xl font-semibold mt-3">{{ news.title }}</h1>
-
-                <p v-if="details" class="mt-3 text-sm text-muted">{{ details }}</p>
-
-                <p v-if="news.subtitle" class="mt-4 text-lg text-muted">
-                    {{ news.subtitle }}
-                </p>
-
-                <BlocksRenderer :blocks="news.content" class="mt-6" />
+                <!-- Articles carry their poster as the first content block -->
+                <BlocksRenderer :blocks="news.content" class="max-w-prose text-p1" />
             </article>
 
-            <NewsShare :url="shareUrl" :title="news.title" class="mt-10 pt-6 border-t border-default" />
+            <NewsShare :url="shareUrl" :title="news.title" label="Share this news" class="mt-10 pt-6 border-t border-default" />
         </div>
 
         <section v-if="related?.length" class="mt-16 pt-10 border-t border-default">
             <div class="flex items-center justify-between gap-4">
-                <h2 class="text-xl md:text-2xl font-semibold">Read more</h2>
+                <h2 class="text-h5 font-semibold">Read more</h2>
                 <UButton to="/news" variant="link" trailing-icon="i-lucide-arrow-right" class="px-0">
                     View all news
                 </UButton>
@@ -42,22 +32,23 @@
 
 <script lang="ts" setup>
 import type { BreadcrumbItem } from '@nuxt/ui'
-import type { NewsItem, StrapiList } from '~/types/news'
+import type { NewsItem } from '~/types/news'
+import type { StrapiList } from '~/types/strapi'
 
 const RELATED_COUNT = 3
 
 const route = useRoute()
 const id = route.params.id as string
-const { findOne, fetchList } = useStrapiApi()
+const { findOneBySlug, fetchList } = useStrapiApi()
 const { mediaUrl } = useStrapiMedia()
 
-const { data: response, error } = await findOne<{ data: NewsItem }>(
+const { data: response, error } = await findOneBySlug<StrapiList<NewsItem>>(
     'news-and-updates',
     id,
     { populate: ['image'] }
 )
 
-if (error.value || !response.value?.data) {
+if (error.value || !response.value?.data?.length) {
     throw createError({
         statusCode: 404,
         statusMessage: 'Article not found',
@@ -65,7 +56,7 @@ if (error.value || !response.value?.data) {
     })
 }
 
-const news = computed(() => response.value!.data)
+const news = computed(() => response.value!.data[0])
 
 const imageUrl = computed(() => mediaUrl(news.value.image?.url))
 
@@ -103,10 +94,11 @@ const shareUrl = useRequestURL().href
 const { data: related } = await useAsyncData(`news-related-${id}`, async () => {
     const listParams = {
         sort: ['published_date:desc', 'createdAt:desc'],
-        fields: ['title', 'subtitle', 'category', 'published_date'],
+        fields: ['title', 'slug', 'subtitle', 'category', 'published_date'],
         populate: ['image'],
     }
 
+    const selfId = news.value.documentId
     const picked: NewsItem[] = []
 
     if (news.value.category) {
@@ -114,7 +106,7 @@ const { data: related } = await useAsyncData(`news-related-${id}`, async () => {
             ...listParams,
             filters: {
                 category: { $eq: news.value.category },
-                documentId: { $ne: id },
+                documentId: { $ne: selfId },
             },
             pagination: { start: 0, limit: RELATED_COUNT },
         })
@@ -125,7 +117,7 @@ const { data: related } = await useAsyncData(`news-related-${id}`, async () => {
         const latest = await fetchList<StrapiList<NewsItem>>('news-and-updates', {
             ...listParams,
             filters: {
-                documentId: { $notIn: [id, ...picked.map(n => n.documentId)] },
+                documentId: { $notIn: [selfId, ...picked.map(n => n.documentId)] },
             },
             pagination: { start: 0, limit: RELATED_COUNT - picked.length },
         })

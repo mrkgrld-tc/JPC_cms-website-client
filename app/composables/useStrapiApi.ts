@@ -17,6 +17,14 @@ export function useStrapiApi() {
         return await useFetch<T>(buildUrl(`${resource}/${id}`, params))
     }
 
+    async function findOneBySlug<T>(resource: string, slug: string, params?: Record<string, unknown>) {
+        return await useFetch<T>(buildUrl(resource, {
+            ...params,
+            filters: { ...(params?.filters as object ?? {}), slug: { $eq: slug } },
+            pagination: { limit: 1 },
+        }))
+    }
+
     async function findSingle<T>(resource: string, params?: Record<string, unknown>) {
         return await useFetch<T>(buildUrl(resource, params))
     }
@@ -25,5 +33,5 @@ export function useStrapiApi() {
         return await $fetch<T>(buildUrl(resource, params))
     }
 
-    return { find, findOne, findSingle, fetchList }
+    return { find, findOne, findOneBySlug, findSingle, fetchList }
 }

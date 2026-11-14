@@ -5,16 +5,31 @@
             title="Programs"
         />
 
-        <ProgramsSearch class="my-5" />
+        <!-- <ProgramsSearch class="my-5" /> -->
+        <div class="relative w-full h-150 shrink-0 overflow-hidden bg-gray-100 rounded-xl">
+            <!-- blurred backdrop: same image, tiny and stretched -->
+            <NuxtImg
+                :src="imageSrc"
+                width="60"
+                height="60"
+                fit="cover"
+                alt=""
+                aria-hidden="true"
+                loading="lazy"
+                class="absolute inset-0 w-full h-full object-cover scale-125 blur-2xl saturate-150"
+            />
 
-        <NuxtImg
-            :src="imageSrc"
-            width="1200"
-            height="600"
-            fit="cover"
-            class="w-full h-72 md:h-150 object-cover object-top mt-5 md:mt-10 rounded-xl"
-            :alt="program.name"
-        />
+            <!-- foreground: fully visible, never cropped -->
+            <NuxtImg
+                :src="imageSrc"
+                width="1200"
+                height="600"
+                fit="inside"
+                loading="lazy"
+                class="relative w-full h-full object-contain transition-transform group-hover:scale-105"
+                :alt="program.name"
+            />
+        </div>
 
         <h2 class="text-3xl uppercase mt-4">{{ program.name }}</h2>
 
@@ -32,10 +47,10 @@
         <BlocksRenderer :blocks="program.description" class="mt-4" />
 
         <UButton
-            to="/#programs"
+            to="/programs"
             variant="outline"
             color="neutral"
-            class="mt-8 self-start rounded-none border-2 border-black"
+            class="mt-8 self-start border-2 border-black"
         >
             Back to programs
         </UButton>
@@ -45,18 +60,19 @@
 <script lang="ts" setup>
 import type { BreadcrumbItem } from '@nuxt/ui'
 import type { Program } from '~/types/program'
+import type { StrapiList } from '~/types/strapi'
 
 const route = useRoute()
-const { findOne } = useStrapiApi()
+const { findOneBySlug } = useStrapiApi()
 const { mediaUrl } = useStrapiMedia()
 
-const { data: response, error } = await findOne<{ data: Program }>(
+const { data: response, error } = await findOneBySlug<StrapiList<Program>>(
     'programs',
     route.params.id as string,
     { populate: '*' }
 )
 
-if (error.value || !response.value?.data) {
+if (error.value || !response.value?.data?.length) {
     throw createError({
         statusCode: 404,
         statusMessage: 'Program not found',
@@ -64,7 +80,7 @@ if (error.value || !response.value?.data) {
     })
 }
 
-const program = computed(() => response.value!.data)
+const program = computed(() => response.value!.data[0])
 
 const imageSrc = computed(
     () => mediaUrl(program.value.cover_image?.url)
@@ -83,7 +99,7 @@ const details = computed(() =>
 
 const paths = computed<BreadcrumbItem[]>(() => [
     { label: 'Home', to: '/' },
-    { label: 'Programs', to: '/#programs' },
+    { label: 'Programs', to: '/programs' },
     { label: program.value.name },
 ])
 
