@@ -32,6 +32,7 @@ interface AboutpageData {
 const { findSingle } = useStrapiApi()
 
 const { data: aboutpageData } = await findSingle<{ data: AboutpageData }>(
+ 
     'about-page',
     {
         populate: {
@@ -43,8 +44,7 @@ const { data: aboutpageData } = await findSingle<{ data: AboutpageData }>(
             }, 
             inspiration_section:{ populate: '*'},
             message_section: {  
-                populate: {
-                    primary_cta: {populate: '*'},
+                populate: { 
                     image: { populate: '*'}
                 }  
             },
