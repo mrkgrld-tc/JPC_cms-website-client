@@ -1,14 +1,14 @@
 <template>
     <UContainer class="flex flex-col py-5 md:py-10 min-h-dvh">
-            <article>
-                <PageHeader
-                    :items="paths"
-                    :title="policy.title"
-                    :subtitle="policy.subtitle ?? undefined"
-                />
+        <article>
+            <PageHeader
+                :items="paths"
+                :title="policy.title"
+                :subtitle="policy.subtitle ?? undefined"
+            />
 
-                <BlocksRenderer :blocks="policy.content" />
-            </article>
+            <BlocksRenderer :blocks="policy.content"/>
+        </article>
     </UContainer>
 </template>
 
@@ -29,8 +29,6 @@ const { data: response, error } = await findSingle<{ data: SitePolicy | null }>(
     { status: 'published' }
 )
 
-// Unpublished/missing content comes back as 404 from Strapi.
-// Any other failure (API down, 5xx) shows the error page as a 503, not a misleading 404.
 if (error.value) {
     const code = error.value.statusCode
     const missing = code === 404
