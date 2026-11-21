@@ -31,7 +31,7 @@
         :ui="{
           list: 'gap-6',
           link: [
-            'relative text-white/65 hover:text-white data-[active]:text-white transition-colors',
+            'relative text-white hover:text-white data-[active]:text-white transition-colors',
             'after:absolute after:-bottom-2 after:inset-x-2.5 after:h-px after:rounded-full',
             'after:bg-white after:opacity-0 after:transition-opacity data-[active]:after:opacity-100'
           ],
