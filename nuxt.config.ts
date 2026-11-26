@@ -7,7 +7,8 @@ export default defineNuxtConfig({
 
     runtimeConfig: {
         public: {
-            apiBase: 'https://api.jonhpaul.cloud',
+            // apiBase: 'https://api.jonhpaul.cloud',
+            apiBase: 'https://api.johnpaulcollege.edu.ph',
             
             // Academics data source: 'strapi' or 'mock' (app/data/academics.json).
             // Override with NUXT_PUBLIC_ACADEMICS_SOURCE=mock. Setup: docs/strapi-setup.md
