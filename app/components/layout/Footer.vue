@@ -80,7 +80,7 @@
                             class="text-small text-white/70 [&_strong]:text-white [&_strong]:font-semibold whitespace-pre-line"
                             v-html="officeHoursHtml"
                         />
-                        <div class="mt-4">
+                        <!-- <div class="mt-4">
                             <p class="text-link font-semibold text-white/80 mb-1">Newsletter</p>
                             <div class="flex flex-col w-60">
                                 <p class="text-small text-white/80">Stay up to date with our latest news, receive exclusive deals, and more.</p>
@@ -93,7 +93,7 @@
                                 </UInput>
                                 <USeparator class="opacity-20"/>
                             </div>
-                        </div>
+                        </div> -->
                     </div>
                 </div>
             </UContainer>
