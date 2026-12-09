@@ -5,6 +5,14 @@ export default defineNuxtConfig({
     devtools: { enabled: false },
     ssr: true,
 
+    app: {
+    head: {
+        script: [
+            { src: 'https://jpc-chatbot.onrender.com/JPC-CHATBOT/assets/js/pablo-embed.js', defer: true }
+        ]
+    }
+},
+    
     runtimeConfig: {
         public: {
             // apiBase: 'https://api.jonhpaul.cloud',
